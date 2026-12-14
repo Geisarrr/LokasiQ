@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" width="1440" height="1150" viewBox="0 0 1440 1150"><title>M06 · Profil &amp; ketersediaan</title><style>@font-face{font-family:Poppins;src:url('../fonts/Poppins-Regular.ttf');font-weight:400}@font-face{font-family:Poppins;src:url('../fonts/Poppins-Medium.ttf');font-weight:500}@font-face{font-family:Poppins;src:url('../fonts/Poppins-SemiBold.ttf');font-weight:600}@font-face{font-family:'Playfair Display';src:url('../fonts/PlayfairDisplay.ttf');font-weight:100 900}</style><rect data-name="Canvas" x="0" y="0" width="1440" height="1150" rx="0" fill="#F7F4EF"/>
+<rect data-name="Sidebar" x="0" y="0" width="240" height="1150" rx="0" fill="#231815"/>
+<svg data-name="Icon / pin" x="26" y="30" width="28" height="28" viewBox="0 0 24 24"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13Z M12 6a3 3 0 1 0 0 6a3 3 0 0 0 0-6" fill="none" stroke="#DFD7CB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text data-name="LokasiQ" data-max-width="155" x="65" y="58.480000000000004" fill="#F7F4EF" font-family="Playfair Display" font-size="29" font-weight="600"><tspan x="65" dy="0">LokasiQ</tspan></text>
+<text data-name="RISET LOKASI USAHA" data-max-width="192" x="28" y="88.08" fill="#C5B3A6" font-family="Poppins" font-size="9" font-weight="500" letter-spacing="1.6"><tspan x="28" dy="0">RISET LOKASI USAHA</tspan></text>
+<rect data-name="Divider" x="24" y="116" width="192" height="1" rx="0" fill="#4A3528"/>
+<text data-name="RUANG MITRA" data-max-width="190" x="28" y="152.08" fill="#C5B3A6" font-family="Poppins" font-size="9" font-weight="500" letter-spacing="1.3"><tspan x="28" dy="0">RUANG MITRA</tspan></text>
+<svg data-name="Icon / home" x="30" y="186" width="20" height="20" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11H3Z M9 21v-8h6v8" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="M01.svg"><text data-name="Dashboard" data-max-width="158" x="64" y="198.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Dashboard</tspan></text></a>
+<a href="M01.svg"></a>
+<svg data-name="Icon / inbox" x="30" y="237" width="20" height="20" viewBox="0 0 24 24"><path d="M4 3h16l3 12v7H1v-7Z M1 15h6l2 3h6l2-3h6" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="M02.svg"><text data-name="Tawaran tugas" data-max-width="158" x="64" y="249.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Tawaran tugas</tspan></text></a>
+<a href="M02.svg"></a>
+<svg data-name="Icon / orders" x="30" y="288" width="20" height="20" viewBox="0 0 24 24"><path d="M7 3h10v3H7Z M5 5H3v17h18V5h-2 M7 11h10 M7 16h10" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="M03.svg"><text data-name="Penugasan saya" data-max-width="158" x="64" y="300.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Penugasan saya</tspan></text></a>
+<a href="M03.svg"></a>
+<svg data-name="Icon / calendar" x="30" y="339" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5h18v17H3Z M7 2v6 M17 2v6 M3 11h18 M7 15h3" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="M05.svg"><text data-name="Konsultasi" data-max-width="158" x="64" y="351.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Konsultasi</tspan></text></a>
+<a href="M05.svg"></a>
+<svg data-name="Icon / settings" x="30" y="1010" width="20" height="20" viewBox="0 0 24 24"><path d="M8 3h8l1 4 4 2v6l-4 2-1 4H8l-1-4-4-2V9l4-2Z M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="M06.svg"><text data-name="Pengaturan" data-max-width="150" x="64" y="1023.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Pengaturan</tspan></text></a>
+<a href="M06.svg"></a>
+<rect data-name="Divider" x="24" y="1056" width="192" height="1" rx="0" fill="#4A3528"/>
+<rect data-name="Panel" x="26" y="1080" width="36" height="36" rx="18" fill="#4A3528"/>
+<text data-name="RP" data-max-width="30" x="33" y="1100.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500"><tspan x="33" dy="0">RP</tspan></text>
+<text data-name="Raka Pradana" data-max-width="150" x="75" y="1091.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500"><tspan x="75" dy="0">Raka Pradana</tspan></text>
+<text data-name="Mitra analis" data-max-width="150" x="75" y="1111.2" fill="#C5B3A6" font-family="Poppins" font-size="10" font-weight="400"><tspan x="75" dy="0">Mitra analis</tspan></text>
+<rect data-name="Topbar" x="240" y="0" width="1200" height="76" rx="0" fill="#FFFFFF"/>
+<rect data-name="Divider" x="240" y="75" width="1200" height="1" rx="0" fill="#DFD7CB"/>
+<text data-name="Workspace  /  Profil &amp; ketersediaan" data-max-width="800" x="280" y="40.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="280" dy="0">Workspace  /  Profil &amp; ketersediaan</tspan></text>
+<svg data-name="Icon / sun" x="1307" y="27" width="20" height="20" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10 M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4 4l2 2 M18 18l2 2 M4 20l2-2 M18 6l2-2" fill="none" stroke="#665449" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg data-name="Icon / bell" x="1351" y="27" width="20" height="20" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v7l3 3H3l3-3Z M10 22h4" fill="none" stroke="#665449" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect data-name="Panel" x="1385" y="21" width="32" height="32" rx="16" fill="#F1EBE3"/>
+<text data-name="RP" data-max-width="25" x="1391" y="39.2" fill="#231815" font-family="Poppins" font-size="10" font-weight="500"><tspan x="1391" dy="0">RP</tspan></text>
+<text data-name="24 OKTOBER 2026" data-max-width="500" x="280" y="115.2" fill="#665449" font-family="Poppins" font-size="10" font-weight="500" letter-spacing="1.3"><tspan x="280" dy="0">24 OKTOBER 2026</tspan></text>
+<text data-name="Profil &amp; ketersediaan" data-max-width="1050" x="280" y="170.08" fill="#231815" font-family="Playfair Display" font-size="34" font-weight="600"><tspan x="280" dy="0">Profil &amp; ketersediaan</tspan></text>
+<text data-name="Data contoh — bukan rekomendasi aktual" data-max-width="1000" x="280" y="1128.2" fill="#715E52" font-family="Poppins" font-size="10" font-weight="400"><tspan x="280" dy="0">Data contoh — bukan rekomendasi aktual</tspan></text>
+<text data-name="Kelola informasi akun dan preferensi tampilan." data-max-width="1060" x="280" y="201.56" fill="#665449" font-family="Poppins" font-size="13" font-weight="400"><tspan x="280" dy="0">Kelola informasi akun dan preferensi tampilan.</tspan></text>
+<rect data-name="Panel" x="280" y="239" width="1120" height="758" rx="16" fill="#FFFFFF" stroke="#DFD7CB"/>
+<text data-name="Informasi akun" data-max-width="650" x="304" y="288.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="304" dy="0">Informasi akun</tspan></text>
+<text data-name="NAMA LENGKAP" data-max-width="510" x="304" y="335.2" fill="#665449" font-family="Poppins" font-size="10" font-weight="600" letter-spacing="1.4"><tspan x="304" dy="0">NAMA LENGKAP</tspan></text>
+<rect data-name="Input / Nama lengkap" x="304" y="349" width="510" height="46" rx="10" fill="#FFFFFF" stroke="#8F7B6C"/>
+<text data-name="Raka Pradana" data-max-width="470" x="318" y="375.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="318" dy="0">Raka Pradana</tspan></text>
+<text data-name="EMAIL" data-max-width="518" x="858" y="335.2" fill="#665449" font-family="Poppins" font-size="10" font-weight="600" letter-spacing="1.4"><tspan x="858" dy="0">EMAIL</tspan></text>
+<rect data-name="Input / Email" x="858" y="349" width="518" height="46" rx="10" fill="#FFFFFF" stroke="#8F7B6C"/>
+<text data-name="mitra@contoh.test" data-max-width="478" x="872" y="375.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="872" dy="0">mitra@contoh.test</tspan></text>
+<text data-name="NOMOR TELEPON (OPSIONAL)" data-max-width="510" x="304" y="447.2" fill="#665449" font-family="Poppins" font-size="10" font-weight="600" letter-spacing="1.4"><tspan x="304" dy="0">NOMOR TELEPON (OPSIONAL)</tspan></text>
+<rect data-name="Input / Nomor telepon (opsional)" x="304" y="461" width="510" height="46" rx="10" fill="#FFFFFF" stroke="#8F7B6C"/>
+<text data-name="Belum ditambahkan" data-max-width="470" x="318" y="487.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="318" dy="0">Belum ditambahkan</tspan></text>
+<text data-name="ROLE AKUN" data-max-width="518" x="858" y="447.2" fill="#665449" font-family="Poppins" font-size="10" font-weight="600" letter-spacing="1.4"><tspan x="858" dy="0">ROLE AKUN</tspan></text>
+<rect data-name="Input / Role akun" x="858" y="461" width="518" height="46" rx="10" fill="#FFFFFF" stroke="#8F7B6C"/>
+<text data-name="Mitra" data-max-width="478" x="872" y="487.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="872" dy="0">Mitra</tspan></text>
+<text data-name="Role ditentukan sistem dan tidak dapat diubah sendiri." data-max-width="518" x="858" y="528.32" fill="#715E52" font-family="Poppins" font-size="11" font-weight="400"><tspan x="858" dy="0">Role ditentukan sistem dan tidak dapat diubah sendiri.</tspan></text>
+<rect data-name="Divider" x="304" y="564" width="1072" height="1" rx="0" fill="#DFD7CB"/>
+<text data-name="Tampilan" data-max-width="650" x="304" y="618.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="304" dy="0">Tampilan</tspan></text>
+<text data-name="Tema diterapkan tanpa menghapus draf atau filter." data-max-width="1000" x="304" y="649.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="304" dy="0">Tema diterapkan tanpa menghapus draf atau filter.</tspan></text>
+<g data-name="Button / Terang"><rect x="304" y="683" width="180" height="44" rx="12" fill="#231815"/><text x="394" y="709.56" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Terang</text></g>
+<g data-name="Button / Gelap"><rect x="504" y="683" width="180" height="44" rx="12" fill="#FFFFFF" stroke="#8F7B6C"/><text x="594" y="709.56" fill="#231815" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Gelap</text></g>
+<g data-name="Button / Ikuti perangkat"><rect x="704" y="683" width="180" height="44" rx="12" fill="#FFFFFF" stroke="#8F7B6C"/><text x="794" y="709.56" fill="#231815" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Ikuti perangkat</text></g>
+<rect data-name="Divider" x="304" y="768" width="1072" height="1" rx="0" fill="#DFD7CB"/>
+<text data-name="Ketersediaan penugasan" data-max-width="650" x="304" y="815.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="304" dy="0">Ketersediaan penugasan</tspan></text>
+<rect data-name="Panel" x="304" y="845" width="17" height="17" rx="4" fill="#231815" stroke="#231815"/>
+<text data-name="✓" data-max-width="16" x="307" y="856.56" fill="#F7F4EF" font-family="Poppins" font-size="13" font-weight="600"><tspan x="307" dy="0">✓</tspan></text>
+<text data-name="Saya tersedia untuk tawaran baru" data-max-width="540" x="333" y="856.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="333" dy="0">Saya tersedia untuk tawaran baru</tspan></text>
+<text data-name="Ketersediaan tidak memberi akses ke pesanan sebelum tawaran diterima." data-max-width="1010" x="304" y="899.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="304" dy="0">Ketersediaan tidak memberi akses ke pesanan sebelum tawaran diterima.</tspan></text>
+<g data-name="Button / Simpan perubahan"><rect x="1190" y="1025" width="210" height="44" rx="12" fill="#231815"/><text x="1295" y="1051.56" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Simpan perubahan</text></g></svg>

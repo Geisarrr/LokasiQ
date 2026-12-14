@@ -1,0 +1,13 @@
+{
+  "importerValidation": "Executed against a structural Figma API mock; not a live Figma test",
+  "frames": 69,
+  "editableTextNodes": 4074,
+  "componentMasters": 22,
+  "componentInstances": 334,
+  "prototypeLinks": 921,
+  "paintStyles": 50,
+  "textStyles": 7,
+  "fontFacesLoaded": 5,
+  "completionMessage": "LokasiQ: 69 layar, 22 komponen, 921 tautan prototype. Semua teks dan frame dapat diedit.",
+  "missingFontGuard": "passed before document mutation"
+}

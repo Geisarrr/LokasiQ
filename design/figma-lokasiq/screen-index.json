@@ -1,0 +1,554 @@
+[
+  {
+    "id": "P01",
+    "title": "Dashboard",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1040
+  },
+  {
+    "id": "P02",
+    "title": "Pesanan saya",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1040
+  },
+  {
+    "id": "P03",
+    "title": "Buat rencana lokasi",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1190
+  },
+  {
+    "id": "P04",
+    "title": "Tinjau paket & pembayaran",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1130
+  },
+  {
+    "id": "P05",
+    "title": "Status pembayaran",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1040
+  },
+  {
+    "id": "P06",
+    "title": "Ruang Seduh",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "P07",
+    "title": "Laporan rekomendasi",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1320
+  },
+  {
+    "id": "P08",
+    "title": "Konsultasi",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1070
+  },
+  {
+    "id": "P09",
+    "title": "Profil & pengaturan",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1150
+  },
+  {
+    "id": "A01",
+    "title": "Ringkasan operasional",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "A02",
+    "title": "Manajemen pesanan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1040
+  },
+  {
+    "id": "A03",
+    "title": "Workspace pesanan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1250
+  },
+  {
+    "id": "A04",
+    "title": "Katalog area",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1110
+  },
+  {
+    "id": "A05",
+    "title": "Katalog & verifikasi properti",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1130
+  },
+  {
+    "id": "A06",
+    "title": "Mitra & penugasan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1110
+  },
+  {
+    "id": "A07",
+    "title": "Paket layanan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1110
+  },
+  {
+    "id": "A08",
+    "title": "Pembayaran & refund",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "A09",
+    "title": "Konsultasi",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1070
+  },
+  {
+    "id": "A10",
+    "title": "Permintaan layanan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1100
+  },
+  {
+    "id": "A11",
+    "title": "Pengaturan operasional",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1220
+  },
+  {
+    "id": "A12",
+    "title": "Profil & pengaturan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1150
+  },
+  {
+    "id": "M01",
+    "title": "Dashboard mitra",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1150
+  },
+  {
+    "id": "M02",
+    "title": "Tawaran penugasan",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1090
+  },
+  {
+    "id": "M03",
+    "title": "Penugasan saya",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1040
+  },
+  {
+    "id": "M04",
+    "title": "Workspace analisis",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1340
+  },
+  {
+    "id": "M05",
+    "title": "Konsultasi",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1070
+  },
+  {
+    "id": "M06",
+    "title": "Profil & ketersediaan",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1150
+  },
+  {
+    "id": "PUB02",
+    "title": "Detail paket",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1150
+  },
+  {
+    "id": "PUB07",
+    "title": "Ketentuan layanan",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1240
+  },
+  {
+    "id": "PUB08",
+    "title": "Privasi",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1110
+  },
+  {
+    "id": "P03B",
+    "title": "Kriteria & anggaran",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1250
+  },
+  {
+    "id": "P03C",
+    "title": "Wilayah & tinjauan",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1180
+  },
+  {
+    "id": "P06C",
+    "title": "Percakapan pesanan",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "M04C",
+    "title": "Catatan internal",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "A03C",
+    "title": "Percakapan pesanan",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "A03I",
+    "title": "Catatan internal",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "M04P",
+    "title": "Pratinjau laporan",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1320
+  },
+  {
+    "id": "S01",
+    "title": "Konfirmasi pilihan area",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "S02",
+    "title": "Usulkan jadwal konsultasi",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "S03",
+    "title": "Ajukan koreksi atau pengganti",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "S04",
+    "title": "Setujui usulan refund",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "S05",
+    "title": "Tolak tawaran penugasan",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1340
+  },
+  {
+    "id": "S06",
+    "title": "Terbitkan laporan versi 1",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1340
+  },
+  {
+    "id": "S07",
+    "title": "Konfirmasi jadwal konsultasi",
+    "role": "admin",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "S08",
+    "title": "Laporan melewati tenggat",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "S09",
+    "title": "Laporan belum bisa diterbitkan",
+    "role": "mitra",
+    "theme": "light",
+    "w": 1440,
+    "h": 1340
+  },
+  {
+    "id": "D01",
+    "title": "Dashboard",
+    "role": "pelanggan",
+    "theme": "dark",
+    "w": 1440,
+    "h": 1040
+  },
+  {
+    "id": "D02",
+    "title": "Ringkasan operasional",
+    "role": "admin",
+    "theme": "dark",
+    "w": 1440,
+    "h": 1160
+  },
+  {
+    "id": "D03",
+    "title": "Dashboard mitra",
+    "role": "mitra",
+    "theme": "dark",
+    "w": 1440,
+    "h": 1150
+  },
+  {
+    "id": "MB01",
+    "title": "Dashboard",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 390,
+    "h": 1270
+  },
+  {
+    "id": "MB02",
+    "title": "Pilihan area",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 390,
+    "h": 1430
+  },
+  {
+    "id": "MB03",
+    "title": "Laporan rekomendasi",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 390,
+    "h": 1610
+  },
+  {
+    "id": "MB04",
+    "title": "Operasional",
+    "role": "admin",
+    "theme": "light",
+    "w": 390,
+    "h": 1370
+  },
+  {
+    "id": "MB05",
+    "title": "Dashboard mitra",
+    "role": "mitra",
+    "theme": "light",
+    "w": 390,
+    "h": 1380
+  },
+  {
+    "id": "MB06",
+    "title": "Kriteria & anggaran",
+    "role": "pelanggan",
+    "theme": "light",
+    "w": 390,
+    "h": 1380
+  },
+  {
+    "id": "DS01",
+    "title": "Foundations & komponen",
+    "role": "fondasi",
+    "theme": "light",
+    "w": 1440,
+    "h": 1520
+  },
+  {
+    "id": "PUB01",
+    "title": "Lokasi untuk kedai pertamamu",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 3170
+  },
+  {
+    "id": "PUB01D",
+    "title": "Lokasi untuk kedai pertamamu",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 3170
+  },
+  {
+    "id": "PUB03",
+    "title": "Buat akun",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1060
+  },
+  {
+    "id": "PUB04",
+    "title": "Masuk ke LokasiQ",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1060
+  },
+  {
+    "id": "PUB05",
+    "title": "Lupa kata sandi?",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1060
+  },
+  {
+    "id": "PUB06",
+    "title": "Atur kata sandi baru",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1060
+  },
+  {
+    "id": "PUB04E",
+    "title": "Masuk ke LokasiQ",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1060
+  },
+  {
+    "id": "PUB05S",
+    "title": "Periksa emailmu",
+    "role": "publik",
+    "theme": "light",
+    "w": 1440,
+    "h": 1060
+  },
+  {
+    "id": "MBPUB01",
+    "title": "Lokasi untuk kedai pertamamu",
+    "role": "publik",
+    "theme": "light",
+    "w": 390,
+    "h": 2230
+  },
+  {
+    "id": "MBPUB03",
+    "title": "Buat akun",
+    "role": "publik",
+    "theme": "light",
+    "w": 390,
+    "h": 1040
+  },
+  {
+    "id": "MBPUB04",
+    "title": "Masuk ke LokasiQ",
+    "role": "publik",
+    "theme": "light",
+    "w": 390,
+    "h": 860
+  },
+  {
+    "id": "MBPUB05",
+    "title": "Lupa kata sandi?",
+    "role": "publik",
+    "theme": "light",
+    "w": 390,
+    "h": 860
+  },
+  {
+    "id": "TBPUB01",
+    "title": "Lokasi untuk kedai pertamamu",
+    "role": "publik",
+    "theme": "light",
+    "w": 768,
+    "h": 1740
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "title": "LokasiQ — Espresso UI",
+  "created": "2026-10-24",
+  "main_screen_count": 35,
+  "total_frames": 69,
+  "roles": [
+    "pelanggan",
+    "admin",
+    "mitra"
+  ],
+  "account_screens": [
+    "PUB03",
+    "PUB04",
+    "PUB05",
+    "PUB06"
+  ],
+  "landing": "PUB01",
+  "editable_importer": "figma-plugin/manifest.json",
+  "live_figma_verified": false,
+  "verification": {
+    "importerValidation": "Executed against a structural Figma API mock; not a live Figma test",
+    "frames": 69,
+    "editableTextNodes": 4074,
+    "componentMasters": 22,
+    "componentInstances": 334,
+    "prototypeLinks": 921,
+    "paintStyles": 50,
+    "textStyles": 7,
+    "fontFacesLoaded": 5,
+    "completionMessage": "LokasiQ: 69 layar, 22 komponen, 921 tautan prototype. Semua teks dan frame dapat diedit.",
+    "missingFontGuard": "passed before document mutation"
+  }
+}

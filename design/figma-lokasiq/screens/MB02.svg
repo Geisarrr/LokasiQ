@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" width="390" height="1430" viewBox="0 0 390 1430"><title>MB02 · Pilihan area</title><style>@font-face{font-family:Poppins;src:url('../fonts/Poppins-Regular.ttf');font-weight:400}@font-face{font-family:Poppins;src:url('../fonts/Poppins-Medium.ttf');font-weight:500}@font-face{font-family:Poppins;src:url('../fonts/Poppins-SemiBold.ttf');font-weight:600}@font-face{font-family:'Playfair Display';src:url('../fonts/PlayfairDisplay.ttf');font-weight:100 900}</style><rect data-name="Panel" x="0" y="0" width="390" height="1430" rx="0" fill="#F7F4EF"/>
+<rect data-name="Panel" x="0" y="0" width="390" height="76" rx="0" fill="#231815"/>
+<svg data-name="Icon / menu" x="18" y="29" width="22" height="22" viewBox="0 0 24 24"><path d="M3 6h18 M3 12h18 M3 18h18" fill="none" stroke="#F7F4EF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg data-name="Icon / pin" x="144" y="26" width="25" height="25" viewBox="0 0 24 24"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13Z M12 6a3 3 0 1 0 0 6a3 3 0 0 0 0-6" fill="none" stroke="#DFD7CB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text data-name="LokasiQ" data-max-width="140" x="179" y="50" fill="#F7F4EF" font-family="Playfair Display" font-size="25" font-weight="600"><tspan x="179" dy="0">LokasiQ</tspan></text>
+<svg data-name="Icon / bell" x="348" y="29" width="22" height="22" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v7l3 3H3l3-3Z M10 22h4" fill="none" stroke="#DFD7CB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text data-name="24 OKTOBER 2026" data-max-width="350" x="20" y="112.08" fill="#665449" font-family="Poppins" font-size="9" font-weight="500" letter-spacing="1.2"><tspan x="20" dy="0">24 OKTOBER 2026</tspan></text>
+<text data-name="Pilihan area" data-max-width="350" x="20" y="164.48000000000002" fill="#231815" font-family="Playfair Display" font-size="29" font-weight="600"><tspan x="20" dy="0">Pilihan area</tspan></text>
+<text data-name="Data contoh — bukan rekomendasi aktual" data-max-width="350" x="20" y="1406.08" fill="#715E52" font-family="Poppins" font-size="9" font-weight="400"><tspan x="20" dy="0">Data contoh — bukan rekomendasi aktual</tspan></text>
+<g data-name="Status / Pilih sebelum 26 Okt, 17.00"><rect x="20" y="191" width="350" height="26" rx="13" fill="#FFF1DA"/><text x="195" y="207.8" fill="#885014" font-family="Poppins" font-size="10" font-weight="500" text-anchor="middle">Pilih sebelum 26 Okt, 17.00</text></g>
+<text data-name="LQ-1024 · Ruang Seduh" data-max-width="350" x="20" y="255.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="20" dy="0">LQ-1024 · Ruang Seduh</tspan></text>
+<rect data-name="Illustrative map" x="20" y="282" width="350" height="267" rx="14" fill="#F1EBE3" stroke="#DFD7CB"/>
+<rect data-name="Street" x="50" y="282" width="9" height="267" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="20" y="312" width="350" height="8" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="108" y="282" width="9" height="267" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="20" y="351.4" width="350" height="8" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="166" y="282" width="9" height="267" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="20" y="390.8" width="350" height="8" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="224" y="282" width="9" height="267" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="20" y="430.2" width="350" height="8" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="282" y="282" width="9" height="267" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="20" y="469.6" width="350" height="8" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="340" y="282" width="9" height="267" rx="0" fill="#F7F4EF"/>
+<rect data-name="Street" x="20" y="509" width="350" height="8" rx="0" fill="#F7F4EF"/>
+<rect data-name="Illustrative park" x="230" y="297" width="35" height="237" rx="15" fill="#DFE5DB"/>
+<rect data-name="Numbered pin" x="76" y="333" width="38" height="38" rx="19" fill="#231815"/>
+<text data-name="1" data-max-width="20" x="90" y="356.68" fill="#F7F4EF" font-family="Poppins" font-size="14" font-weight="600"><tspan x="90" dy="0">1</tspan></text>
+<text data-name="Tebet" data-max-width="85" x="70" y="388.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="70" dy="0">Tebet</tspan></text>
+<rect data-name="Numbered pin" x="146" y="428" width="38" height="38" rx="19" fill="#A67C52"/>
+<text data-name="2" data-max-width="20" x="160" y="451.68" fill="#231815" font-family="Poppins" font-size="14" font-weight="600"><tspan x="160" dy="0">2</tspan></text>
+<text data-name="Bintaro" data-max-width="85" x="140" y="483.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="140" dy="0">Bintaro</tspan></text>
+<rect data-name="Numbered pin" x="216" y="333" width="38" height="38" rx="19" fill="#A67C52"/>
+<text data-name="3" data-max-width="20" x="230" y="356.68" fill="#231815" font-family="Poppins" font-size="14" font-weight="600"><tspan x="230" dy="0">3</tspan></text>
+<text data-name="Cipete" data-max-width="85" x="210" y="388.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="210" dy="0">Cipete</tspan></text>
+<rect data-name="Panel" x="32" y="507" width="326" height="30" rx="8" fill="#FFFFFF"/>
+<text data-name="Peta ilustratif · tanpa data geospasial aktual" data-max-width="310" x="44" y="525.08" fill="#715E52" font-family="Poppins" font-size="9" font-weight="400"><tspan x="44" dy="0">Peta ilustratif · tanpa data geospasial aktual</tspan></text>
+<text data-name="Area yang disarankan" data-max-width="350" x="20" y="610.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="20" dy="0">Area yang disarankan</tspan></text>
+<rect data-name="Panel" x="20" y="641" width="350" height="142" rx="14" fill="#F3E5D6" stroke="#231815"/>
+<text data-name="Koridor Tebet" data-max-width="310" x="40" y="684.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="40" dy="0">Koridor Tebet</tspan></text>
+<text data-name="Jakarta Selatan" data-max-width="310" x="40" y="713.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="40" dy="0">Jakarta Selatan</tspan></text>
+<rect data-name="Panel" x="40" y="743" width="17" height="17" rx="4" fill="#231815" stroke="#231815"/>
+<text data-name="✓" data-max-width="16" x="43" y="754.56" fill="#F7F4EF" font-family="Poppins" font-size="13" font-weight="600"><tspan x="43" dy="0">✓</tspan></text>
+<text data-name="Dipilih" data-max-width="270" x="69" y="754.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="69" dy="0">Dipilih</tspan></text>
+<rect data-name="Panel" x="20" y="803" width="350" height="142" rx="14" fill="#FFFFFF" stroke="#DFD7CB"/>
+<text data-name="Bintaro Sektor 7" data-max-width="310" x="40" y="846.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="40" dy="0">Bintaro Sektor 7</tspan></text>
+<text data-name="Tangerang Selatan" data-max-width="310" x="40" y="875.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="40" dy="0">Tangerang Selatan</tspan></text>
+<rect data-name="Panel" x="40" y="905" width="17" height="17" rx="4" fill="#FFFFFF" stroke="#8F7B6C"/>
+<text data-name="Pilih area ini" data-max-width="270" x="69" y="916.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="69" dy="0">Pilih area ini</tspan></text>
+<rect data-name="Panel" x="20" y="965" width="350" height="142" rx="14" fill="#FFFFFF" stroke="#DFD7CB"/>
+<text data-name="Koridor Cipete" data-max-width="310" x="40" y="1008.64" fill="#231815" font-family="Playfair Display" font-size="22" font-weight="600"><tspan x="40" dy="0">Koridor Cipete</tspan></text>
+<text data-name="Jakarta Selatan" data-max-width="310" x="40" y="1037.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="40" dy="0">Jakarta Selatan</tspan></text>
+<rect data-name="Panel" x="40" y="1067" width="17" height="17" rx="4" fill="#FFFFFF" stroke="#8F7B6C"/>
+<text data-name="Pilih area ini" data-max-width="270" x="69" y="1078.56" fill="#231815" font-family="Poppins" font-size="13" font-weight="400"><tspan x="69" dy="0">Pilih area ini</tspan></text>
+<text data-name="Zona dan peta ilustratif. Alasan serta sumber" data-max-width="350" x="20" y="1164.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="400"><tspan x="20" dy="0">Zona dan peta ilustratif. Alasan serta sumber</tspan></text>
+<text data-name="operasional diperiksa sebelum layanan." data-max-width="350" x="20" y="1182.47" fill="#665449" font-family="Poppins" font-size="11" font-weight="400"><tspan x="20" dy="0">operasional diperiksa sebelum layanan.</tspan></text>
+<a href="S01.svg"><g data-name="Button / Konfirmasi 1 area →"><rect x="20" y="1244" width="350" height="44" rx="12" fill="#231815"/><text x="195" y="1270.56" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Konfirmasi 1 area →</text></g></a></svg>

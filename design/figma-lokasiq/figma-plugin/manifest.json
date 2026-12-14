@@ -1,0 +1,9 @@
+{
+  "name": "LokasiQ — Espresso UI",
+  "id": "lokasiq-espresso-ui-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" width="1440" height="1040" viewBox="0 0 1440 1040"><title>P02 · Pesanan saya</title><style>@font-face{font-family:Poppins;src:url('../fonts/Poppins-Regular.ttf');font-weight:400}@font-face{font-family:Poppins;src:url('../fonts/Poppins-Medium.ttf');font-weight:500}@font-face{font-family:Poppins;src:url('../fonts/Poppins-SemiBold.ttf');font-weight:600}@font-face{font-family:'Playfair Display';src:url('../fonts/PlayfairDisplay.ttf');font-weight:100 900}</style><rect data-name="Canvas" x="0" y="0" width="1440" height="1040" rx="0" fill="#F7F4EF"/>
+<rect data-name="Sidebar" x="0" y="0" width="240" height="1040" rx="0" fill="#231815"/>
+<svg data-name="Icon / pin" x="26" y="30" width="28" height="28" viewBox="0 0 24 24"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13Z M12 6a3 3 0 1 0 0 6a3 3 0 0 0 0-6" fill="none" stroke="#DFD7CB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text data-name="LokasiQ" data-max-width="155" x="65" y="58.480000000000004" fill="#F7F4EF" font-family="Playfair Display" font-size="29" font-weight="600"><tspan x="65" dy="0">LokasiQ</tspan></text>
+<text data-name="RISET LOKASI USAHA" data-max-width="192" x="28" y="88.08" fill="#C5B3A6" font-family="Poppins" font-size="9" font-weight="500" letter-spacing="1.6"><tspan x="28" dy="0">RISET LOKASI USAHA</tspan></text>
+<rect data-name="Divider" x="24" y="116" width="192" height="1" rx="0" fill="#4A3528"/>
+<text data-name="RUANG PELANGGAN" data-max-width="190" x="28" y="152.08" fill="#C5B3A6" font-family="Poppins" font-size="9" font-weight="500" letter-spacing="1.3"><tspan x="28" dy="0">RUANG PELANGGAN</tspan></text>
+<svg data-name="Icon / home" x="30" y="186" width="20" height="20" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11H3Z M9 21v-8h6v8" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="P01.svg"><text data-name="Dashboard" data-max-width="158" x="64" y="198.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Dashboard</tspan></text></a>
+<a href="P01.svg"></a>
+<rect data-name="Active navigation" x="16" y="225" width="208" height="44" rx="10" fill="#DFD7CB"/>
+<svg data-name="Icon / orders" x="30" y="237" width="20" height="20" viewBox="0 0 24 24"><path d="M7 3h10v3H7Z M5 5H3v17h18V5h-2 M7 11h10 M7 16h10" fill="none" stroke="#231815" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="P02.svg"><text data-name="Pesanan saya" data-max-width="158" x="64" y="249.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="600"><tspan x="64" dy="0">Pesanan saya</tspan></text></a>
+<a href="P02.svg"></a>
+<svg data-name="Icon / report" x="30" y="288" width="20" height="20" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5Z M14 2v6h6 M8 12h9 M8 16h9" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="P07.svg"><text data-name="Laporan" data-max-width="158" x="64" y="300.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Laporan</tspan></text></a>
+<a href="P07.svg"></a>
+<svg data-name="Icon / calendar" x="30" y="339" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5h18v17H3Z M7 2v6 M17 2v6 M3 11h18 M7 15h3" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="P08.svg"><text data-name="Konsultasi" data-max-width="158" x="64" y="351.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Konsultasi</tspan></text></a>
+<a href="P08.svg"></a>
+<rect data-name="Panel" x="20" y="756" width="200" height="125" rx="14" fill="#36241C"/>
+<svg data-name="Icon / support" x="35" y="774" width="20" height="20" viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v2 M3 11H1v8h4v-8Z M21 11h2v8h-4v-8Z M19 21h-7" fill="none" stroke="#DFD7CB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text data-name="Ada yang ingin ditanyakan?" data-max-width="170" x="35" y="823.32" fill="#F7F4EF" font-family="Poppins" font-size="11" font-weight="500"><tspan x="35" dy="0">Ada yang ingin ditanyakan?</tspan></text>
+<text data-name="Hubungi admin dari pesanan." data-max-width="174" x="35" y="845.2" fill="#C5B3A6" font-family="Poppins" font-size="10" font-weight="400"><tspan x="35" dy="0">Hubungi admin dari pesanan.</tspan></text>
+<svg data-name="Icon / settings" x="30" y="900" width="20" height="20" viewBox="0 0 24 24"><path d="M8 3h8l1 4 4 2v6l-4 2-1 4H8l-1-4-4-2V9l4-2Z M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8" fill="none" stroke="#C5B3A6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<a href="P09.svg"><text data-name="Pengaturan" data-max-width="150" x="64" y="913.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="400"><tspan x="64" dy="0">Pengaturan</tspan></text></a>
+<a href="P09.svg"></a>
+<rect data-name="Divider" x="24" y="946" width="192" height="1" rx="0" fill="#4A3528"/>
+<rect data-name="Panel" x="26" y="970" width="36" height="36" rx="18" fill="#4A3528"/>
+<text data-name="NA" data-max-width="30" x="33" y="990.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500"><tspan x="33" dy="0">NA</tspan></text>
+<text data-name="Nara Aditya" data-max-width="150" x="75" y="981.44" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500"><tspan x="75" dy="0">Nara Aditya</tspan></text>
+<text data-name="Pelanggan" data-max-width="150" x="75" y="1001.2" fill="#C5B3A6" font-family="Poppins" font-size="10" font-weight="400"><tspan x="75" dy="0">Pelanggan</tspan></text>
+<rect data-name="Topbar" x="240" y="0" width="1200" height="76" rx="0" fill="#FFFFFF"/>
+<rect data-name="Divider" x="240" y="75" width="1200" height="1" rx="0" fill="#DFD7CB"/>
+<text data-name="Workspace  /  Pesanan saya" data-max-width="800" x="280" y="40.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="280" dy="0">Workspace  /  Pesanan saya</tspan></text>
+<svg data-name="Icon / sun" x="1307" y="27" width="20" height="20" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10 M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4 4l2 2 M18 18l2 2 M4 20l2-2 M18 6l2-2" fill="none" stroke="#665449" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg data-name="Icon / bell" x="1351" y="27" width="20" height="20" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v7l3 3H3l3-3Z M10 22h4" fill="none" stroke="#665449" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect data-name="Panel" x="1385" y="21" width="32" height="32" rx="16" fill="#F1EBE3"/>
+<text data-name="NA" data-max-width="25" x="1391" y="39.2" fill="#231815" font-family="Poppins" font-size="10" font-weight="500"><tspan x="1391" dy="0">NA</tspan></text>
+<text data-name="24 OKTOBER 2026" data-max-width="500" x="280" y="115.2" fill="#665449" font-family="Poppins" font-size="10" font-weight="500" letter-spacing="1.3"><tspan x="280" dy="0">24 OKTOBER 2026</tspan></text>
+<text data-name="Pesanan saya" data-max-width="1050" x="280" y="170.08" fill="#231815" font-family="Playfair Display" font-size="34" font-weight="600"><tspan x="280" dy="0">Pesanan saya</tspan></text>
+<text data-name="Data contoh — bukan rekomendasi aktual" data-max-width="1000" x="280" y="1018.2" fill="#715E52" font-family="Poppins" font-size="10" font-weight="400"><tspan x="280" dy="0">Data contoh — bukan rekomendasi aktual</tspan></text>
+<text data-name="Kelola setiap rencana, progres, dan tindakan berikutnya." data-max-width="1000" x="280" y="201.56" fill="#665449" font-family="Poppins" font-size="13" font-weight="400"><tspan x="280" dy="0">Kelola setiap rencana, progres, dan tindakan berikutnya.</tspan></text>
+<a href="P03.svg"><g data-name="Button / Buat rencana baru  +"><rect x="1200" y="128" width="200" height="44" rx="12" fill="#231815"/><text x="1300" y="154.56" fill="#F7F4EF" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Buat rencana baru  +</text></g></a>
+<a href="P02.svg"><text data-name="Semua pesanan" data-max-width="109" x="292" y="256.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="600"><tspan x="292" dy="0">Semua pesanan</tspan></text></a>
+<rect data-name="Panel" x="280" y="276" width="129" height="2" rx="0" fill="#231815"/>
+<a href="P02.svg"><text data-name="Aktif" data-max-width="53" x="430" y="256.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="430" dy="0">Aktif</tspan></text></a>
+<a href="P03.svg"><text data-name="Draf" data-max-width="46" x="512" y="256.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="512" dy="0">Draf</tspan></text></a>
+<a href="P07.svg"><text data-name="Laporan terbit" data-max-width="116" x="587" y="256.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="587" dy="0">Laporan terbit</tspan></text></a>
+<rect data-name="Panel" x="280" y="306" width="732" height="44" rx="10" fill="#FFFFFF" stroke="#8F7B6C"/>
+<svg data-name="Icon / search" x="296" y="318" width="20" height="20" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14 M15 15l7 7" fill="none" stroke="#665449" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text data-name="Cari nama rencana atau nomor pesanan" data-max-width="650" x="328" y="331.44" fill="#715E52" font-family="Poppins" font-size="12" font-weight="400"><tspan x="328" dy="0">Cari nama rencana atau nomor pesanan</tspan></text>
+<g data-name="Button / Semua konsep  ⌄"><rect x="1030" y="306" width="180" height="44" rx="12" fill="#FFFFFF" stroke="#8F7B6C"/><text x="1120" y="332.56" fill="#231815" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Semua konsep  ⌄</text></g>
+<g data-name="Button / Urutkan  ↓"><rect x="1228" y="306" width="172" height="44" rx="12" fill="#FFFFFF" stroke="#8F7B6C"/><text x="1314" y="332.56" fill="#231815" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Urutkan  ↓</text></g>
+<rect data-name="Data table" x="280" y="374" width="1120" height="243" rx="14" fill="#FFFFFF" stroke="#DFD7CB"/>
+<rect data-name="Table header" x="280" y="374" width="1120" height="48" rx="12" fill="#F1EBE3"/>
+<text data-name="PESANAN / KONSEP" data-max-width="325" x="296" y="401.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="296" dy="0">PESANAN / KONSEP</tspan></text>
+<text data-name="TAHAP SAAT INI" data-max-width="215" x="646" y="401.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="646" dy="0">TAHAP SAAT INI</tspan></text>
+<text data-name="TENGGAT / PEMBARUAN" data-max-width="245" x="886" y="401.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="886" dy="0">TENGGAT / PEMBARUAN</tspan></text>
+<text data-name="TINDAKAN" data-max-width="235" x="1156" y="401.32" fill="#665449" font-family="Poppins" font-size="11" font-weight="500"><tspan x="1156" dy="0">TINDAKAN</tspan></text>
+<a href="P06.svg"><text data-name="LQ-1024 · Ruang Seduh" data-max-width="325" x="296" y="447.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="500"><tspan x="296" dy="0">LQ-1024 · Ruang Seduh</tspan></text></a>
+<text data-name="Dine-in · Jakarta Selatan" data-max-width="325" x="296" y="467.2" fill="#715E52" font-family="Poppins" font-size="10" font-weight="400"><tspan x="296" dy="0">Dine-in · Jakarta Selatan</tspan></text>
+<g data-name="Status / Pilih area"><rect x="646" y="440" width="135" height="26" rx="13" fill="#FFF1DA"/><text x="713.5" y="456.8" fill="#885014" font-family="Poppins" font-size="10" font-weight="500" text-anchor="middle">Pilih area</text></g>
+<text data-name="26 Okt, 17.00 WIB" data-max-width="245" x="886" y="457.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="886" dy="0">26 Okt, 17.00 WIB</tspan></text>
+<a href="P06.svg"><text data-name="Pilih area  →" data-max-width="235" x="1156" y="457.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="500"><tspan x="1156" dy="0">Pilih area  →</tspan></text></a>
+<rect data-name="Divider" x="280" y="487" width="1120" height="1" rx="0" fill="#DFD7CB"/>
+<a href="P07.svg"><text data-name="LQ-1018 · Kopi Sela" data-max-width="325" x="296" y="512.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="500"><tspan x="296" dy="0">LQ-1018 · Kopi Sela</tspan></text></a>
+<text data-name="Takeaway · Tangerang Selatan" data-max-width="325" x="296" y="532.2" fill="#715E52" font-family="Poppins" font-size="10" font-weight="400"><tspan x="296" dy="0">Takeaway · Tangerang Selatan</tspan></text>
+<g data-name="Status / Laporan terbit"><rect x="646" y="505" width="145" height="26" rx="13" fill="#EAF1EB"/><text x="718.5" y="521.8" fill="#2D5A3F" font-family="Poppins" font-size="10" font-weight="500" text-anchor="middle">Laporan terbit</text></g>
+<text data-name="23 Okt 2026" data-max-width="245" x="886" y="522.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="886" dy="0">23 Okt 2026</tspan></text>
+<a href="P07.svg"><text data-name="Baca laporan  →" data-max-width="235" x="1156" y="522.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="500"><tspan x="1156" dy="0">Baca laporan  →</tspan></text></a>
+<rect data-name="Divider" x="280" y="552" width="1120" height="1" rx="0" fill="#DFD7CB"/>
+<a href="P03.svg"><text data-name="Draf · Kopi Halaman" data-max-width="325" x="296" y="577.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="500"><tspan x="296" dy="0">Draf · Kopi Halaman</tspan></text></a>
+<text data-name="Dine-in · Belum dibayar" data-max-width="325" x="296" y="597.2" fill="#715E52" font-family="Poppins" font-size="10" font-weight="400"><tspan x="296" dy="0">Dine-in · Belum dibayar</tspan></text>
+<g data-name="Status / Draf"><rect x="646" y="570" width="80" height="26" rx="13" fill="#F1EBE3"/><text x="686" y="586.8" fill="#665449" font-family="Poppins" font-size="10" font-weight="500" text-anchor="middle">Draf</text></g>
+<text data-name="Tersimpan hari ini" data-max-width="245" x="886" y="587.44" fill="#665449" font-family="Poppins" font-size="12" font-weight="400"><tspan x="886" dy="0">Tersimpan hari ini</tspan></text>
+<a href="P03.svg"><text data-name="Lanjutkan brief  →" data-max-width="235" x="1156" y="587.44" fill="#231815" font-family="Poppins" font-size="12" font-weight="500"><tspan x="1156" dy="0">Lanjutkan brief  →</tspan></text></a>
+<text data-name="Menampilkan 3 dari 3 pesanan" data-max-width="700" x="280" y="668.32" fill="#715E52" font-family="Poppins" font-size="11" font-weight="400"><tspan x="280" dy="0">Menampilkan 3 dari 3 pesanan</tspan></text>
+<g data-name="Button / Sebelumnya"><rect x="1124" y="639" width="130" height="44" rx="12" fill="#F1EBE3" stroke="#DFD7CB"/><text x="1189" y="665.56" fill="#715E52" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Sebelumnya</text></g>
+<g data-name="Button / 1"><rect x="1264" y="639" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#8F7B6C"/><text x="1286" y="665.56" fill="#231815" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">1</text></g>
+<g data-name="Button / Berikutnya"><rect x="1318" y="639" width="82" height="44" rx="12" fill="#F1EBE3" stroke="#DFD7CB"/><text x="1359" y="665.56" fill="#715E52" font-family="Poppins" font-size="12" font-weight="500" text-anchor="middle">Berikutnya</text></g></svg>

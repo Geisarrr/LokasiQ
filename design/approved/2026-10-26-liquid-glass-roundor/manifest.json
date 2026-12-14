@@ -1,0 +1,36 @@
+{
+  "approved_on": "2026-10-26",
+  "status": "user-approved-visual-baseline",
+  "canonical_document": "../../../DESIGN.md",
+  "scope": "Landing visual and reusable material language; not a completed Figma migration or production implementation",
+  "files": {
+    "preview.fragment.html": {
+      "bytes": 323022,
+      "sha256": "f3e4f76eb959f4662b0addb53f55bee0cb2f4ca334d4a880ab4779ece7ea730c"
+    },
+    "assets/cafe-reference.png": {
+      "bytes": 1216406,
+      "sha256": "5568d33e15e60fee882a881ccdc500ac75c16e6f28b6c185a983861d1cfa529d"
+    },
+    "assets/landing-layout-reference.png": {
+      "bytes": 1254962,
+      "sha256": "339f8528b7e2a6284daae67bdda24a84a4258495403df0c6b8f79f7e4ec43733"
+    },
+    "assets/roundornoncommercial.zip": {
+      "bytes": 36798,
+      "sha256": "f0f21f9bd02dd267535bec88e139e0c94c788a845379e7a0c2ef575b80dfce77"
+    },
+    "assets/font-license.txt": {
+      "bytes": 5903,
+      "sha256": "faa41664816270bebf0338f68af31a15ee45ba151d9a2a379fa27a2819f96201"
+    },
+    "DESIGN.md": {
+      "bytes": 14266,
+      "sha256": "3af44c09b15d218041666eff2043c06aa3211816244606540752680ae392f90c"
+    },
+    "preview.html": {
+      "bytes": 409571,
+      "sha256": "40debfeff6908fc63ec41f70c43ee8726610fd1f4328aaf2bbfd4c9ed0f6b8aa"
+    }
+  }
+}
