@@ -1,6 +1,6 @@
 #lq-roundor .r-header.lq-landing-header,body[data-page="customer.home"] .lq-landing-header {
   position: fixed;
-  top: var(--lq-nav-top,46px);
+  top: var(--lq-nav-top,14px);
   left: 50%;
   translate: -50% 0;
   z-index: 70;
@@ -96,7 +96,7 @@
 }
 
 #lq-roundor .r-page {
-  padding-top: 108px;
+  padding-top: 0;
 }
 
 body[data-page="customer.home"] .workspace {
@@ -389,7 +389,7 @@ body[data-landing-motion] .lq-landing-reveal:focus-within {
   }
 
   #lq-roundor .r-page {
-    padding-top: 108px;
+    padding-top: 0;
   }
 
   body[data-page="customer.home"] .workspace {
@@ -523,7 +523,7 @@ body[data-landing-motion] .lq-landing-reveal:focus-within {
 body[data-role="customer"] .lq-landing-header,
 body[data-role="partner"] .lq-landing-header {
   position: fixed;
-  top: var(--lq-nav-top,46px);
+  top: var(--lq-nav-top,14px);
   left: 50%;
   translate: -50% 0;
   z-index: 70;

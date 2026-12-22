@@ -17,16 +17,6 @@
 </head>
 <body data-role="{{ $role }}" data-page="{{ $pageKey }}" data-order="{{ $order['id'] }}" class="{{ $role === 'admin' ? 'admin-layout' : '' }} {{ $template === 'auth' ? 'auth-layout' : '' }}">
  <a class="skip-link" href="#main-content">Lewati ke konten</a>
- @if($previewEnabled)
- <aside class="preview-bar" aria-label="Pratinjau pengembangan">
-<span>
-<span class="preview-dot">
-</span>Pratinjau frontend <span class="preview-extra">· Data contoh, bukan transaksi nyata</span>
-</span>
-<a href="{{ route('demo') }}">Jelajahi role <x-icon name="arrow-up-right" />
-</a>
-</aside>
- @endif
  @if($pageKey !== 'home' && $template !== 'auth')
   @if($role === 'admin')
    <aside class="sidebar" id="workspace-nav">

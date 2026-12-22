@@ -57,10 +57,10 @@
 
 #lq-roundor .r-page {
   background: var(--cream);
-  border-radius: 24px;
+  border-radius: 0;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 #lq-roundor .r-glass {
@@ -184,7 +184,7 @@
   grid-template-columns: minmax(0,1.16fr) minmax(0,.94fr);
   gap: 25px 30px;
   align-items: center;
-  background: radial-gradient(ellipse at 78% 70%,#e9e1d3 0,transparent 58%);
+  background: transparent;
 }
 
 #lq-roundor .r-hero-copy {
@@ -201,13 +201,6 @@
   font-weight: 500;
   letter-spacing: 1.4px;
   color: #795332;
-}
-
-#lq-roundor .r-overline>span {
-  width: 5px;
-  height: 5px;
-  background: #a67c52;
-  border-radius: 50%;
 }
 
 #lq-roundor h1 {
@@ -515,32 +508,9 @@
   flex-shrink: 0;
 }
 
-#lq-roundor .r-marquee {
-  display: flex;
-  justify-content: center;
-  gap: 38px;
-  align-items: center;
-  padding: 14px 24px;
-  background: #231815;
-  color: #dfd7cb;
-  font-size: 9px;
-  letter-spacing: 1.8px;
-  overflow: hidden;
-}
-
-#lq-roundor .r-marquee span {
-  white-space: nowrap;
-}
-
-#lq-roundor .r-marquee .icon {
-  width: 13px;
-  height: 13px;
-  color: #a67c52;
-}
-
 #lq-roundor .r-services {
   padding: 45px 40px 40px;
-  background: radial-gradient(ellipse at 10% 100%,#eee1cd,transparent 65%);
+  background: transparent;
 }
 
 #lq-roundor .r-section-head {
@@ -677,7 +647,7 @@
 
 #lq-roundor .r-feature-wrap {
   padding: 35px 40px;
-  background: #f3e9db;
+  background: transparent;
 }
 
 #lq-roundor .r-feature {
@@ -1231,17 +1201,6 @@
     font-size: 12px;
   }
 
-  #lq-roundor .r-marquee {
-    justify-content: flex-start;
-    gap: 25px;
-    padding: 13px 20px;
-    font-size: 9px;
-  }
-
-  #lq-roundor .r-marquee>span:last-child,#lq-roundor .r-marquee>svg:last-of-type {
-    display: none;
-  }
-
   #lq-roundor .r-services {
     padding: 32px 20px;
   }
@@ -1452,12 +1411,217 @@
 }
 
 #lq-roundor {
-  max-width: 1440px;
+  max-width: none;
   margin: auto;
 }
 
 #lq-roundor .r-page {
   border-radius: 0;
+}
+
+#lq-roundor .r-content-shell,
+#lq-roundor .r-footer {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+#lq-roundor .r-portal {
+  position: relative;
+  width: 100%;
+  height: 350svh;
+  background: var(--cream);
+}
+
+#lq-roundor .r-portal-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+#lq-roundor .r-portal-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .7s ease;
+  will-change: transform;
+}
+
+#lq-roundor .r-portal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  font-family: Poppins, system-ui, sans-serif;
+  animation: r-portal-rise 1.25s cubic-bezier(.22, 1, .36, 1) .08s backwards;
+}
+
+#lq-roundor .r-portal-hint {
+  pointer-events: none;
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  opacity: .72;
+  transition: opacity .25s ease;
+}
+
+#lq-roundor .r-portal-outro {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(25 18 15 / .76) 0%, rgb(25 18 15 / .28) 46%, transparent 78%);
+  opacity: 0;
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+#lq-roundor .r-portal-outro[data-arrived="true"] {
+  opacity: 1;
+}
+
+#lq-roundor .r-portal-outro-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 64px);
+  padding-bottom: clamp(36px, 7vh, 76px);
+  color: #f7f4ef;
+}
+
+#lq-roundor .r-portal-overline {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #dfd7cb;
+  margin-bottom: 14px;
+}
+
+#lq-roundor .r-portal-outro h2 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 5vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  color: #f7f4ef;
+}
+
+#lq-roundor .r-portal-outro p {
+  margin-top: 18px;
+  max-width: 44ch;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.65;
+  color: rgb(247 244 239 / .84);
+}
+
+#lq-roundor .r-portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+#lq-roundor .r-portal-cta,
+#lq-roundor .r-portal-secondary {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .25s ease, box-shadow .3s ease;
+}
+
+#lq-roundor .r-portal-cta {
+  background: #f7f4ef;
+  color: #231815;
+  border: 1px solid rgb(255 255 255 / .9);
+  box-shadow: 0 10px 26px rgb(0 0 0 / .22);
+}
+
+#lq-roundor .r-portal-cta:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+#lq-roundor .r-portal-cta .icon {
+  width: 15px;
+  height: 15px;
+}
+
+#lq-roundor .r-portal-secondary {
+  background: rgb(247 244 239 / .14);
+  color: #f7f4ef;
+  border: 1px solid rgb(247 244 239 / .38);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+#lq-roundor .r-portal-secondary:hover {
+  background: rgb(247 244 239 / .24);
+  transform: translateY(-2px);
+}
+
+#lq-roundor .r-portal-outro :is(.r-portal-overline, h2, p, .r-portal-actions) {
+  transform: translateY(28px);
+  opacity: 0;
+  transition: transform 1.05s cubic-bezier(.22, 1, .36, 1), opacity .85s cubic-bezier(.22, 1, .36, 1);
+}
+
+#lq-roundor .r-portal-outro[data-arrived="true"] :is(.r-portal-overline, h2, p, .r-portal-actions) {
+  transform: none;
+  opacity: 1;
+}
+
+#lq-roundor .r-portal-outro[data-arrived="true"] h2 {
+  transition-delay: .08s;
+}
+
+#lq-roundor .r-portal-outro[data-arrived="true"] p {
+  transition-delay: .18s;
+}
+
+#lq-roundor .r-portal-outro[data-arrived="true"] .r-portal-actions {
+  transition-delay: .28s;
+}
+
+@keyframes r-portal-rise {
+  from {
+    transform: translateY(3%);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #lq-roundor .r-portal-canvas {
+    animation: none;
+  }
+
+  #lq-roundor .r-portal-outro,
+  #lq-roundor .r-portal-outro * {
+    transition: none!important;
+    transform: none!important;
+  }
 }
 
 #lq-roundor .r-login-link {
