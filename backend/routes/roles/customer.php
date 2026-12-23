@@ -3,6 +3,7 @@
 use App\Http\Controllers\Customer\BriefController;
 use App\Http\Controllers\Customer\CustomerPageController;
 use App\Http\Controllers\Customer\OrderController;
+use App\Http\Controllers\Customer\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:customer'])->group(function (): void {
@@ -29,4 +30,7 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
         ->name('customer.brief.submit');
 
     Route::post('/pelanggan/pesanan', [OrderController::class, 'store'])->name('customer.orders.store');
+    Route::post('/pelanggan/pesanan/{order}/bayar', [PaymentController::class, 'initiate'])
+        ->whereNumber('order')
+        ->name('customer.payment.initiate');
 });
