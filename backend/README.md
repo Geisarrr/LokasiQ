@@ -62,8 +62,14 @@ Password semua akun awal: `password123`
 - **Otorisasi & Audit:** `BriefPolicy`, `OrderPolicy`, dan `PreviewPageRenderer` memastikan pelanggan tidak bisa mengakses brief/order milik akun lain (`403`), serta mencatat seluruh kejadian ke `audit_events`.
 - **Automated Tests:** 8 skenario end-to-end di `OrdersModuleTest` lulus penuh.
 
-### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
-- **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
+### Sudah Selesai — Tahap 3 (Modul `Payments` Bagian 1)
+- **Inisiasi Pembayaran Pelanggan:** `Customer\PaymentController` & `PaymentInitiationService` (`POST /pelanggan/pesanan/{order}/bayar`) membuat transaksi `payments` (`pending`), memanggil adapter `PaymentGatewayContract`, mengecek kapasitas aktif, dan tidak pernah menganggap redirect browser sebagai bukti lunas (**FR-03**).
+- **Adapter Payment Gateway:** `PaymentGatewayContract` & `MidtransGateway` (terikat di `AppServiceProvider`, konfigurasi di `config/services.php`) dengan verifikasi *signature* SHA-512 tahan *timing-attack* (`hash_equals`).
+- **Webhook Idempoten & Rekonsiliasi (AC-03 / AC-42):** `Webhooks\MidtransWebhookController` (`POST /webhooks/midtrans`, dikecualikan dari CSRF di `bootstrap/app.php`) & `PaymentWebhookService` menolak *signature* palsu (`403`), mengabaikan callback duplikat lewat `deduplication_key`, memvalidasi nominal/mata uang, mengunci maksimal 1 pembayaran teralokasi per pesanan (`allocated_at`), dan menandai pembayaran sukses kedua/terlambat untuk rekonsiliasi tanpa mereset SLA.
+- **Kalkulator SLA Jam Kerja Operasional:** `WorkingHoursCalculator` menghitung `area_choice_due_at` (+8 jam kerja) dan `original_report_due_at` (+24 jam kerja) mengikuti jam operasional Senin–Jumat 09.00–17.00 WIB serta kalender libur (`config/lokasiq.php`), disimpan dalam UTC.
+- **Automated Tests:** 6 skenario end-to-end di `PaymentsModuleTest` lulus penuh.
+
+### Roadmap Berikutnya (Tahap 4–9 sesuai PRD)
 - **Tahap 4 — Modul `Areas & Properties`:** Zona komersial berversi (`MultiPolygon`), katalog properti bersama (`Point` SRID 4326), deduplikasi unit fisik, verifikasi jarak jauh per pesanan, serta query spasial radius 500 m & 1 km (`ST_DWithin`).
 - **Tahap 5 — Modul `Analysis & Reports`:** Penawaran & penugasan mitra (`partner_offers`, `partner_assignments`), editor bobot wajib 100%, penilaian skor, penerbitan langsung oleh mitra aktif, snapshot laporan *immutable*, dan generate PDF (`laravel-dompdf`).
 - **Tahap 6 — Modul `Communication & Files`:** Pemisahan kanal percakapan `customer_admin` vs `admin_partner` serta penyimpanan berkas privat berotorisasi (`private_files`).
@@ -81,7 +87,7 @@ Password semua akun awal: `password123`
 | Database | SQLite (`database/database.sqlite`, `:memory:` untuk test) | **PostgreSQL + PostGIS** (`geography`/`geometry` SRID 4326) |
 | Template & UI | Blade (di `../frontend/resources/views`) + CSS/JS modular | Blade + Livewire 4 / Filament 5 + Leaflet (OSM) |
 | Autentikasi & Otorisasi | Laravel Session Auth + `EnsureUserHasRole` Middleware | Session Auth + Middleware + Policies/Gates server-side |
-| Pembayaran | *(Tahap 3)* | Midtrans melalui adapter (`PaymentGatewayContract`) |
+| Pembayaran | `PaymentGatewayContract` + `MidtransGateway` (sandbox/mock ready) | Midtrans produksi melalui adapter yang sama |
 | PDF & Storage | *(Tahap 5–6)* | `barryvdh/laravel-dompdf` + Laravel Private Filesystem |
 | Antrean & Penjadwalan | Database Queue (`jobs`) + Sync saat test | Laravel Queue (database driver) + Scheduler (cron) |
 | Pengujian & Formatter | **PHPUnit 12** & **Laravel Pint** | PHPUnit / Feature Tests (42 AC) + Laravel Pint |
@@ -101,6 +107,8 @@ backend/
 │   │   ├── OrderChangeStatus.php                  # Status perubahan scope/tenggat: Proposed, Accepted, Rejected, Expired
 │   │   ├── OrderStatus.php                        # Siklus status pesanan + helper consumesCapacity()
 │   │   ├── PackageStatus.php                      # Status paket: Draft, Active, Archived + isPurchasable()
+│   │   ├── PaymentEventStatus.php                 # Status pemrosesan inbox webhook pembayaran
+│   │   ├── PaymentStatus.php                      # Status pembayaran: Pending, Settled, Failed, Expired, Cancelled
 │   │   ├── UserRole.php                           # Enum role: Customer, Admin, Partner + homeRoute() & label()
 │   │   ├── UserStatus.php                         # Enum status akun: Active, Inactive + isActive() & label()
 │   │   └── WorkEventType.php                      # Jenis log kerja komponen: Started, Completed, CorrectionNote
@@ -115,9 +123,12 @@ backend/
 │   │   │   ├── Customer/
 │   │   │   │   ├── BriefController.php            # Simpan draf, ubah draf, & submit versi brief
 │   │   │   │   ├── CustomerPageController.php     # Seluruh halaman workspace pelanggan (/pelanggan/*)
-│   │   │   │   └── OrderController.php            # Buat pesanan & kunci snapshot harga saat checkout
+│   │   │   │   ├── OrderController.php            # Buat pesanan & kunci snapshot harga saat checkout
+│   │   │   │   └── PaymentController.php          # Inisiasi pembayaran pesanan (POST /pelanggan/pesanan/{order}/bayar)
 │   │   │   ├── Partner/
 │   │   │   │   └── PartnerPageController.php      # Seluruh halaman portal mitra (/mitra/*)
+│   │   │   ├── Webhooks/
+│   │   │   │   └── MidtransWebhookController.php  # Penerima callback server-to-server Midtrans (/webhooks/midtrans)
 │   │   │   └── Admin/
 │   │   │       ├── AdminPageController.php        # Seluruh halaman operasional admin (/admin/*)
 │   │   │       ├── PackageController.php          # Admin ubah paket, status aktif, & rincian harga komponen
@@ -146,7 +157,9 @@ backend/
 │   │   ├── OrderChange.php                        # Usulan & persetujuan perubahan brief/tenggat
 │   │   ├── OrderComponent.php                     # Snapshot terkunci komponen harga saat checkout
 │   │   ├── Package.php                            # Katalog paket + isPurchasable() & totalPriceIdr()
-│   │   ├── PackageComponent.php                   # Rincian komponen katalog paket
+│   │   │   ├── PackageComponent.php                   # Rincian komponen katalog paket
+│   │   ├── Payment.php                            # Percobaan pembayaran + alokasi tunggal & flag rekonsiliasi
+│   │   ├── PaymentEvent.php                       # Inbox webhook idempoten (deduplication_key unik)
 │   │   ├── PartnerProfile.php                     # Model profil mitra (PK/FK user_id)
 │   │   ├── User.php                               # Model user + cast Enum, normalisasi email, relasi briefs/orders
 │   │   └── WorkEvent.php                          # Log append-only mulai/selesai pekerjaan per komponen
@@ -160,9 +173,15 @@ backend/
 │   │   │   └── PackageCatalogService.php          # Update paket & komponen harga tanpa mengubah snapshot pesanan lama
 │   │   ├── Customer/
 │   │   │   ├── BriefService.php                   # Simpan draf & buat BriefVersion immutable (validasi Jabodetabek)
-│   │   │   └── OrderCheckoutService.php           # Buat Order + kunci OrderComponent snapshot + cek kapasitas pilot
+│   │   │   ├── OrderCheckoutService.php           # Buat Order + kunci OrderComponent snapshot + cek kapasitas pilot
+│   │   │   └── PaymentInitiationService.php       # Inisiasi transaksi pembayaran pending & simpan checkout URL
 │   │   ├── Partner/                               # Layanan mitra (penugasan, bobot, penerbitan laporan)
-│   │   └── Shared/                                # Layanan bersama (SLA jam kerja, spasial, pembayaran)
+│   │   └── Shared/
+│   │       ├── Payments/
+│   │       │   ├── MidtransGateway.php            # Implementasi adapter Midtrans + verifikasi SHA-512
+│   │       │   └── PaymentGatewayContract.php     # Kontrak interface payment gateway
+│   │       ├── PaymentWebhookService.php          # Proses webhook idempoten, alokasi, SLA, & rekonsiliasi
+│   │       └── WorkingHoursCalculator.php         # Kalkulator SLA jam kerja operasional WIB (skip akhir pekan & libur)
 │   └── Support/
 │       ├── PreviewData.php                        # Fixture data contoh sementara untuk tampilan UI
 │       └── PreviewPageRenderer.php                # Helper bersama render view Blade sesuai role
@@ -183,6 +202,7 @@ backend/
 │   │   ├── PackageComponentFactory.php            # Factory komponen katalog paket
 │   │   ├── PackageFactory.php                     # Factory paket (+ state active, archived, withStandardComponents)
 │   │   ├── PartnerProfileFactory.php              # Factory profil mitra (+ state paused)
+│   │   ├── PaymentFactory.php                     # Factory transaksi pembayaran (+ state settled)
 │   │   └── UserFactory.php                        # Factory user (+ state customer, admin, partner, inactive)
 │   ├── migrations/
 │   │   ├── 0001_01_01_000000_create_users_table.php
@@ -193,7 +213,8 @@ backend/
 │   │   ├── 2026_12_23_140352_create_audit_events_table.php
 │   │   ├── 2026_12_23_144628_create_packages_and_components_tables.php
 │   │   ├── 2026_12_23_144629_create_briefs_and_versions_tables.php
-│   │   └── 2026_12_23_144630_create_orders_and_lifecycle_tables.php
+│   │   ├── 2026_12_23_144630_create_orders_and_lifecycle_tables.php
+│   │   └── 2026_12_23_151447_create_payments_and_events_tables.php
 │   └── seeders/
 │       ├── DatabaseSeeder.php                     # Entry seeder utama (memanggil IdentitySeeder & PackageSeeder)
 │       ├── IdentitySeeder.php                     # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
@@ -201,19 +222,21 @@ backend/
 ├── routes/
 │   ├── console.php                                # Route perintah Artisan
 │   ├── web.php                                    # Entry router yang memuat seluruh file `routes/roles/*.php`
-│   └── roles/                                     # File route terpisah per role (59 route)
+│   └── roles/                                     # File route terpisah per role (61 route)
 │       ├── public.php                             # Route halaman publik (/, /paket, /ketentuan, /privasi, /demo)
 │       ├── auth.php                               # Route autentikasi (/masuk, /daftar, /keluar, /lupa-password, /reset-password)
-│       ├── customer.php                           # Route pelanggan (/pelanggan/* + POST/PUT brief & POST pesanan)
+│       ├── customer.php                           # Route pelanggan (/pelanggan/* + brief, pesanan, & inisiasi bayar)
 │       ├── partner.php                            # Route mitra (/mitra/*) — middleware auth + role:partner
-│       └── admin.php                              # Route admin (/admin/* + aksi mitra & PUT paket)
+│       ├── admin.php                              # Route admin (/admin/* + aksi mitra & PUT paket)
+│       └── webhooks.php                           # Route webhook eksternal (/webhooks/midtrans, tanpa CSRF, verifikasi SHA-512)
 ├── storage/                                       # Log, compiled Blade views, dan penyimpanan privat
 ├── tests/
 │   ├── Feature/
 │   │   ├── CustomerReferenceLayoutTest.php        # Uji tampilan pelanggan & aturan akses fixture
 │   │   ├── FrontendPreviewTest.php                # Uji render 44 halaman & keamanan rute dasar
 │   │   ├── IdentityAuthTest.php                   # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
-│   │   └── OrdersModuleTest.php                   # 8 uji end-to-end Tahap 2 (AC-01, AC-20, AC-35, FR-01, FR-02, FR-18, FR-29)
+│   │   ├── OrdersModuleTest.php                   # 8 uji end-to-end Tahap 2 (AC-01, AC-20, AC-35, FR-01, FR-02, FR-18, FR-29)
+│   │   └── PaymentsModuleTest.php                 # 6 uji end-to-end Tahap 3 (FR-03, AC-03, AC-42, SHA-512, SLA jam kerja)
 │   ├── Unit/
 │   │   └── ExampleTest.php
 │   └── TestCase.php
@@ -276,7 +299,7 @@ flowchart TD
 
 ## 6. Visualisasi ERD Database
 
-### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1 `Identity` + Tahap 2 `Orders`)
+### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1 `Identity` + Tahap 2 `Orders` + Tahap 3 `Payments`)
 
 ```mermaid
 erDiagram
@@ -295,6 +318,8 @@ erDiagram
     order_components ||--o{ work_events : "mencatat kerja"
     users ||--o{ work_events : "melakukan kerja"
     orders ||--o{ order_changes : "mencatat perubahan"
+    orders ||--o{ payments : "mencoba bayar"
+    payments ||--o{ payment_events : "menerima webhook"
 
     users {
         bigint id PK
@@ -382,6 +407,28 @@ erDiagram
         string event_type
         timestamp occurred_at
         timestamp recorded_at
+    }
+
+    payments {
+        bigint id PK
+        bigint order_id FK
+        string provider
+        string merchant_reference UK
+        string provider_reference
+        bigint amount_idr
+        string status
+        timestamp allocated_at
+        timestamp reconciliation_flagged_at
+    }
+
+    payment_events {
+        bigint id PK
+        bigint payment_id FK
+        string event_type
+        string deduplication_key UK
+        boolean signature_valid
+        string processing_status
+        timestamp received_at
     }
 
     audit_events {
