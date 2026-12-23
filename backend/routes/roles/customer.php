@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Customer\BriefController;
+use App\Http\Controllers\Customer\ConversationController;
 use App\Http\Controllers\Customer\CustomerPageController;
 use App\Http\Controllers\Customer\OrderAreaController;
 use App\Http\Controllers\Customer\OrderController;
@@ -51,4 +52,11 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
         ->whereNumber('order')
         ->where('version', '[1-9][0-9]*')
         ->name('customer.reports.export');
+
+    Route::get('/pelanggan/pesanan/{order}/percakapan/pesan', [ConversationController::class, 'index'])
+        ->whereNumber('order')
+        ->name('customer.orders.conversations.index');
+    Route::post('/pelanggan/pesanan/{order}/percakapan/pesan', [ConversationController::class, 'store'])
+        ->whereNumber('order')
+        ->name('customer.orders.conversations.store');
 });

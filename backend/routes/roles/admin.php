@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminPageController;
 use App\Http\Controllers\Admin\AreaCatalogController;
+use App\Http\Controllers\Admin\ConversationController;
 use App\Http\Controllers\Admin\OrderAreaController;
 use App\Http\Controllers\Admin\OrderPropertyController;
 use App\Http\Controllers\Admin\PackageController;
@@ -71,4 +72,17 @@ Route::middleware(['auth', 'role:admin'])->group(function (): void {
     Route::patch('/admin/penugasan-mitra/{assignment}/cabut', [PartnerAssignmentController::class, 'revoke'])
         ->whereNumber('assignment')
         ->name('admin.partner-assignments.revoke');
+
+    Route::get('/admin/pesanan/{order}/percakapan/{channel}', [ConversationController::class, 'index'])
+        ->whereNumber('order')
+        ->whereIn('channel', ['customer_admin', 'admin_partner'])
+        ->name('admin.orders.conversations.index');
+    Route::post('/admin/pesanan/{order}/percakapan/{channel}', [ConversationController::class, 'store'])
+        ->whereNumber('order')
+        ->whereIn('channel', ['customer_admin', 'admin_partner'])
+        ->name('admin.orders.conversations.store');
+    Route::post('/admin/pesanan/{order}/verifikasi/{verification}/berkas', [ConversationController::class, 'uploadVerificationEvidence'])
+        ->whereNumber('order')
+        ->whereNumber('verification')
+        ->name('admin.orders.verifications.files.store');
 });

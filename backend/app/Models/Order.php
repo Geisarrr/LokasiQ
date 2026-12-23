@@ -145,6 +145,16 @@ class Order extends Model
         return $this->hasMany(Report::class)->orderByDesc('version');
     }
 
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
+    public function privateFiles(): HasMany
+    {
+        return $this->hasMany(PrivateFile::class)->orderByDesc('created_at');
+    }
+
     public function bumpAnalysisInputRevision(): void
     {
         $this->increment('analysis_input_revision');
