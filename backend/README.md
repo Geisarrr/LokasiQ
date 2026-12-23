@@ -1,0 +1,323 @@
+# LokasiQ — Backend Documentation
+
+Dokumen ini menjadi acuan pengembangan **backend LokasiQ** (Laravel 13) yang berjalan pada branch `backend`, mengacu pada spesifikasi produk dan ERD 37 tabel di [../docs/LokasiQ-PRD-v0.2.md](../docs/LokasiQ-PRD-v0.2.md).
+
+---
+
+## 1. Overview
+
+**LokasiQ** adalah platform riset lokasi berbayar untuk calon pemilik *coffee shop* pertama di Jabodetabek (*takeaway* dan *dine-in*). Backend LokasiQ dibangun sebagai **aplikasi Laravel 13 monolith modular** yang dipisahkan foldernya dari tampilan UI:
+
+- **`backend/`** — Seluruh logika server, routing, middleware, autentikasi, model, migration, seeder, layanan bisnis, antrean, dan pengujian otomatis.
+- **`frontend/`** — Seluruh template Blade (`resources/views/`), CSS, JavaScript modular, serta entry publik (`public/`).
+
+Penghubungan keduanya dilakukan secara native oleh Laravel:
+- `backend/bootstrap/app.php` mengarahkan `usePublicPath()` ke `../frontend/public`.
+- `backend/config/view.php` mengarahkan jalur Blade view dan komponen ke `../frontend/resources/views`.
+- `frontend/public/index.php` memuat `vendor/autoload.php` dan `bootstrap/app.php` dari `../../backend/`.
+
+### Menjalankan Secara Lokal
+
+Dari root repositori:
+```sh
+npm run frontend:build   # menyalin aset CSS/JS frontend ke public/assets
+npm run backend:dev      # menjalankan server di http://127.0.0.1:8790
+npm run backend:test     # menjalankan seluruh test PHPUnit
+```
+
+Atau langsung dari folder `backend/`:
+```sh
+cd backend
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8790
+php artisan test --compact
+```
+
+### Akun Awal Pengembangan (`IdentitySeeder`)
+Password semua akun awal: `password123`
+
+| Role | Nama | Email | Redirect Beranda |
+| --- | --- | --- | --- |
+| `admin` | Dimas Pratama | `admin@lokasiq.test` | `/admin` |
+| `partner` | Raka Pradana | `mitra@lokasiq.test` | `/mitra` |
+| `customer` | Nara Aditya | `pelanggan@lokasiq.test` | `/pelanggan` |
+
+---
+
+## 2. Fitur-Fitur Backend
+
+### Sudah Selesai — Tahap 1 (Modul `Identity`)
+- **Autentikasi Sesi Nyata:** Registrasi pelanggan (`POST /daftar`), login (`POST /masuk`), logout (`POST /keluar`), lupa kata sandi (`POST /lupa-password`), dan reset kata sandi (`GET /reset-password/{token}` + `POST /reset-password`).
+- **Role Tunggal & Anti-Eskalasi (AC-21 / FR-20):** Registrasi publik selalu menetapkan `role = customer` dan `status = active` di server; input `role` dari publik diabaikan.
+- **Normalisasi Email Case-Insensitive:** Seluruh email dinormalkan ke huruf kecil sebelum validasi unik maupun penyimpanan.
+- **Rate Limiting Login:** Membatasi percobaan login gagal maksimal 5×/menit per kombinasi email + IP.
+- **Middleware Role & Pencabutan Sesi Nonaktif (FR-27):** `EnsureUserHasRole` memblokir akses lintas role (`403`) dan otomatis me-logout akun berstatus `inactive`.
+- **Manajemen Akun Mitra oleh Admin:** Admin dapat membuat akun `partner` beserta `partner_profiles` (`POST /admin/mitra`) dan mengubah status aktif/nonaktif (`PATCH /admin/mitra/{partner}/status`).
+- **Audit Trail *Append-Only*:** Mencatat `user.registered`, `user.logged_in`, `user.logged_out`, `user.password_reset`, `partner.account_created`, dan `partner.status_updated` ke tabel `audit_events`.
+
+### Roadmap Berikutnya (Tahap 2–9 sesuai PRD)
+- **Tahap 2 — Modul `Orders`:** Katalog paket & komponen harga (`packages`, `package_components`), simpan draf & versi brief (`briefs`, `brief_versions`), checkout dengan kunci snapshot harga/ketentuan (`orders`, `order_components`), `order_changes`, dan `work_events`.
+- **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
+- **Tahap 4 — Modul `Areas & Properties`:** Zona komersial berversi (`MultiPolygon`), katalog properti bersama (`Point` SRID 4326), deduplikasi unit fisik, verifikasi jarak jauh per pesanan, serta query spasial radius 500 m & 1 km (`ST_DWithin`).
+- **Tahap 5 — Modul `Analysis & Reports`:** Penawaran & penugasan mitra (`partner_offers`, `partner_assignments`), editor bobot wajib 100%, penilaian skor, penerbitan langsung oleh mitra aktif, snapshot laporan *immutable*, dan generate PDF (`laravel-dompdf`).
+- **Tahap 6 — Modul `Communication & Files`:** Pemisahan kanal percakapan `customer_admin` vs `admin_partner` serta penyimpanan berkas privat berotorisasi (`private_files`).
+- **Tahap 7 — Modul `Consultations, Support & Refund`:** Koordinasi konsultasi 30 menit, hak 1× *reschedule* (≥24 jam) + 1× pengecualian, koreksi laporan, 1× pencarian pengganti (7 hari), dan mesin refund berbasis persetujuan admin.
+- **Tahap 8 — Queue, Scheduler & Notifikasi:** Penawaran ulang mitra otomatis, pengingat batas pilih area/SLA/konsultasi, serta email transaksional.
+- **Tahap 9 — Integrasi Penuh & Kesiapan Pilot:** Mengganti fixture `PreviewData` di seluruh halaman dengan data database nyata dan validasi seluruh 42 AC.
+
+---
+
+## 3. Tech Stack
+
+| Lapisan | Saat Ini (Development) | Target Produksi (PRD) |
+| --- | --- | --- |
+| Bahasa & Framework | PHP 8.3+ / 8.5 & **Laravel 13** | PHP 8.4+ & **Laravel 13** |
+| Database | SQLite (`database/database.sqlite`, `:memory:` untuk test) | **PostgreSQL + PostGIS** (`geography`/`geometry` SRID 4326) |
+| Template & UI | Blade (di `../frontend/resources/views`) + CSS/JS modular | Blade + Livewire 4 / Filament 5 + Leaflet (OSM) |
+| Autentikasi & Otorisasi | Laravel Session Auth + `EnsureUserHasRole` Middleware | Session Auth + Middleware + Policies/Gates server-side |
+| Pembayaran | *(Tahap 3)* | Midtrans melalui adapter (`PaymentGatewayContract`) |
+| PDF & Storage | *(Tahap 5–6)* | `barryvdh/laravel-dompdf` + Laravel Private Filesystem |
+| Antrean & Penjadwalan | Database Queue (`jobs`) + Sync saat test | Laravel Queue (database driver) + Scheduler (cron) |
+| Pengujian & Formatter | **PHPUnit 12** & **Laravel Pint** | PHPUnit / Feature Tests (42 AC) + Laravel Pint |
+
+---
+
+## 4. Tree Folder `backend/` dan Isi Filenya
+
+```text
+backend/
+├── app/
+│   ├── Console/
+│   │   └── Commands/
+│   │       └── BuildFrontendAssets.php        # Perintah `artisan frontend:build` (copy CSS/JS frontend ke public)
+│   ├── Enums/
+│   │   ├── UserRole.php                       # Enum role: Customer, Admin, Partner + homeRoute() & label()
+│   │   └── UserStatus.php                     # Enum status akun: Active, Inactive + isActive() & label()
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/
+│   │   │   │   └── PartnerAccountController.php  # Admin buat akun mitra & ubah status aktif/nonaktif
+│   │   │   ├── Auth/
+│   │   │   │   ├── AuthController.php            # Register (customer), Login (rate limit), Logout
+│   │   │   │   └── PasswordResetController.php   # Kirim tautan lupa password & simpan password baru
+│   │   │   ├── Controller.php                    # Base controller Laravel
+│   │   │   └── FrontendController.php            # Renderer 44 halaman Blade + demo preview
+│   │   ├── Middleware/
+│   │   │   └── EnsureUserHasRole.php             # Cek login, status aktif, dan kecocokan role (alias: `role`)
+│   │   └── Requests/
+│   │       ├── Admin/
+│   │       │   └── CreatePartnerRequest.php      # Validasi & otorisasi pembuatan akun mitra oleh admin
+│   │       └── Auth/
+│   │           ├── ForgotPasswordRequest.php     # Normalisasi email & validasi lupa password
+│   │           ├── LoginRequest.php              # Normalisasi email, validasi login, & throttleKey()
+│   │           ├── RegisterRequest.php           # Normalisasi email, validasi daftar (tolak duplikat)
+│   │           └── ResetPasswordRequest.php      # Validasi token, email, & konfirmasi password baru
+│   ├── Models/
+│   │   ├── AuditEvent.php                     # Model log audit append-only + helper AuditEvent::record()
+│   │   ├── PartnerProfile.php                 # Model profil mitra (PK/FK user_id)
+│   │   └── User.php                           # Model user + cast Enum, normalisasi email, & helper role
+│   ├── Providers/
+│   │   └── AppServiceProvider.php             # Service provider utama aplikasi
+│   └── Support/
+│       └── PreviewData.php                    # Fixture data contoh sementara untuk tampilan UI
+├── bootstrap/
+│   ├── app.php                                # Bootstrap Laravel, alias middleware `role`, redirect auth/guest, & `usePublicPath`
+│   └── providers.php                          # Registrasi service provider
+├── config/
+│   ├── app.php, auth.php, cache.php, ...      # Konfigurasi standar Laravel
+│   ├── frontend.php                           # Katalog 44 definisi route halaman lintas role
+│   └── view.php                               # Mengarahkan path Blade view ke `../frontend/resources/views`
+├── database/
+│   ├── factories/
+│   │   ├── PartnerProfileFactory.php          # Factory profil mitra (+ state paused)
+│   │   └── UserFactory.php                    # Factory user (+ state customer, admin, partner, inactive)
+│   ├── migrations/
+│   │   ├── 0001_01_01_000000_create_users_table.php
+│   │   ├── 0001_01_01_000001_create_cache_table.php
+│   │   ├── 0001_01_01_000002_create_jobs_table.php
+│   │   ├── 2026_12_23_140350_add_role_and_status_to_users_table.php
+│   │   ├── 2026_12_23_140351_create_partner_profiles_table.php
+│   │   └── 2026_12_23_140352_create_audit_events_table.php
+│   └── seeders/
+│       ├── DatabaseSeeder.php                 # Entry seeder utama
+│       └── IdentitySeeder.php                 # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
+├── routes/
+│   ├── console.php                            # Route perintah Artisan
+│   └── web.php                                # Definisi 54 route web, auth, & grup middleware role
+├── storage/                                   # Log, compiled Blade views, dan penyimpanan privat
+├── tests/
+│   ├── Feature/
+│   │   ├── CustomerReferenceLayoutTest.php    # Uji tampilan pelanggan & aturan akses fixture
+│   │   ├── FrontendPreviewTest.php            # Uji render 44 halaman & keamanan rute dasar
+│   │   └── IdentityAuthTest.php               # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
+│   ├── Unit/
+│   │   └── ExampleTest.php
+│   └── TestCase.php
+├── artisan                                    # CLI Laravel
+├── composer.json & composer.lock              # Dependensi PHP terkunci
+├── phpunit.xml                                # Konfigurasi test (SQLite :memory:, mail/session array)
+├── .env.example                               # Template variabel lingkungan
+└── AGENTS.md / CLAUDE.md                      # Konvensi coding Laravel, Pint, & PHPUnit
+```
+
+---
+
+## 5. Visualisasi Flow MVC
+
+### A. Alur Umum MVC (Request → Response)
+
+```mermaid
+flowchart TD
+    Browser["Browser / Client"] --> PublicEntry["frontend/public/index.php"]
+    PublicEntry --> Bootstrap["backend/bootstrap/app.php"]
+    Bootstrap --> Router["Router (backend/routes/web.php)"]
+
+    Router --> MWGuest{"Middleware: guest"}
+    Router --> MWAuth{"Middleware: auth + role:*"}
+    Router --> PublicCtrl["FrontendController (Publik)"]
+
+    MWGuest -->|"Sudah login"| HomeRedirect["Redirect ke homeRoute() sesuai role"]
+    MWGuest -->|"Guest"| AuthForm["GET: FrontendController / POST: FormRequest"]
+
+    MWAuth -->|"Belum login"| LoginRedirect["Redirect 302 ke /masuk"]
+    MWAuth -->|"Status inactive"| ForceLogout["Logout + Hapus Sesi -> /masuk"]
+    MWAuth -->|"Role tidak cocok"| Forbidden["HTTP 403 Forbidden"]
+    MWAuth -->|"Lolos"| RoleCtrl["Controller (Workspace / Admin)"]
+
+    AuthForm --> Validate{"FormRequest Validation"}
+    Validate -->|"Gagal"| BackError["Redirect balik + @error & old()"]
+    Validate -->|"Lolos"| AuthCtrl["AuthController / PasswordResetController"]
+
+    AuthCtrl --> Models["Models & DB Transaction (User, PartnerProfile, AuditEvent)"]
+    RoleCtrl --> Models
+    Models --> DB[("Database")]
+
+    Models -->|"Aksi POST/PATCH"| ActionRedirect["Redirect 302 + Flash Status / Session"]
+    RoleCtrl -->|"Halaman GET"| BladeView["View Blade (frontend/resources/views)"]
+    PublicCtrl --> BladeView
+    BladeView --> Browser
+    ActionRedirect --> Browser
+```
+
+### B. Ringkasan Pemetaan Arah *Redirect* per Role
+
+| Role | Beranda (`homeRoute()`) | Akses Diizinkan | Jika Akses Role Lain |
+| --- | --- | --- | --- |
+| `customer` | `/pelanggan` | `/pelanggan/*`, publik, `POST /keluar` | `403 Forbidden` |
+| `partner` | `/mitra` | `/mitra/*`, publik, `POST /keluar` | `403 Forbidden` |
+| `admin` | `/admin` | `/admin/*`, `POST/PATCH /admin/mitra*`, publik, `POST /keluar` | `403 Forbidden` |
+| *Guest* | `/` | `/`, `/paket`, `/ketentuan`, `/privasi`, `/masuk`, `/daftar`, `/lupa-password`, `/reset-password*` | Redirect `302` ke `/masuk` |
+
+---
+
+## 6. Visualisasi ERD Database
+
+### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1: Modul `Identity`)
+
+```mermaid
+erDiagram
+    users ||--o| partner_profiles : "memiliki profil mitra"
+    users ||--o{ audit_events : "melakukan aksi"
+    users ||--o{ sessions : "memiliki sesi"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        timestamp email_verified_at
+        string password
+        string role "customer | admin | partner"
+        string status "active | inactive"
+        string phone
+        string remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    partner_profiles {
+        bigint user_id PK,FK
+        text bio
+        json supported_concepts "takeaway, dine_in"
+        boolean accepting_offers
+        tinyint max_active_orders
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    audit_events {
+        bigint id PK
+        bigint order_id "nullable, indexed"
+        bigint actor_id FK "nullable -> users.id"
+        string event_type
+        string subject_type
+        bigint subject_id
+        uuid correlation_id
+        text reason
+        json payload
+        timestamp recorded_at
+    }
+
+    password_reset_tokens {
+        string email PK
+        string token
+        timestamp created_at
+    }
+
+    sessions {
+        string id PK
+        bigint user_id FK
+        string ip_address
+        text user_agent
+        longtext payload
+        int last_activity
+    }
+```
+
+### B. Peta Arsitektur ERD Target Penuh (6 Modul / 37 Tabel Bisnis PRD)
+
+Diagram berikut merangkum hubungan entitas inti lintas modul yang akan dibangun bertahap dari Tahap 2 sampai Tahap 7 (detail lengkap tiap kolom & constraint ada di [LokasiQ-PRD-v0.2.md bagian 10](../docs/LokasiQ-PRD-v0.2.md)):
+
+```mermaid
+erDiagram
+    users ||--o| partner_profiles : "profil mitra"
+    users ||--o{ briefs : "menyusun"
+    briefs ||--o{ brief_versions : "berversi"
+    briefs ||--o| orders : "menjadi pesanan"
+    users ||--o{ orders : "membeli"
+
+    packages ||--|{ package_components : "merinci harga"
+    packages ||--o{ orders : "dipilih"
+    orders ||--|{ order_components : "mengunci harga"
+    order_components ||--o{ work_events : "log kerja"
+    orders ||--o{ payments : "pembayaran"
+    payments ||--o{ payment_events : "webhook"
+    payments ||--o{ refunds : "sumber refund"
+    refunds ||--|{ refund_items : "alokasi komponen"
+
+    areas ||--|{ area_versions : "batas zona"
+    orders ||--o{ order_areas : "pilihan area"
+    area_versions ||--o{ order_areas : "acuan zona"
+    properties ||--o{ property_listings : "iklan sumber"
+    data_sources ||--o{ property_listings : "sumber data"
+    orders ||--o{ order_properties : "kandidat properti"
+    properties ||--o{ order_properties : "unit fisik"
+    order_properties ||--o{ property_verifications : "verifikasi ulang"
+
+    orders ||--o{ partner_offers : "tawaran tugas"
+    partner_offers ||--o| partner_assignments : "penugasan aktif"
+    partner_assignments ||--o{ analyses : "mengerjakan"
+    analyses ||--|{ analysis_criteria : "bobot 100 persen"
+    analyses ||--o{ candidate_assessments : "penilaian"
+    analyses ||--o| reports : "terbit immutable"
+    reports ||--|{ report_properties : "properti laporan"
+
+    orders ||--o| consultations : "hak 30 menit"
+    consultations ||--o{ consultation_appointments : "jadwal sesi"
+    orders ||--o{ support_requests : "koreksi dan refund"
+    orders ||--o| replacement_searches : "1x pengganti 7 hari"
+
+    orders ||--o{ conversations : "2 kanal terpisah"
+    conversations ||--o{ messages : "pesan"
+    orders ||--o{ private_files : "berkas privat"
+    orders o|--o{ audit_events : "jejak audit"
+```
