@@ -15,6 +15,7 @@ return [
         'working_days' => [1, 2, 3, 4, 5],
         'workday_start' => '09:00',
         'workday_end' => '17:00',
+        'holidays' => [],
         'area_recommendation_hours' => 4,
         'area_choice_hours' => 8,
         'report_working_hours' => 24,
