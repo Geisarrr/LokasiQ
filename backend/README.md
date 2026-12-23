@@ -59,7 +59,8 @@ Password semua akun awal: `password123`
 - **Langkah 1 (Selesai):** Enum Modul `Orders` (`CoffeeConcept`, `PackageStatus`, `OrderStatus`, `WorkEventType`, `OrderChangeStatus`) dan konfigurasi operasional `config/lokasiq.php` (wilayah Jabodetabek, kapasitas pilot, SLA jam kerja).
 - **Langkah 2 (Selesai):** Migration 8 tabel Modul `Orders` (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`) lengkap dengan composite FK PostgreSQL, `restrictOnDelete`, dan snapshot harga.
 - **Langkah 3 (Selesai):** 8 Model Eloquent + relasi `User`, 6 Factory, serta `PackageSeeder` idempoten (paket awal `coffee_starter_v1` dalam status `draft` dengan 3 komponen `property_search`, `analysis_report`, `consultation`).
-- **Langkah 4–6 (Berikutnya):** Policies & Services (`BriefPolicy`, `OrderPolicy`, `BriefService`, `OrderCheckoutService`, `PackageCatalogService`), Form Requests, Controllers & Routes per role, serta `OrdersModuleTest`.
+- **Langkah 4 (Selesai):** Policies (`BriefPolicy`, `OrderPolicy`) & Services per role (`Services/Customer/BriefService`, `Services/Customer/OrderCheckoutService`, `Services/Admin/PackageCatalogService`) dengan transaksi atomik, kunci snapshot harga/ketentuan, validasi Jabodetabek, dan batas kapasitas pilot.
+- **Langkah 5–6 (Berikutnya):** Form Requests, Controllers & Routes per role (`Customer\BriefController`, `Customer\OrderController`, `Admin\PackageController`), serta `OrdersModuleTest`.
 
 ### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
 - **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
@@ -142,12 +143,17 @@ backend/
 │   │   ├── PartnerProfile.php                     # Model profil mitra (PK/FK user_id)
 │   │   ├── User.php                               # Model user + cast Enum, normalisasi email, relasi briefs/orders
 │   │   └── WorkEvent.php                          # Log append-only mulai/selesai pekerjaan per komponen
-│   ├── Policies/                                  # Authorization Policies per resource (siap untuk Tahap 2+)
+│   ├── Policies/                                  # Authorization Policies per resource
+│   │   ├── BriefPolicy.php                        # Izin lihat/ubah/kirim brief milik pelanggan sendiri
+│   │   └── OrderPolicy.php                        # Izin lihat & checkout pesanan milik pelanggan sendiri
 │   ├── Providers/
 │   │   └── AppServiceProvider.php                 # Service provider utama aplikasi
 │   ├── Services/                                  # Logika bisnis dikelompokkan per role + shared
-│   │   ├── Admin/                                 # Layanan operasional admin (kurasi, verifikasi, refund)
-│   │   ├── Customer/                              # Layanan pelanggan (brief, checkout, pilihan area)
+│   │   ├── Admin/
+│   │   │   └── PackageCatalogService.php          # Update paket & komponen harga tanpa mengubah snapshot pesanan lama
+│   │   ├── Customer/
+│   │   │   ├── BriefService.php                   # Simpan draf & buat BriefVersion immutable (validasi Jabodetabek)
+│   │   │   └── OrderCheckoutService.php           # Buat Order + kunci OrderComponent snapshot + cek kapasitas pilot
 │   │   ├── Partner/                               # Layanan mitra (penugasan, bobot, penerbitan laporan)
 │   │   └── Shared/                                # Layanan bersama (SLA jam kerja, spasial, pembayaran)
 │   └── Support/
