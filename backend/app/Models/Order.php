@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OrderAreaStatus;
 use App\Enums\OrderStatus;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -99,6 +100,26 @@ class Order extends Model
     public function allocatedPayment(): ?Payment
     {
         return $this->payments()->whereNotNull('allocated_at')->first();
+    }
+
+    public function orderAreas(): HasMany
+    {
+        return $this->hasMany(OrderArea::class)->orderBy('recommendation_round')->orderBy('id');
+    }
+
+    public function selectedOrderAreas(): HasMany
+    {
+        return $this->hasMany(OrderArea::class)->where('status', OrderAreaStatus::Selected->value);
+    }
+
+    public function orderProperties(): HasMany
+    {
+        return $this->hasMany(OrderProperty::class)->orderBy('id');
+    }
+
+    public function bumpAnalysisInputRevision(): void
+    {
+        $this->increment('analysis_input_revision');
     }
 
     public function scopeConsumingCapacity(Builder $query): Builder
