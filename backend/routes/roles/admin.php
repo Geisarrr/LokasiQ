@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminPageController;
+use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PartnerAccountController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,4 +24,8 @@ Route::middleware(['auth', 'role:admin'])->group(function (): void {
     Route::patch('/admin/mitra/{partner}/status', [PartnerAccountController::class, 'toggleStatus'])
         ->whereNumber('partner')
         ->name('admin.partners.toggle-status');
+
+    Route::put('/admin/paket/{package}', [PackageController::class, 'update'])
+        ->whereNumber('package')
+        ->name('admin.package.update');
 });

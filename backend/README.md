@@ -60,7 +60,8 @@ Password semua akun awal: `password123`
 - **Langkah 2 (Selesai):** Migration 8 tabel Modul `Orders` (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`) lengkap dengan composite FK PostgreSQL, `restrictOnDelete`, dan snapshot harga.
 - **Langkah 3 (Selesai):** 8 Model Eloquent + relasi `User`, 6 Factory, serta `PackageSeeder` idempoten (paket awal `coffee_starter_v1` dalam status `draft` dengan 3 komponen `property_search`, `analysis_report`, `consultation`).
 - **Langkah 4 (Selesai):** Policies (`BriefPolicy`, `OrderPolicy`) & Services per role (`Services/Customer/BriefService`, `Services/Customer/OrderCheckoutService`, `Services/Admin/PackageCatalogService`) dengan transaksi atomik, kunci snapshot harga/ketentuan, validasi Jabodetabek, dan batas kapasitas pilot.
-- **Langkah 5–6 (Berikutnya):** Form Requests, Controllers & Routes per role (`Customer\BriefController`, `Customer\OrderController`, `Admin\PackageController`), serta `OrdersModuleTest`.
+- **Langkah 5 (Selesai):** Form Requests, Controllers & Routes per role (`Customer\BriefController`, `Customer\OrderController`, `Admin\PackageController`) serta dukungan render order database nyata dengan pengecekan `OrderPolicy` di `PreviewPageRenderer`.
+- **Langkah 6 (Berikutnya):** Automated Feature Tests (`OrdersModuleTest`) untuk menguji AC-01, AC-20, AC-35, FR-01, FR-02, FR-18, FR-29, dan isolasi akses lintas pelanggan.
 
 ### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
 - **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
@@ -113,11 +114,14 @@ backend/
 │   │   │   │   ├── AuthController.php             # Register (customer), Login (rate limit), Logout
 │   │   │   │   └── PasswordResetController.php    # Kirim tautan lupa password & simpan password baru
 │   │   │   ├── Customer/
-│   │   │   │   └── CustomerPageController.php     # Seluruh halaman workspace pelanggan (/pelanggan/*)
+│   │   │   │   ├── BriefController.php            # Simpan draf, ubah draf, & submit versi brief
+│   │   │   │   ├── CustomerPageController.php     # Seluruh halaman workspace pelanggan (/pelanggan/*)
+│   │   │   │   └── OrderController.php            # Buat pesanan & kunci snapshot harga saat checkout
 │   │   │   ├── Partner/
 │   │   │   │   └── PartnerPageController.php      # Seluruh halaman portal mitra (/mitra/*)
 │   │   │   └── Admin/
 │   │   │       ├── AdminPageController.php        # Seluruh halaman operasional admin (/admin/*)
+│   │   │       ├── PackageController.php          # Admin ubah paket, status aktif, & rincian harga komponen
 │   │   │       └── PartnerAccountController.php   # Admin buat akun mitra & ubah status aktif/nonaktif
 │   │   ├── Middleware/
 │   │   │   └── EnsureUserHasRole.php              # Cek login, status aktif, & kecocokan role (alias: `role`)
@@ -127,10 +131,14 @@ backend/
 │   │       │   ├── LoginRequest.php               # Normalisasi email, validasi login, & throttleKey()
 │   │       │   ├── RegisterRequest.php            # Normalisasi email, validasi daftar (tolak duplikat)
 │   │       │   └── ResetPasswordRequest.php       # Validasi token, email, & konfirmasi password baru
-│   │       ├── Customer/                          # Siap untuk Tahap 2+ (brief, pilihan area, permintaan layanan)
+│   │       ├── Customer/
+│   │       │   ├── CreateOrderRequest.php         # Validasi brief_id & package_id untuk checkout
+│   │       │   ├── SaveBriefDraftRequest.php      # Validasi fleksibel draf brief pelanggan
+│   │       │   └── SubmitBriefRequest.php         # Validasi ketat FR-01 & FR-02 (Jabodetabek, konsep, wajib)
 │   │       ├── Partner/                           # Siap untuk Tahap 5+ (tawaran, bobot analisis, terbit laporan)
 │   │       └── Admin/
-│   │           └── CreatePartnerRequest.php       # Validasi & otorisasi pembuatan akun mitra oleh admin
+│   │           ├── CreatePartnerRequest.php       # Validasi & otorisasi pembuatan akun mitra oleh admin
+│   │           └── UpdatePackageRequest.php       # Validasi paket & komponen harga rupiah non-negatif
 │   ├── Models/                                    # Shared Eloquent models lintas role
 │   │   ├── AuditEvent.php                         # Model log audit append-only + helper AuditEvent::record()
 │   │   ├── Brief.php                              # Draf brief pelanggan + relasi versions(), latestVersion(), order()
@@ -194,12 +202,12 @@ backend/
 ├── routes/
 │   ├── console.php                                # Route perintah Artisan
 │   ├── web.php                                    # Entry router yang memuat seluruh file `routes/roles/*.php`
-│   └── roles/                                     # File route terpisah per role
+│   └── roles/                                     # File route terpisah per role (59 route)
 │       ├── public.php                             # Route halaman publik (/, /paket, /ketentuan, /privasi, /demo)
 │       ├── auth.php                               # Route autentikasi (/masuk, /daftar, /keluar, /lupa-password, /reset-password)
-│       ├── customer.php                           # Route pelanggan (/pelanggan/*) — middleware auth + role:customer
+│       ├── customer.php                           # Route pelanggan (/pelanggan/* + POST/PUT brief & POST pesanan)
 │       ├── partner.php                            # Route mitra (/mitra/*) — middleware auth + role:partner
-│       └── admin.php                              # Route admin (/admin/*) — middleware auth + role:admin
+│       └── admin.php                              # Route admin (/admin/* + aksi mitra & PUT paket)
 ├── storage/                                       # Log, compiled Blade views, dan penyimpanan privat
 ├── tests/
 │   ├── Feature/

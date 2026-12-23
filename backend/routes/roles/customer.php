@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Customer\BriefController;
 use App\Http\Controllers\Customer\CustomerPageController;
+use App\Http\Controllers\Customer\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:customer'])->group(function (): void {
@@ -17,4 +19,14 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
             ->where('version', '[1-9][0-9]*')
             ->name($name);
     }
+
+    Route::post('/pelanggan/brief', [BriefController::class, 'storeDraft'])->name('customer.brief.store');
+    Route::put('/pelanggan/brief/{brief}', [BriefController::class, 'updateDraft'])
+        ->whereNumber('brief')
+        ->name('customer.brief.update');
+    Route::post('/pelanggan/brief/{brief}/kirim', [BriefController::class, 'submit'])
+        ->whereNumber('brief')
+        ->name('customer.brief.submit');
+
+    Route::post('/pelanggan/pesanan', [OrderController::class, 'store'])->name('customer.orders.store');
 });
