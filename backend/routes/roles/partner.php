@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Partner\AnalysisController;
+use App\Http\Controllers\Partner\PartnerOfferController;
 use App\Http\Controllers\Partner\PartnerPageController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +19,27 @@ Route::middleware(['auth', 'role:partner'])->group(function (): void {
             ->where('version', '[1-9][0-9]*')
             ->name($name);
     }
+
+    Route::post('/mitra/tawaran/{offer}/terima', [PartnerOfferController::class, 'accept'])
+        ->whereNumber('offer')
+        ->name('partner.offers.accept');
+    Route::post('/mitra/tawaran/{offer}/tolak', [PartnerOfferController::class, 'decline'])
+        ->whereNumber('offer')
+        ->name('partner.offers.decline');
+
+    Route::post('/mitra/penugasan/{order}/analisis/kriteria', [AnalysisController::class, 'saveCriteria'])
+        ->whereNumber('order')
+        ->name('partner.analyses.criteria.store');
+    Route::post('/mitra/penugasan/{order}/analisis/{analysis}/perbaikan', [AnalysisController::class, 'requestFix'])
+        ->whereNumber('order')
+        ->whereNumber('analysis')
+        ->name('partner.analyses.request-fix');
+    Route::post('/mitra/penugasan/{order}/analisis/{analysis}/nilai', [AnalysisController::class, 'evaluate'])
+        ->whereNumber('order')
+        ->whereNumber('analysis')
+        ->name('partner.analyses.evaluate');
+    Route::post('/mitra/penugasan/{order}/analisis/{analysis}/terbitkan', [AnalysisController::class, 'publish'])
+        ->whereNumber('order')
+        ->whereNumber('analysis')
+        ->name('partner.analyses.publish');
 });

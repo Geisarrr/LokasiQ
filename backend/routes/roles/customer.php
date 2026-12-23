@@ -5,6 +5,7 @@ use App\Http\Controllers\Customer\CustomerPageController;
 use App\Http\Controllers\Customer\OrderAreaController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Customer\PaymentController;
+use App\Http\Controllers\Customer\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:customer'])->group(function (): void {
@@ -41,4 +42,13 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
     Route::post('/pelanggan/pesanan/{order}/area/pilih', [OrderAreaController::class, 'select'])
         ->whereNumber('order')
         ->name('customer.orders.areas.select');
+
+    Route::get('/pelanggan/pesanan/{order}/laporan/{version}/data', [ReportController::class, 'show'])
+        ->whereNumber('order')
+        ->where('version', '[1-9][0-9]*')
+        ->name('customer.reports.data');
+    Route::get('/pelanggan/pesanan/{order}/laporan/{version}/ekspor', [ReportController::class, 'export'])
+        ->whereNumber('order')
+        ->where('version', '[1-9][0-9]*')
+        ->name('customer.reports.export');
 });

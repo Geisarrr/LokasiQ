@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\OrderAreaController;
 use App\Http\Controllers\Admin\OrderPropertyController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PartnerAccountController;
+use App\Http\Controllers\Admin\PartnerAssignmentController;
 use App\Http\Controllers\Admin\PropertyCatalogController;
 use Illuminate\Support\Facades\Route;
 
@@ -63,4 +64,11 @@ Route::middleware(['auth', 'role:admin'])->group(function (): void {
         ->whereNumber('order')
         ->whereNumber('orderProperty')
         ->name('admin.orders.properties.verifications.store');
+
+    Route::post('/admin/pesanan/{order}/tawaran-mitra', [PartnerAssignmentController::class, 'offer'])
+        ->whereNumber('order')
+        ->name('admin.orders.partner-offers.store');
+    Route::patch('/admin/penugasan-mitra/{assignment}/cabut', [PartnerAssignmentController::class, 'revoke'])
+        ->whereNumber('assignment')
+        ->name('admin.partner-assignments.revoke');
 });
