@@ -91,6 +91,16 @@ class Order extends Model
         return $this->hasMany(OrderChange::class)->latest('proposed_at');
     }
 
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class)->latest('id');
+    }
+
+    public function allocatedPayment(): ?Payment
+    {
+        return $this->payments()->whereNotNull('allocated_at')->first();
+    }
+
     public function scopeConsumingCapacity(Builder $query): Builder
     {
         return $query->whereIn('status', OrderStatus::capacityStatusValues());
