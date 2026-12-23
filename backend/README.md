@@ -69,8 +69,15 @@ Password semua akun awal: `password123`
 - **Kalkulator SLA Jam Kerja Operasional:** `WorkingHoursCalculator` menghitung `area_choice_due_at` (+8 jam kerja) dan `original_report_due_at` (+24 jam kerja) mengikuti jam operasional Senin–Jumat 09.00–17.00 WIB serta kalender libur (`config/lokasiq.php`), disimpan dalam UTC.
 - **Automated Tests:** 6 skenario end-to-end di `PaymentsModuleTest` lulus penuh.
 
-### Roadmap Berikutnya (Tahap 4–9 sesuai PRD)
-- **Tahap 4 — Modul `Areas & Properties`:** Zona komersial berversi (`MultiPolygon`), katalog properti bersama (`Point` SRID 4326), deduplikasi unit fisik, verifikasi jarak jauh per pesanan, serta query spasial radius 500 m & 1 km (`ST_DWithin`).
+### Sudah Selesai — Tahap 4 (Modul `Areas & Properties`)
+- **Katalog Zona Komersial Berversi (FR-04 / AC-38):** `areas` dan `area_versions` (GeoJSON `MultiPolygon` + centroid + sumber & keterbatasan data) dikelola admin melalui `AreaCatalogController` & `AreaCatalogService` (`POST /admin/area`, `POST /admin/area/{area}/versi`, `PATCH /admin/area/{area}/arsip`). Perubahan batas selalu membuat versi baru tanpa mengubah versi lama yang sudah dipakai pesanan.
+- **Rekomendasi & Pemilihan Area (FR-04 / FR-05 / AC-01 / AC-39):** Admin menyusun draf kandidat internal (`POST /admin/pesanan/{order}/area/draf`) yang tersembunyi dari pelanggan, lalu mengirim rekomendasi terkurasi (`POST /admin/pesanan/{order}/area/kirim`). Pelanggan memilih maksimal 3 area (termasuk lintas kota Jabodetabek) via `Customer\OrderAreaController` & `AreaSelectionService` (`GET /pelanggan/pesanan/{order}/area`, `POST /pelanggan/pesanan/{order}/area/pilih`) dengan validasi batas waktu & kepemilikan pesanan yang sama.
+- **Katalog Properti Bersama & Deduplikasi Unit Fisik (FR-06 / FR-30 / FR-31 / AC-36):** `data_sources`, `properties`, dan `property_listings` memungkinkan banyak iklan/agen ditautkan ke satu unit fisik yang sama (`POST /admin/properti`, `POST /admin/properti/{property}/listing`), sementara dua unit berbeda dalam satu gedung dibedakan lewat `unit_reference`. Izin publikasi kontak dikontrol eksplisit via `contact_share_allowed`.
+- **Mulai Pencarian & Verifikasi Per Pesanan (FR-07 / FR-08 / AC-02 / AC-04 / AC-28 / AC-37):** `OrderPropertyController` & `OrderPropertyService` mencatat `WorkEvent::Started` eksplisit pada komponen `property_search` (`POST /admin/pesanan/{order}/pencarian/mulai`), menautkan kandidat unik per `(order_id, property_id)` pada zona terpilih (`POST /admin/pesanan/{order}/properti`), dan merekam bukti `property_verifications` *append-only* (`POST /admin/pesanan/{order}/properti/{orderProperty}/verifikasi`) dengan aturan nilai *unknown*/belum terkonfirmasi tidak pernah meloloskan kriteria wajib.
+- **Layanan Spasial Radius 500 m & 1 km (FR-09 / AC-05):** `SpatialService` menghitung jarak geodesik Haversine (SRID 4326), pengecekan titik dalam batas poligon GeoJSON, serta peringatan keterbatasan eksplisit bila data POI kosong.
+- **Seeder & Automated Tests:** `DataSourceSeeder` & `AreaCatalogSeeder` (6 zona komersial lintas Jabodetabek) serta 6 skenario end-to-end di `AreasAndPropertiesModuleTest` lulus penuh.
+
+### Roadmap Berikutnya (Tahap 5–9 sesuai PRD)
 - **Tahap 5 — Modul `Analysis & Reports`:** Penawaran & penugasan mitra (`partner_offers`, `partner_assignments`), editor bobot wajib 100%, penilaian skor, penerbitan langsung oleh mitra aktif, snapshot laporan *immutable*, dan generate PDF (`laravel-dompdf`).
 - **Tahap 6 — Modul `Communication & Files`:** Pemisahan kanal percakapan `customer_admin` vs `admin_partner` serta penyimpanan berkas privat berotorisasi (`private_files`).
 - **Tahap 7 — Modul `Consultations, Support & Refund`:** Koordinasi konsultasi 30 menit, hak 1× *reschedule* (≥24 jam) + 1× pengecualian, koreksi laporan, 1× pencarian pengganti (7 hari), dan mesin refund berbasis persetujuan admin.
@@ -103,14 +110,21 @@ backend/
 │   │   └── Commands/
 │   │       └── BuildFrontendAssets.php            # Perintah `artisan frontend:build` (copy CSS/JS frontend ke public)
 │   ├── Enums/                                     # Shared enums lintas role
+│   │   ├── AreaStatus.php                         # Status katalog zona: Active, Archived
 │   │   ├── CoffeeConcept.php                      # Konsep usaha: Takeaway, DineIn
+│   │   ├── CoordinatePrecision.php                # Ketepatan koordinat: Exact, Street, Approximate
+│   │   ├── DataSourceType.php                     # Jenis sumber data: ListingPortal, AgentDirect, OwnerDirect, OSM, BPS
+│   │   ├── OrderAreaStatus.php                    # Status rekomendasi area: Draft, Sent, Selected, Rejected, Superseded
 │   │   ├── OrderChangeStatus.php                  # Status perubahan scope/tenggat: Proposed, Accepted, Rejected, Expired
+│   │   ├── OrderPropertyStage.php                 # Tahap kandidat properti: Sourced, Verifying, Verified, Shortlisted, Rejected
 │   │   ├── OrderStatus.php                        # Siklus status pesanan + helper consumesCapacity()
 │   │   ├── PackageStatus.php                      # Status paket: Draft, Active, Archived + isPurchasable()
 │   │   ├── PaymentEventStatus.php                 # Status pemrosesan inbox webhook pembayaran
 │   │   ├── PaymentStatus.php                      # Status pembayaran: Pending, Settled, Failed, Expired, Cancelled
+│   │   ├── PropertyCatalogStatus.php              # Status katalog properti/sumber: Active, Archived
 │   │   ├── UserRole.php                           # Enum role: Customer, Admin, Partner + homeRoute() & label()
 │   │   ├── UserStatus.php                         # Enum status akun: Active, Inactive + isActive() & label()
+│   │   ├── VerificationStatus.php                 # Status verifikasi: Found, Unconfirmed, ConfirmedAvailable, Unavailable, Expired
 │   │   └── WorkEventType.php                      # Jenis log kerja komponen: Started, Completed, CorrectionNote
 │   ├── Http/
 │   │   ├── Controllers/                           # Dikelompokkan per role user
@@ -123,6 +137,7 @@ backend/
 │   │   │   ├── Customer/
 │   │   │   │   ├── BriefController.php            # Simpan draf, ubah draf, & submit versi brief
 │   │   │   │   ├── CustomerPageController.php     # Seluruh halaman workspace pelanggan (/pelanggan/*)
+│   │   │   │   ├── OrderAreaController.php        # Lihat rekomendasi dikirim & pilih maks 3 area (/pelanggan/pesanan/{order}/area*)
 │   │   │   │   ├── OrderController.php            # Buat pesanan & kunci snapshot harga saat checkout
 │   │   │   │   └── PaymentController.php          # Inisiasi pembayaran pesanan (POST /pelanggan/pesanan/{order}/bayar)
 │   │   │   ├── Partner/
@@ -131,8 +146,12 @@ backend/
 │   │   │   │   └── MidtransWebhookController.php  # Penerima callback server-to-server Midtrans (/webhooks/midtrans)
 │   │   │   └── Admin/
 │   │   │       ├── AdminPageController.php        # Seluruh halaman operasional admin (/admin/*)
+│   │   │       ├── AreaCatalogController.php      # Kelola zona komersial, versi baru batas, & arsip area
+│   │   │       ├── OrderAreaController.php        # Susun draf kandidat area & kirim rekomendasi ke pelanggan
+│   │   │       ├── OrderPropertyController.php    # Mulai pencarian properti, tautkan kandidat, & catat verifikasi
 │   │   │       ├── PackageController.php          # Admin ubah paket, status aktif, & rincian harga komponen
-│   │   │       └── PartnerAccountController.php   # Admin buat akun mitra & ubah status aktif/nonaktif
+│   │   │       ├── PartnerAccountController.php   # Admin buat akun mitra & ubah status aktif/nonaktif
+│   │   │       └── PropertyCatalogController.php  # Kelola katalog unit fisik properti & tautan multi-listing
 │   │   ├── Middleware/
 │   │   │   └── EnsureUserHasRole.php              # Cek login, status aktif, & kecocokan role (alias: `role`)
 │   │   └── Requests/                              # Validasi Form Request dikelompokkan per role
@@ -144,23 +163,39 @@ backend/
 │   │       ├── Customer/
 │   │       │   ├── CreateOrderRequest.php         # Validasi brief_id & package_id untuk checkout
 │   │       │   ├── SaveBriefDraftRequest.php      # Validasi fleksibel draf brief pelanggan
+│   │       │   ├── SelectOrderAreasRequest.php    # Validasi pilihan maks 3 area rekomendasi oleh pelanggan
 │   │       │   └── SubmitBriefRequest.php         # Validasi ketat FR-01 & FR-02 (Jabodetabek, konsep, wajib)
 │   │       ├── Partner/                           # Siap untuk Tahap 5+ (tawaran, bobot analisis, terbit laporan)
 │   │       └── Admin/
+│   │           ├── AttachOrderPropertyRequest.php # Validasi tautan unit properti ke zona terpilih pesanan
+│   │           ├── AttachPropertyListingRequest.php # Validasi tautan listing sumber & izin bagi kontak
 │   │           ├── CreatePartnerRequest.php       # Validasi & otorisasi pembuatan akun mitra oleh admin
+│   │           ├── RecordPropertyVerificationRequest.php # Validasi bukti verifikasi jarak jauh per pesanan
+│   │           ├── SendOrderAreasRequest.php      # Validasi pengiriman rekomendasi area ke pelanggan
+│   │           ├── StoreAreaRequest.php           # Validasi pembuatan zona komersial Jabodetabek + GeoJSON
+│   │           ├── StoreAreaVersionRequest.php    # Validasi pembuatan versi baru batas zona
+│   │           ├── StorePropertyRequest.php       # Validasi pembuatan unit fisik properti katalog bersama
 │   │           └── UpdatePackageRequest.php       # Validasi paket & komponen harga rupiah non-negatif
 │   ├── Models/                                    # Shared Eloquent models lintas role
+│   │   ├── Area.php                               # Katalog zona komersial terkurasi + latestVersion()
+│   │   ├── AreaVersion.php                        # Snapshot immutable batas GeoJSON & konteks area
 │   │   ├── AuditEvent.php                         # Model log audit append-only + helper AuditEvent::record()
 │   │   ├── Brief.php                              # Draf brief pelanggan + relasi versions(), latestVersion(), order()
 │   │   ├── BriefVersion.php                       # Snapshot immutable versi brief (concept + requirements JSON)
-│   │   ├── Order.php                              # Pesanan pelanggan + scopeConsumingCapacity() & hasPropertySearchStarted()
+│   │   ├── DataSource.php                         # Sumber listing/dataset (OSM, BPS, Agen, Pemilik)
+│   │   ├── Order.php                              # Pesanan pelanggan + orderAreas(), orderProperties(), capacity scope
+│   │   ├── OrderArea.php                          # Kandidat/pilihan area per putaran rekomendasi
 │   │   ├── OrderChange.php                        # Usulan & persetujuan perubahan brief/tenggat
 │   │   ├── OrderComponent.php                     # Snapshot terkunci komponen harga saat checkout
+│   │   ├── OrderProperty.php                      # Kandidat properti unik per pesanan + latestVerification()
 │   │   ├── Package.php                            # Katalog paket + isPurchasable() & totalPriceIdr()
-│   │   │   ├── PackageComponent.php                   # Rincian komponen katalog paket
+│   │   ├── PackageComponent.php                   # Rincian komponen katalog paket
+│   │   ├── PartnerProfile.php                     # Model profil mitra (PK/FK user_id)
 │   │   ├── Payment.php                            # Percobaan pembayaran + alokasi tunggal & flag rekonsiliasi
 │   │   ├── PaymentEvent.php                       # Inbox webhook idempoten (deduplication_key unik)
-│   │   ├── PartnerProfile.php                     # Model profil mitra (PK/FK user_id)
+│   │   ├── Property.php                           # Unit fisik sewa bersama (unit_reference + koordinat)
+│   │   ├── PropertyListing.php                    # Multi-listing sumber + helper shareableContactSnapshot()
+│   │   ├── PropertyVerification.php               # Bukti verifikasi append-only + isEligibleForFulfillment()
 │   │   ├── User.php                               # Model user + cast Enum, normalisasi email, relasi briefs/orders
 │   │   └── WorkEvent.php                          # Log append-only mulai/selesai pekerjaan per komponen
 │   ├── Policies/                                  # Authorization Policies per resource
@@ -170,8 +205,13 @@ backend/
 │   │   └── AppServiceProvider.php                 # Service provider utama aplikasi
 │   ├── Services/                                  # Logika bisnis dikelompokkan per role + shared
 │   │   ├── Admin/
-│   │   │   └── PackageCatalogService.php          # Update paket & komponen harga tanpa mengubah snapshot pesanan lama
+│   │   │   ├── AreaCatalogService.php             # Buat zona, versi baru batas immutable, & arsip area
+│   │   │   ├── OrderAreaRecommendationService.php # Susun draf kandidat area & kirim rekomendasi ke pelanggan
+│   │   │   ├── OrderPropertyService.php           # Mulai pencarian, deduplikasi kandidat, & verifikasi kriteria wajib
+│   │   │   ├── PackageCatalogService.php          # Update paket & komponen harga tanpa mengubah snapshot pesanan lama
+│   │   │   └── PropertyCatalogService.php         # Kelola sumber data, unit fisik properti, & multi-listing
 │   │   ├── Customer/
+│   │   │   ├── AreaSelectionService.php           # Simpan pilihan maks 3 area pelanggan (lintas kota, cek tenggat)
 │   │   │   ├── BriefService.php                   # Simpan draf & buat BriefVersion immutable (validasi Jabodetabek)
 │   │   │   ├── OrderCheckoutService.php           # Buat Order + kunci OrderComponent snapshot + cek kapasitas pilot
 │   │   │   └── PaymentInitiationService.php       # Inisiasi transaksi pembayaran pending & simpan checkout URL
@@ -181,6 +221,7 @@ backend/
 │   │       │   ├── MidtransGateway.php            # Implementasi adapter Midtrans + verifikasi SHA-512
 │   │       │   └── PaymentGatewayContract.php     # Kontrak interface payment gateway
 │   │       ├── PaymentWebhookService.php          # Proses webhook idempoten, alokasi, SLA, & rekonsiliasi
+│   │       ├── SpatialService.php                 # Jarak geodesik 500 m / 1 km, cek poligon GeoJSON, & peringatan POI kosong
 │   │       └── WorkingHoursCalculator.php         # Kalkulator SLA jam kerja operasional WIB (skip akhir pekan & libur)
 │   └── Support/
 │       ├── PreviewData.php                        # Fixture data contoh sementara untuk tampilan UI
@@ -195,14 +236,22 @@ backend/
 │   └── view.php                                   # Mengarahkan path Blade view ke `../frontend/resources/views`
 ├── database/
 │   ├── factories/
+│   │   ├── AreaFactory.php                        # Factory zona komersial terkurasi (+ state archived)
+│   │   ├── AreaVersionFactory.php                 # Factory versi batas GeoJSON MultiPolygon zona
 │   │   ├── BriefFactory.php                       # Factory draf brief pelanggan
 │   │   ├── BriefVersionFactory.php                # Factory snapshot versi brief
+│   │   ├── DataSourceFactory.php                  # Factory sumber listing/dataset
+│   │   ├── OrderAreaFactory.php                   # Factory rekomendasi/pilihan area (+ state sent, selected)
 │   │   ├── OrderComponentFactory.php              # Factory snapshot komponen pesanan
 │   │   ├── OrderFactory.php                       # Factory pesanan (+ state activeInProgress)
+│   │   ├── OrderPropertyFactory.php               # Factory kandidat properti per pesanan
 │   │   ├── PackageComponentFactory.php            # Factory komponen katalog paket
 │   │   ├── PackageFactory.php                     # Factory paket (+ state active, archived, withStandardComponents)
 │   │   ├── PartnerProfileFactory.php              # Factory profil mitra (+ state paused)
 │   │   ├── PaymentFactory.php                     # Factory transaksi pembayaran (+ state settled)
+│   │   ├── PropertyFactory.php                    # Factory unit fisik properti bersama
+│   │   ├── PropertyListingFactory.php             # Factory listing sumber (+ state shareableContact)
+│   │   ├── PropertyVerificationFactory.php        # Factory bukti verifikasi append-only
 │   │   └── UserFactory.php                        # Factory user (+ state customer, admin, partner, inactive)
 │   ├── migrations/
 │   │   ├── 0001_01_01_000000_create_users_table.php
@@ -214,24 +263,29 @@ backend/
 │   │   ├── 2026_12_23_144628_create_packages_and_components_tables.php
 │   │   ├── 2026_12_23_144629_create_briefs_and_versions_tables.php
 │   │   ├── 2026_12_23_144630_create_orders_and_lifecycle_tables.php
-│   │   └── 2026_12_23_151447_create_payments_and_events_tables.php
+│   │   ├── 2026_12_23_151447_create_payments_and_events_tables.php
+│   │   ├── 2026_12_23_160001_create_areas_and_order_areas_tables.php
+│   │   └── 2026_12_23_160002_create_properties_sources_and_verifications_tables.php
 │   └── seeders/
-│       ├── DatabaseSeeder.php                     # Entry seeder utama (memanggil IdentitySeeder & PackageSeeder)
+│       ├── AreaCatalogSeeder.php                  # Seeder idempoten 6 zona komersial terkurasi lintas Jabodetabek
+│       ├── DataSourceSeeder.php                   # Seeder idempoten sumber data (OSM, BPS, Agen, Pemilik)
+│       ├── DatabaseSeeder.php                     # Entry seeder utama (Identity, Package, DataSource, AreaCatalog)
 │       ├── IdentitySeeder.php                     # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
 │       └── PackageSeeder.php                      # Seeder idempoten paket awal `coffee_starter_v1` (status Draft)
 ├── routes/
 │   ├── console.php                                # Route perintah Artisan
 │   ├── web.php                                    # Entry router yang memuat seluruh file `routes/roles/*.php`
-│   └── roles/                                     # File route terpisah per role (61 route)
+│   └── roles/                                     # File route terpisah per role (73 route)
 │       ├── public.php                             # Route halaman publik (/, /paket, /ketentuan, /privasi, /demo)
 │       ├── auth.php                               # Route autentikasi (/masuk, /daftar, /keluar, /lupa-password, /reset-password)
-│       ├── customer.php                           # Route pelanggan (/pelanggan/* + brief, pesanan, & inisiasi bayar)
+│       ├── customer.php                           # Route pelanggan (/pelanggan/* + brief, pesanan, bayar, & pilih area)
 │       ├── partner.php                            # Route mitra (/mitra/*) — middleware auth + role:partner
-│       ├── admin.php                              # Route admin (/admin/* + aksi mitra & PUT paket)
+│       ├── admin.php                              # Route admin (/admin/* + mitra, paket, area, properti, & verifikasi)
 │       └── webhooks.php                           # Route webhook eksternal (/webhooks/midtrans, tanpa CSRF, verifikasi SHA-512)
 ├── storage/                                       # Log, compiled Blade views, dan penyimpanan privat
 ├── tests/
 │   ├── Feature/
+│   │   ├── AreasAndPropertiesModuleTest.php       # 6 uji end-to-end Tahap 4 (FR-04..09, FR-30..31, AC-01,02,04,05,36..39)
 │   │   ├── CustomerReferenceLayoutTest.php        # Uji tampilan pelanggan & aturan akses fixture
 │   │   ├── FrontendPreviewTest.php                # Uji render 44 halaman & keamanan rute dasar
 │   │   ├── IdentityAuthTest.php                   # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
@@ -299,7 +353,7 @@ flowchart TD
 
 ## 6. Visualisasi ERD Database
 
-### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1 `Identity` + Tahap 2 `Orders` + Tahap 3 `Payments`)
+### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1–4: `Identity`, `Orders`, `Payments`, `Areas & Properties`)
 
 ```mermaid
 erDiagram
@@ -320,6 +374,16 @@ erDiagram
     orders ||--o{ order_changes : "mencatat perubahan"
     orders ||--o{ payments : "mencoba bayar"
     payments ||--o{ payment_events : "menerima webhook"
+    areas ||--|{ area_versions : "mempunyai versi batas"
+    orders ||--o{ order_areas : "menerima rekomendasi"
+    area_versions ||--o{ order_areas : "menjadi acuan zona"
+    properties ||--o{ property_listings : "diiklankan"
+    data_sources ||--o{ property_listings : "menjadi sumber"
+    orders ||--o{ order_properties : "meneliti kandidat"
+    properties ||--o{ order_properties : "unit fisik"
+    order_areas ||--o{ order_properties : "zona utama"
+    order_properties ||--o{ property_verifications : "diverifikasi ulang"
+    property_listings ||--o{ property_verifications : "dikonfirmasi melalui"
 
     users {
         bigint id PK
@@ -439,6 +503,78 @@ erDiagram
         string subject_type
         bigint subject_id
         timestamp recorded_at
+    }
+
+    areas {
+        bigint id PK
+        string code UK
+        string name
+        string city
+        string status
+    }
+
+    area_versions {
+        bigint id PK
+        bigint area_id FK
+        int version
+        json boundary_geojson
+        decimal centroid_lat
+        decimal centroid_lng
+    }
+
+    order_areas {
+        bigint id PK
+        bigint order_id FK
+        bigint area_version_id FK
+        int recommendation_round
+        string status
+        timestamp sent_at
+        timestamp selected_at
+    }
+
+    data_sources {
+        bigint id PK
+        string code UK
+        string name
+        string source_type
+        string status
+    }
+
+    properties {
+        bigint id PK
+        string canonical_code UK
+        string name
+        string unit_reference
+        decimal latitude
+        decimal longitude
+        string coordinate_precision
+    }
+
+    property_listings {
+        bigint id PK
+        bigint property_id FK
+        bigint data_source_id FK
+        string external_reference
+        boolean contact_share_allowed
+    }
+
+    order_properties {
+        bigint id PK
+        bigint order_id FK
+        bigint property_id FK
+        bigint order_area_id FK
+        string stage
+    }
+
+    property_verifications {
+        bigint id PK
+        bigint order_property_id FK
+        bigint property_listing_id FK
+        bigint verified_by FK
+        string status
+        bigint annual_rent_idr
+        boolean mandatory_passed
+        timestamp verified_at
     }
 ```
 
