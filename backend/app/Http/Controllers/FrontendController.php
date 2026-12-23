@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Support\PreviewData;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -16,7 +15,7 @@ class FrontendController extends Controller
         abort_if($definition === null, 404);
         [$path, $title, $role, $template] = $definition;
         $previewEnabled = config('frontend.preview') && app()->environment(['local', 'testing']);
-        abort_if($role !== 'public' && ! $previewEnabled, 404);
+
         $allOrders = PreviewData::orders();
         $orderId = (int) ($request->route('order') ?? ($key === 'customer.map' ? $request->query('order', 101) : ($role === 'partner' ? 102 : 101)));
         $allowedOrders = match ($role) {
@@ -35,17 +34,26 @@ class FrontendController extends Controller
         $folder = $role === 'public' ? $key : substr($key, strpos($key, '.') + 1);
 
         return view($role.'.'.$folder.'.index', [
-            'pageKey' => $key, 'title' => $title, 'role' => $role,
-            'template' => $template, 'previewEnabled' => $previewEnabled,
+            'pageKey' => $key,
+            'title' => $title,
+            'role' => $role,
+            'template' => $template,
+            'previewEnabled' => $previewEnabled,
             'navigation' => PreviewData::navigation($role),
             'orders' => array_intersect_key($allOrders, array_flip($allowedOrders)),
-            'order' => $allOrders[$orderId], 'properties' => $properties, 'property' => $property,
+            'order' => $allOrders[$orderId],
+            'properties' => $properties,
+            'property' => $property,
             'areas' => PreviewData::areas(),
             'sessions' => array_filter(PreviewData::sessions(), fn (array $session): bool => in_array($session['order'], $allowedOrders, true)),
-            'person' => match ($role) {
-                'admin' => 'Dimas Pratama', 'partner' => 'Raka Pradana', default => 'Nara Aditya'
+            'person' => $request->user()?->name ?? match ($role) {
+                'admin' => 'Dimas Pratama',
+                'partner' => 'Raka Pradana',
+                default => 'Nara Aditya',
             },
             'version' => $version,
+            'resetToken' => $request->route('token') ?? $request->query('token'),
+            'resetEmail' => $request->query('email'),
         ]);
     }
 
@@ -54,10 +62,5 @@ class FrontendController extends Controller
         abort_unless(config('frontend.preview') && app()->environment(['local', 'testing']), 404);
 
         return view('frontend.demo');
-    }
-
-    public function authPreview(Request $request): RedirectResponse
-    {
-        return redirect()->route($request->route('pageKey'))->with('preview_notice', 'Autentikasi belum terhubung. Gunakan pratinjau role untuk meninjau antarmuka.');
     }
 }
