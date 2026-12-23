@@ -150,6 +150,7 @@ export function initStickyPortalReveal(el, options = {}) {
   const cv = el.querySelector('[data-portal-canvas]');
   const photo = el.querySelector('[data-portal-photo]');
   const hint = el.querySelector('[data-portal-hint]');
+  const greeter = el.querySelector('[data-portal-greeter]');
   const outro = el.querySelector('[data-portal-outro]');
   if (!cv || !photo) return () => {};
 
@@ -315,7 +316,7 @@ export function initStickyPortalReveal(el, options = {}) {
     const target = clamp(-b.top / Math.max(1, b.height - window.innerHeight), 0, 1);
     p = reduced || Math.abs(target - p) > 0.5 ? target : p + (target - p) * (1 - Math.exp(-dt * 7));
     if (Math.abs(target - p) < 0.0002) p = target;
-    k = clamp(p / 0.86, 0, 1);
+    k = clamp(p / 0.46, 0, 1);
     draw(k);
 
     const e = k * 0.6 + smooth(k) * 0.4;
@@ -324,10 +325,24 @@ export function initStickyPortalReveal(el, options = {}) {
       hint.style.opacity = (0.72 * (1 - clamp(p / 0.05, 0, 1))).toFixed(3);
     }
 
-    if (!landed && p > 0.93) {
+    if (greeter) {
+      const enter = smooth(clamp((p - 0.43) / 0.09, 0, 1));
+      const exit = smooth(clamp((p - 0.73) / 0.09, 0, 1));
+      const alpha = enter * (1 - exit);
+      const figureY = (1 - enter) * 64 + exit * 48;
+      const bubbleY = (1 - enter) * 28 - exit * 20;
+      const scale = 0.96 + 0.04 * enter - 0.02 * exit;
+      greeter.style.opacity = alpha.toFixed(3);
+      greeter.style.setProperty('--greeter-figure-y', reduced ? '0px' : `${figureY.toFixed(1)}px`);
+      greeter.style.setProperty('--greeter-bubble-y', reduced ? '0px' : `${bubbleY.toFixed(1)}px`);
+      greeter.style.setProperty('--greeter-scale', reduced ? '1' : scale.toFixed(4));
+      greeter.setAttribute('data-greeting', alpha > 0.05 ? 'active' : 'idle');
+    }
+
+    if (!landed && p > 0.85) {
       landed = true;
       outro?.setAttribute('data-arrived', 'true');
-    } else if (landed && p < 0.88) {
+    } else if (landed && p < 0.81) {
       landed = false;
       outro?.setAttribute('data-arrived', 'false');
     }
