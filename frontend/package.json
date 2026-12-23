@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "php artisan frontend:build",
-    "dev": "php artisan serve --host=127.0.0.1 --port=8790",
-    "test": "php artisan test"
+    "build": "php ../backend/artisan frontend:build",
+    "dev": "php ../backend/artisan serve --host=127.0.0.1 --port=8790",
+    "test": "php ../backend/artisan test"
   }
 }

@@ -16,9 +16,11 @@ class BuildFrontendAssets extends Command
      */
     public function handle(Filesystem $files): int
     {
+        $frontendResources = base_path('../frontend/resources');
+
         foreach (['css', 'js'] as $type) {
             $files->ensureDirectoryExists(public_path('assets/'.$type));
-            $files->copyDirectory(resource_path($type), public_path('assets/'.$type));
+            $files->copyDirectory($frontendResources.'/'.$type, public_path('assets/'.$type));
         }
         $this->components->info('Frontend assets built.');
 

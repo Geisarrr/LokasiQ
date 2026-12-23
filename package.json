@@ -12,9 +12,11 @@
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
-    "frontend:dev": "php frontend/artisan serve --host=127.0.0.1 --port=8790",
-    "frontend:build": "php frontend/artisan frontend:build",
-    "frontend:test": "npm --prefix frontend test"
+    "frontend:dev": "php backend/artisan serve --host=127.0.0.1 --port=8790",
+    "frontend:build": "php backend/artisan frontend:build",
+    "frontend:test": "php backend/artisan test",
+    "backend:dev": "php backend/artisan serve --host=127.0.0.1 --port=8790",
+    "backend:test": "php backend/artisan test"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
