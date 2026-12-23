@@ -27,14 +27,17 @@
 <nav aria-label="Navigasi admin">@foreach($navigation as $item)<a href="{{ route($item['name']) }}" @class(['nav-item','active'=> $pageKey===$item['name'] || ($pageKey==='admin.order'&&$item['name']==='admin.orders')]) @if($pageKey===$item['name']) aria-current="page" @endif>
 <x-icon :name="$item['icon']" />{{ $item['label'] }}</a>@endforeach</nav>
 <div class="sidebar-person">
-<span class="avatar">DP</span>
+<span class="avatar">{{ collect(explode(' ', trim($person)))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode('') }}</span>
 <div>
 <strong>{{ $person }}</strong>
 <small>Admin pemilik</small>
 </div>
-<a href="{{ route('home') }}" aria-label="Keluar dari pratinjau">
+<form method="post" action="{{ route('logout') }}" style="margin:0">
+@csrf
+<button class="icon-button" type="submit" aria-label="Keluar dari akun" style="color:inherit;border-color:transparent;background:transparent">
 <x-icon name="log-out" />
-</a>
+</button>
+</form>
 </div>
 </aside>
   @endif
@@ -56,7 +59,14 @@
 <span class="notification-dot">
 </span>
 </button>
-<a class="avatar" href="{{ route($role.'.profile') }}" aria-label="Profil {{ $person }}">{{ $role==='admin'?'DP':($role==='partner'?'RP':'NA') }}</a>@endif</div>
+<a class="avatar" href="{{ route($role.'.profile') }}" aria-label="Profil {{ $person }}">{{ collect(explode(' ', trim($person)))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode('') }}</a>
+@if($role !== 'admin')
+<form method="post" action="{{ route('logout') }}" style="margin:0">
+@csrf
+<button class="icon-button" type="submit" aria-label="Keluar dari akun"><x-icon name="log-out" /></button>
+</form>
+@endif
+@endif</div>
   </header>
  @endif
  <main id="main-content" class="{{ $pageKey === 'home' ? 'landing-container' : ($template==='auth'?'auth-container':'workspace') }}">

@@ -11,18 +11,21 @@
 <div class="auth-stage">
 <section class="auth-card">
 <x-page-title :page-key="$pageKey" :title="$title" />
-<p>Masukkan email akun. Pesan pemulihan menjaga privasi akun Anda.</p>@if(session('preview_notice'))<div class="notice info" style="margin-top:18px">{{ session('preview_notice') }}</div>@endif<form data-auth-form novalidate method="post" action="{{ route($pageKey) }}">@csrf<div class="field">
+<p>Masukkan email akun. Pesan pemulihan menjaga privasi akun Anda.</p>
+@if(session('status'))<div class="notice info" style="margin-top:18px" role="status">{{ session('status') }}</div>@endif
+<form data-auth-form novalidate method="post" action="{{ route('password.email') }}">
+@csrf
+<div class="field">
 <label for="email">Alamat email</label>
-<input id="email" name="email" type="email" autocomplete="email" required placeholder="nama@email.com">
-<span class="field-error" data-error-for="email">
-</span>
+<input id="email" name="email" type="email" autocomplete="email" required value="{{ old('email') }}" @if($errors->has('email')) aria-invalid="true" @endif placeholder="nama@email.com">
+<span class="field-error" data-error-for="email">@error('email'){{ $message }}@enderror</span>
 </div>
 <div class="notice info" data-form-status role="status" hidden>
 </div>
 <button class="button primary block" type="submit">Kirim tautan pemulihan<x-icon name="arrow-right" />
 </button>
 </form>
-<p class="auth-extra">Sudah memiliki akun? <a class="text-link" href="/masuk">Masuk</a>
+<p class="auth-extra">Sudah memiliki akun? <a class="text-link" href="{{ route('login') }}">Masuk</a>
 </p>@if($previewEnabled)<div class="auth-demo">
 <p>Untuk review UI, buka akun contoh:</p>
 <a href="{{ route('customer.home') }}">Pelanggan</a>
