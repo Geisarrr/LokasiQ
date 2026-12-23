@@ -57,7 +57,8 @@ Password semua akun awal: `password123`
 
 ### Sedang Dikerjakan — Tahap 2 (Modul `Orders`)
 - **Langkah 1 (Selesai):** Enum Modul `Orders` (`CoffeeConcept`, `PackageStatus`, `OrderStatus`, `WorkEventType`, `OrderChangeStatus`) dan konfigurasi operasional `config/lokasiq.php` (wilayah Jabodetabek, kapasitas pilot, SLA jam kerja).
-- **Langkah 2–6 (Berikutnya):** Migration 8 tabel (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`), Model/Factory/Seeder, Policies & Services (`BriefService`, `OrderCheckoutService`, `PackageCatalogService`), Controllers & Routes per role, serta `OrdersModuleTest`.
+- **Langkah 2 (Selesai):** Migration 8 tabel Modul `Orders` (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`) lengkap dengan composite FK PostgreSQL, `restrictOnDelete`, dan snapshot harga.
+- **Langkah 3–6 (Berikutnya):** Model/Factory/Seeder (`Package`, `PackageComponent`, `Brief`, `BriefVersion`, `Order`, `OrderComponent`, `OrderChange`, `WorkEvent`), Policies & Services (`BriefService`, `OrderCheckoutService`, `PackageCatalogService`), Controllers & Routes per role, serta `OrdersModuleTest`.
 
 ### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
 - **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
@@ -161,7 +162,10 @@ backend/
 │   │   ├── 0001_01_01_000002_create_jobs_table.php
 │   │   ├── 2026_12_23_140350_add_role_and_status_to_users_table.php
 │   │   ├── 2026_12_23_140351_create_partner_profiles_table.php
-│   │   └── 2026_12_23_140352_create_audit_events_table.php
+│   │   ├── 2026_12_23_140352_create_audit_events_table.php
+│   │   ├── 2026_12_23_144628_create_packages_and_components_tables.php
+│   │   ├── 2026_12_23_144629_create_briefs_and_versions_tables.php
+│   │   └── 2026_12_23_144630_create_orders_and_lifecycle_tables.php
 │   └── seeders/
 │       ├── DatabaseSeeder.php                     # Entry seeder utama
 │       └── IdentitySeeder.php                     # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
@@ -242,64 +246,122 @@ flowchart TD
 
 ## 6. Visualisasi ERD Database
 
-### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1: Modul `Identity`)
+### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1 `Identity` + Tahap 2 `Orders`)
 
 ```mermaid
 erDiagram
     users ||--o| partner_profiles : "memiliki profil mitra"
     users ||--o{ audit_events : "melakukan aksi"
     users ||--o{ sessions : "memiliki sesi"
+    users ||--o{ briefs : "menyusun brief"
+    briefs ||--o{ brief_versions : "mempunyai versi"
+    briefs ||--o| orders : "menjadi pesanan"
+    users ||--o{ orders : "membeli pesanan"
+    brief_versions ||--o{ orders : "menjadi acuan"
+    packages ||--|{ package_components : "merinci komponen"
+    packages ||--o{ orders : "dipilih"
+    orders ||--|{ order_components : "mengunci harga"
+    package_components ||--o{ order_components : "disalin dari"
+    order_components ||--o{ work_events : "mencatat kerja"
+    users ||--o{ work_events : "melakukan kerja"
+    orders ||--o{ order_changes : "mencatat perubahan"
 
     users {
         bigint id PK
         string name
         string email UK
-        timestamp email_verified_at
-        string password
         string role "customer | admin | partner"
         string status "active | inactive"
         string phone
-        string remember_token
-        timestamp created_at
-        timestamp updated_at
     }
 
     partner_profiles {
         bigint user_id PK,FK
         text bio
-        json supported_concepts "takeaway, dine_in"
+        json supported_concepts
         boolean accepting_offers
         tinyint max_active_orders
-        timestamp created_at
-        timestamp updated_at
+    }
+
+    packages {
+        bigint id PK
+        string code UK
+        string name
+        string status "draft | active | archived"
+    }
+
+    package_components {
+        bigint id PK
+        bigint package_id FK
+        string code
+        bigint price_idr
+    }
+
+    briefs {
+        bigint id PK
+        bigint customer_id FK
+        string title
+        json draft_payload
+    }
+
+    brief_versions {
+        bigint id PK
+        bigint brief_id FK
+        int version
+        string concept "takeaway | dine_in"
+        json requirements
+        timestamp submitted_at
+    }
+
+    orders {
+        bigint id PK
+        string public_number UK
+        bigint customer_id FK
+        bigint brief_id FK,UK
+        bigint initial_brief_version_id FK
+        bigint current_brief_version_id FK
+        bigint package_id FK
+        bigint total_price_idr
+        string status
+        json terms_snapshot
+        int analysis_input_revision
+    }
+
+    order_components {
+        bigint id PK
+        bigint order_id FK
+        bigint package_component_id FK
+        string code
+        bigint price_idr
+    }
+
+    order_changes {
+        bigint id PK
+        bigint order_id FK
+        bigint proposed_by FK
+        bigint accepted_by FK
+        bigint new_brief_version_id FK
+        string change_type
+        string status
+    }
+
+    work_events {
+        bigint id PK
+        bigint order_component_id FK
+        bigint actor_id FK
+        string event_type
+        timestamp occurred_at
+        timestamp recorded_at
     }
 
     audit_events {
         bigint id PK
-        bigint order_id "nullable, indexed"
-        bigint actor_id FK "nullable -> users.id"
+        bigint order_id
+        bigint actor_id FK
         string event_type
         string subject_type
         bigint subject_id
-        uuid correlation_id
-        text reason
-        json payload
         timestamp recorded_at
-    }
-
-    password_reset_tokens {
-        string email PK
-        string token
-        timestamp created_at
-    }
-
-    sessions {
-        string id PK
-        bigint user_id FK
-        string ip_address
-        text user_agent
-        longtext payload
-        int last_activity
     }
 ```
 
