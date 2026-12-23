@@ -5,6 +5,7 @@ namespace App\Services\Shared\Payments;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Models\Refund;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -139,6 +140,48 @@ class MidtransGateway implements PaymentGatewayContract
             'status' => $status,
             'payment_method' => isset($payload['payment_type']) ? (string) $payload['payment_type'] : null,
             'occurred_at' => $occurredAt,
+        ];
+    }
+
+    /**
+     * @return array{status: 'succeeded'|'pending'|'failed', provider_reference: ?string, error: ?string}
+     */
+    public function requestRefund(Refund $refund, Payment $payment): array
+    {
+        $serverKey = (string) config('services.midtrans.server_key', '');
+        $apiBaseUrl = (bool) config('services.midtrans.is_production', false)
+            ? 'https://api.midtrans.com'
+            : 'https://api.sandbox.midtrans.com';
+
+        if ($serverKey !== '' && ! app()->environment('testing')) {
+            $response = Http::withBasicAuth($serverKey, '')
+                ->acceptJson()
+                ->timeout(10)
+                ->post("{$apiBaseUrl}/v2/{$payment->merchant_reference}/refund", [
+                    'refund_key' => $refund->idempotency_key,
+                    'amount' => $refund->amount_idr,
+                    'reason' => $refund->trigger_reason,
+                ]);
+
+            if ($response->successful()) {
+                return [
+                    'status' => 'succeeded',
+                    'provider_reference' => (string) ($response->json('refund_chargeback_id') ?? $refund->idempotency_key),
+                    'error' => null,
+                ];
+            }
+
+            return [
+                'status' => 'failed',
+                'provider_reference' => null,
+                'error' => 'Midtrans refund API returned HTTP '.$response->status(),
+            ];
+        }
+
+        return [
+            'status' => 'succeeded',
+            'provider_reference' => 'MID-REF-'.Str::upper(Str::random(10)),
+            'error' => null,
         ];
     }
 }

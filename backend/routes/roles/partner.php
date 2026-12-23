@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Partner\AnalysisController;
+use App\Http\Controllers\Partner\ConsultationController;
 use App\Http\Controllers\Partner\ConversationController;
 use App\Http\Controllers\Partner\PartnerOfferController;
 use App\Http\Controllers\Partner\PartnerPageController;
@@ -50,4 +51,8 @@ Route::middleware(['auth', 'role:partner'])->group(function (): void {
     Route::post('/mitra/penugasan/{order}/catatan-internal', [ConversationController::class, 'store'])
         ->whereNumber('order')
         ->name('partner.orders.conversations.store');
+
+    Route::post('/mitra/konsultasi/jadwal/{appointment}/selesai', [ConsultationController::class, 'complete'])
+        ->whereNumber('appointment')
+        ->name('partner.consultations.appointments.complete');
 });

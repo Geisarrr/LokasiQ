@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'public_number',
@@ -153,6 +154,26 @@ class Order extends Model
     public function privateFiles(): HasMany
     {
         return $this->hasMany(PrivateFile::class)->orderByDesc('created_at');
+    }
+
+    public function consultation(): HasOne
+    {
+        return $this->hasOne(Consultation::class);
+    }
+
+    public function supportRequests(): HasMany
+    {
+        return $this->hasMany(SupportRequest::class)->orderByDesc('created_at');
+    }
+
+    public function replacementSearch(): HasOne
+    {
+        return $this->hasOne(ReplacementSearch::class);
+    }
+
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(Refund::class)->orderByDesc('created_at');
     }
 
     public function bumpAnalysisInputRevision(): void

@@ -77,10 +77,24 @@ Password semua akun awal: `password123`
 - **Layanan Spasial Radius 500 m & 1 km (FR-09 / AC-05):** `SpatialService` menghitung jarak geodesik Haversine (SRID 4326), pengecekan titik dalam batas poligon GeoJSON, serta peringatan keterbatasan eksplisit bila data POI kosong.
 - **Seeder & Automated Tests:** `DataSourceSeeder` & `AreaCatalogSeeder` (6 zona komersial lintas Jabodetabek) serta 6 skenario end-to-end di `AreasAndPropertiesModuleTest` lulus penuh.
 
-### Roadmap Berikutnya (Tahap 5–9 sesuai PRD)
-- **Tahap 5 — Modul `Analysis & Reports`:** Penawaran & penugasan mitra (`partner_offers`, `partner_assignments`), editor bobot wajib 100%, penilaian skor, penerbitan langsung oleh mitra aktif, snapshot laporan *immutable*, dan generate PDF (`laravel-dompdf`).
-- **Tahap 6 — Modul `Communication & Files`:** Pemisahan kanal percakapan `customer_admin` vs `admin_partner` serta penyimpanan berkas privat berotorisasi (`private_files`).
-- **Tahap 7 — Modul `Consultations, Support & Refund`:** Koordinasi konsultasi 30 menit, hak 1× *reschedule* (≥24 jam) + 1× pengecualian, koreksi laporan, 1× pencarian pengganti (7 hari), dan mesin refund berbasis persetujuan admin.
+### Sudah Selesai — Tahap 5 (Modul `Analysis & Reports`)
+- **Penawaran & Penugasan Mitra (FR-21 / AC-22 / AC-23 / AC-33):** `Admin\PartnerAssignmentController` & `PartnerAssignmentService` mengirim tawaran ke mitra aktif berkapasitas tersedia (`POST /admin/pesanan/{order}/tawaran-mitra`) dan mencabut penugasan aktif tanpa menghapus atribusi historis (`PATCH /admin/penugasan-mitra/{assignment}/cabut`). `Partner\PartnerOfferController` & `PartnerOfferResponseService` menangani terima atomik (`POST /mitra/tawaran/{offer}/terima`, menolak tawaran kedaluwarsa) serta tolak yang memicu penawaran berurutan otomatis ke mitra berikutnya atau eskalasi admin (`POST /mitra/tawaran/{offer}/tolak`).
+- **Editor Bobot 100% & Penilaian Skor (FR-10 / AC-06 / AC-26):** `Partner\AnalysisController` & `AnalysisScoringService` memvalidasi bobot non-negatif berjumlah tepat 100% (`POST /mitra/penugasan/{order}/analisis/kriteria`), permintaan perbaikan bukti (`.../perbaikan`), serta perhitungan skor berbobot `Σ (bobot/100 × skor)` dengan nilai *unknown* tetap `NULL` (`.../nilai`).
+- **Penerbitan Laporan Langsung & Snapshot *Immutable* (FR-11 / AC-07 / AC-08 / AC-12 / AC-13 / AC-25 / AC-38 / AC-42):** `ReportPublicationService` mengizinkan hanya mitra aktif menerbitkan langsung (2–3 unit fisik berbeda lolos kriteria wajib, cek `analysis_input_revision` terkini, peringkat seri, `snapshot_hash` SHA-256, jendela pengganti 7 hari ditetapkan sekali). Pelanggan mengakses snapshot JSON & ekspor cetak/PDF dari sumber yang sama via `Customer\ReportController` (`GET /pelanggan/pesanan/{order}/laporan/{version}/data|ekspor`).
+- **Automated Tests:** 4 skenario end-to-end di `AnalysisAndReportsModuleTest` lulus penuh.
+
+### Sudah Selesai — Tahap 6 (Modul `Communication & Files`)
+- **Pemisahan Kanal Percakapan (FR-22 / AC-24 / AC-33):** `conversations` (`customer_admin` vs `admin_partner`) dan `messages` dikelola melalui `ConversationService` serta controller per role (`Customer\ConversationController`, `Partner\ConversationController`, `Admin\ConversationController`). Pelanggan hanya bisa mengakses `customer_admin`, mitra aktif hanya `admin_partner`, dan akses mitra langsung tercabut saat penugasan di-*revoke*.
+- **Berkas Privat Terotorisasi (FR-27 / FR-31 / AC-12 / AC-38 / AC-39):** `private_files` (`PrivateFileService` & `Shared\PrivateFileController` di `GET /berkas/{privateFile}`) menyimpan seluruh lampiran pesan, bukti verifikasi, dan berkas laporan di disk privat `local` dengan kepemilikan tunggal dan otorisasi server ketat (bukti verifikasi tidak pernah bisa diunduh pelanggan).
+- **Automated Tests:** 2 skenario end-to-end isolasi kanal & berkas di `CommunicationAndFilesModuleTest` lulus penuh.
+
+### Sudah Selesai — Tahap 7 (Modul `Consultations, Support & Refunds`)
+- **Koordinasi Konsultasi 30 Menit & Kuota Terpisah (FR-13 / FR-24 / FR-26 / AC-18 / AC-29 / AC-30 / AC-32 / AC-34 / AC-41):** `consultations` & `consultation_appointments` dikelola via `ConsultationService`, `Admin\ConsultationController`, dan `Partner\ConsultationController`. Usulan tidak otomatis terkonfirmasi; hak 1× *reschedule* (≥24 jam) terpisah dari kuota 1× pengecualian (<24 jam/tidak hadir); kendala mitra tidak mengurangi kuota pelanggan.
+- **Koreksi, Keterlambatan, & 1× Pencarian Pengganti 7 Hari (FR-15 / FR-19 / FR-23 / AC-10 / AC-11 / AC-16 / AC-17 / AC-27):** `support_requests` & `replacement_searches` dikelola via `SupportAndReplacementService`, `Customer\SupportRequestController`, dan `Admin\SupportAndRefundController`. Pencarian pengganti yang gagal otomatis mengusulkan refund komponen `property_search` berdasarkan harga snapshot checkout dalam status `pending_approval`.
+- **Mesin Refund Berbasis Persetujuan & Idempotensi (FR-14 / FR-25 / AC-15 / AC-19 / AC-28 / AC-31 / AC-39 / AC-40):** `refunds` & `refund_items` dikelola via `RefundEngineService` & `PaymentGatewayContract::requestRefund()`. Pembatalan sukarela menghitung refund penuh sebelum `property_search` dimulai atau komponen yang belum dimulai setelahnya; persetujuan admin selalu mendahului panggilan gateway; total refund + reservasi tidak pernah melebihi pembayaran awal.
+- **Automated Tests:** 4 skenario end-to-end di `ConsultationsSupportAndRefundsModuleTest` lulus penuh (**seluruh 37/37 tabel bisnis ERD PRD telah dimigrasi!**).
+
+### Roadmap Berikutnya (Tahap 8–9 sesuai PRD)
 - **Tahap 8 — Queue, Scheduler & Notifikasi:** Penawaran ulang mitra otomatis, pengingat batas pilih area/SLA/konsultasi, serta email transaksional.
 - **Tahap 9 — Integrasi Penuh & Kesiapan Pilot:** Mengganti fixture `PreviewData` di seluruh halaman dengan data database nyata dan validasi seluruh 42 AC.
 
@@ -265,7 +279,10 @@ backend/
 │   │   ├── 2026_12_23_144630_create_orders_and_lifecycle_tables.php
 │   │   ├── 2026_12_23_151447_create_payments_and_events_tables.php
 │   │   ├── 2026_12_23_160001_create_areas_and_order_areas_tables.php
-│   │   └── 2026_12_23_160002_create_properties_sources_and_verifications_tables.php
+│   │   ├── 2026_12_23_160002_create_properties_sources_and_verifications_tables.php
+│   │   ├── 2026_12_23_170001_create_analysis_and_reports_tables.php
+│   │   ├── 2026_12_23_180001_create_communication_and_private_files_tables.php
+│   │   └── 2026_12_23_190001_create_consultations_support_and_refunds_tables.php
 │   └── seeders/
 │       ├── AreaCatalogSeeder.php                  # Seeder idempoten 6 zona komersial terkurasi lintas Jabodetabek
 │       ├── DataSourceSeeder.php                   # Seeder idempoten sumber data (OSM, BPS, Agen, Pemilik)
@@ -275,17 +292,21 @@ backend/
 ├── routes/
 │   ├── console.php                                # Route perintah Artisan
 │   ├── web.php                                    # Entry router yang memuat seluruh file `routes/roles/*.php`
-│   └── roles/                                     # File route terpisah per role (73 route)
+│   └── roles/                                     # File route terpisah per role (102 route)
 │       ├── public.php                             # Route halaman publik (/, /paket, /ketentuan, /privasi, /demo)
 │       ├── auth.php                               # Route autentikasi (/masuk, /daftar, /keluar, /lupa-password, /reset-password)
-│       ├── customer.php                           # Route pelanggan (/pelanggan/* + brief, pesanan, bayar, & pilih area)
-│       ├── partner.php                            # Route mitra (/mitra/*) — middleware auth + role:partner
-│       ├── admin.php                              # Route admin (/admin/* + mitra, paket, area, properti, & verifikasi)
+│       ├── customer.php                           # Route pelanggan (brief, pesanan, bayar, area, laporan, chat, layanan)
+│       ├── partner.php                            # Route mitra (tawaran, kriteria/skor, terbit laporan, catatan, konsultasi)
+│       ├── admin.php                              # Route admin (mitra, paket, area, properti, verifikasi, penugasan, konsultasi, refund)
+│       ├── shared.php                             # Route unduhan berkas privat berotorisasi (/berkas/{privateFile})
 │       └── webhooks.php                           # Route webhook eksternal (/webhooks/midtrans, tanpa CSRF, verifikasi SHA-512)
 ├── storage/                                       # Log, compiled Blade views, dan penyimpanan privat
 ├── tests/
 │   ├── Feature/
+│   │   ├── AnalysisAndReportsModuleTest.php       # 4 uji end-to-end Tahap 5 (AC-06..08, AC-12..13, AC-22..23, AC-25..26, AC-33, AC-38, AC-42)
 │   │   ├── AreasAndPropertiesModuleTest.php       # 6 uji end-to-end Tahap 4 (FR-04..09, FR-30..31, AC-01,02,04,05,36..39)
+│   │   ├── CommunicationAndFilesModuleTest.php    # 2 uji end-to-end Tahap 6 (FR-22, FR-27, FR-31, AC-12, AC-24, AC-33, AC-38..39)
+│   │   ├── ConsultationsSupportAndRefundsModuleTest.php # 4 uji end-to-end Tahap 7 (AC-10..11, AC-15..19, AC-27..32, AC-34, AC-39..41)
 │   │   ├── CustomerReferenceLayoutTest.php        # Uji tampilan pelanggan & aturan akses fixture
 │   │   ├── FrontendPreviewTest.php                # Uji render 44 halaman & keamanan rute dasar
 │   │   ├── IdentityAuthTest.php                   # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
@@ -353,7 +374,9 @@ flowchart TD
 
 ## 6. Visualisasi ERD Database
 
-### A. ERD Aktif Saat Ini (Sudah Dimigrasi — Tahap 1–4: `Identity`, `Orders`, `Payments`, `Areas & Properties`)
+### A. ERD Aktif Saat Ini (37/37 Tabel Bisnis PRD Sudah Dimigrasi — Tahap 1–7 Lengkap)
+
+> Seluruh **37 tabel bisnis** pada spesifikasi PRD (6 modul lengkap: `Identity`, `Orders`, `Payments`, `Areas & Properties`, `Analysis & Reports`, `Communication & Files`, serta `Consultations, Support & Refunds`) sudah dimigrasi, memiliki Model Eloquent, layanan bisnis bertransaksi, serta pengujian otomatis di PHPUnit. Diagram arsitektur penuh 37 tabel tersedia di bagian B di bawah ini.
 
 ```mermaid
 erDiagram

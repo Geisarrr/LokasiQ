@@ -5,6 +5,7 @@ namespace App\Services\Shared\Payments;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Models\Refund;
 use Carbon\CarbonInterface;
 
 interface PaymentGatewayContract
@@ -36,4 +37,11 @@ interface PaymentGatewayContract
      * }
      */
     public function parseWebhookPayload(array $payload): array;
+
+    /**
+     * Request a refund from the payment gateway using the refund's idempotency key.
+     *
+     * @return array{status: 'succeeded'|'pending'|'failed', provider_reference: ?string, error: ?string}
+     */
+    public function requestRefund(Refund $refund, Payment $payment): array;
 }

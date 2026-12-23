@@ -7,6 +7,7 @@ use App\Http\Controllers\Customer\OrderAreaController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Customer\PaymentController;
 use App\Http\Controllers\Customer\ReportController;
+use App\Http\Controllers\Customer\SupportRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:customer'])->group(function (): void {
@@ -59,4 +60,12 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
     Route::post('/pelanggan/pesanan/{order}/percakapan/pesan', [ConversationController::class, 'store'])
         ->whereNumber('order')
         ->name('customer.orders.conversations.store');
+
+    Route::post('/pelanggan/pesanan/{order}/layanan', [SupportRequestController::class, 'store'])
+        ->whereNumber('order')
+        ->name('customer.support-requests.store');
+    Route::post('/pelanggan/pesanan/{order}/layanan/{supportRequest}/keputusan-keterlambatan', [SupportRequestController::class, 'decideLateDelivery'])
+        ->whereNumber('order')
+        ->whereNumber('supportRequest')
+        ->name('customer.support-requests.late-decision');
 });

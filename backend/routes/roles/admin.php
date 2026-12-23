@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminPageController;
 use App\Http\Controllers\Admin\AreaCatalogController;
+use App\Http\Controllers\Admin\ConsultationController;
 use App\Http\Controllers\Admin\ConversationController;
 use App\Http\Controllers\Admin\OrderAreaController;
 use App\Http\Controllers\Admin\OrderPropertyController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PartnerAccountController;
 use App\Http\Controllers\Admin\PartnerAssignmentController;
 use App\Http\Controllers\Admin\PropertyCatalogController;
+use App\Http\Controllers\Admin\SupportAndRefundController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:admin'])->group(function (): void {
@@ -85,4 +87,31 @@ Route::middleware(['auth', 'role:admin'])->group(function (): void {
         ->whereNumber('order')
         ->whereNumber('verification')
         ->name('admin.orders.verifications.files.store');
+
+    Route::post('/admin/pesanan/{order}/konsultasi/jadwal', [ConsultationController::class, 'propose'])
+        ->whereNumber('order')
+        ->name('admin.consultations.appointments.propose');
+    Route::patch('/admin/konsultasi/jadwal/{appointment}/konfirmasi', [ConsultationController::class, 'confirm'])
+        ->whereNumber('appointment')
+        ->name('admin.consultations.appointments.confirm');
+    Route::patch('/admin/konsultasi/jadwal/{appointment}/kendala-mitra', [ConsultationController::class, 'markPartnerFailure'])
+        ->whereNumber('appointment')
+        ->name('admin.consultations.appointments.partner-failure');
+
+    Route::post('/admin/permintaan/{supportRequest}/pengganti/mulai', [SupportAndRefundController::class, 'startReplacement'])
+        ->whereNumber('supportRequest')
+        ->name('admin.support-requests.replacement.start');
+    Route::patch('/admin/pencarian-pengganti/{replacementSearch}/selesai', [SupportAndRefundController::class, 'completeReplacement'])
+        ->whereNumber('replacementSearch')
+        ->name('admin.replacement-searches.complete');
+
+    Route::post('/admin/pesanan/{order}/refund', [SupportAndRefundController::class, 'proposeRefund'])
+        ->whereNumber('order')
+        ->name('admin.refunds.propose');
+    Route::post('/admin/pesanan/{order}/refund/pembatalan', [SupportAndRefundController::class, 'proposeCancellationRefund'])
+        ->whereNumber('order')
+        ->name('admin.refunds.propose-cancellation');
+    Route::post('/admin/refund/{refund}/setujui', [SupportAndRefundController::class, 'approveRefund'])
+        ->whereNumber('refund')
+        ->name('admin.refunds.approve');
 });
