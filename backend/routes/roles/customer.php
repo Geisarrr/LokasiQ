@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Customer\BriefController;
 use App\Http\Controllers\Customer\CustomerPageController;
+use App\Http\Controllers\Customer\OrderAreaController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Customer\PaymentController;
 use Illuminate\Support\Facades\Route;
@@ -33,4 +34,11 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
     Route::post('/pelanggan/pesanan/{order}/bayar', [PaymentController::class, 'initiate'])
         ->whereNumber('order')
         ->name('customer.payment.initiate');
+
+    Route::get('/pelanggan/pesanan/{order}/area', [OrderAreaController::class, 'index'])
+        ->whereNumber('order')
+        ->name('customer.orders.areas.index');
+    Route::post('/pelanggan/pesanan/{order}/area/pilih', [OrderAreaController::class, 'select'])
+        ->whereNumber('order')
+        ->name('customer.orders.areas.select');
 });
