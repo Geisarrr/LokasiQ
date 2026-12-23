@@ -58,7 +58,8 @@ Password semua akun awal: `password123`
 ### Sedang Dikerjakan — Tahap 2 (Modul `Orders`)
 - **Langkah 1 (Selesai):** Enum Modul `Orders` (`CoffeeConcept`, `PackageStatus`, `OrderStatus`, `WorkEventType`, `OrderChangeStatus`) dan konfigurasi operasional `config/lokasiq.php` (wilayah Jabodetabek, kapasitas pilot, SLA jam kerja).
 - **Langkah 2 (Selesai):** Migration 8 tabel Modul `Orders` (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`) lengkap dengan composite FK PostgreSQL, `restrictOnDelete`, dan snapshot harga.
-- **Langkah 3–6 (Berikutnya):** Model/Factory/Seeder (`Package`, `PackageComponent`, `Brief`, `BriefVersion`, `Order`, `OrderComponent`, `OrderChange`, `WorkEvent`), Policies & Services (`BriefService`, `OrderCheckoutService`, `PackageCatalogService`), Controllers & Routes per role, serta `OrdersModuleTest`.
+- **Langkah 3 (Selesai):** 8 Model Eloquent + relasi `User`, 6 Factory, serta `PackageSeeder` idempoten (paket awal `coffee_starter_v1` dalam status `draft` dengan 3 komponen `property_search`, `analysis_report`, `consultation`).
+- **Langkah 4–6 (Berikutnya):** Policies & Services (`BriefPolicy`, `OrderPolicy`, `BriefService`, `OrderCheckoutService`, `PackageCatalogService`), Form Requests, Controllers & Routes per role, serta `OrdersModuleTest`.
 
 ### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
 - **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
@@ -131,8 +132,16 @@ backend/
 │   │           └── CreatePartnerRequest.php       # Validasi & otorisasi pembuatan akun mitra oleh admin
 │   ├── Models/                                    # Shared Eloquent models lintas role
 │   │   ├── AuditEvent.php                         # Model log audit append-only + helper AuditEvent::record()
+│   │   ├── Brief.php                              # Draf brief pelanggan + relasi versions(), latestVersion(), order()
+│   │   ├── BriefVersion.php                       # Snapshot immutable versi brief (concept + requirements JSON)
+│   │   ├── Order.php                              # Pesanan pelanggan + scopeConsumingCapacity() & hasPropertySearchStarted()
+│   │   ├── OrderChange.php                        # Usulan & persetujuan perubahan brief/tenggat
+│   │   ├── OrderComponent.php                     # Snapshot terkunci komponen harga saat checkout
+│   │   ├── Package.php                            # Katalog paket + isPurchasable() & totalPriceIdr()
+│   │   ├── PackageComponent.php                   # Rincian komponen katalog paket
 │   │   ├── PartnerProfile.php                     # Model profil mitra (PK/FK user_id)
-│   │   └── User.php                               # Model user + cast Enum, normalisasi email, & helper role
+│   │   ├── User.php                               # Model user + cast Enum, normalisasi email, relasi briefs/orders
+│   │   └── WorkEvent.php                          # Log append-only mulai/selesai pekerjaan per komponen
 │   ├── Policies/                                  # Authorization Policies per resource (siap untuk Tahap 2+)
 │   ├── Providers/
 │   │   └── AppServiceProvider.php                 # Service provider utama aplikasi
@@ -154,6 +163,12 @@ backend/
 │   └── view.php                                   # Mengarahkan path Blade view ke `../frontend/resources/views`
 ├── database/
 │   ├── factories/
+│   │   ├── BriefFactory.php                       # Factory draf brief pelanggan
+│   │   ├── BriefVersionFactory.php                # Factory snapshot versi brief
+│   │   ├── OrderComponentFactory.php              # Factory snapshot komponen pesanan
+│   │   ├── OrderFactory.php                       # Factory pesanan (+ state activeInProgress)
+│   │   ├── PackageComponentFactory.php            # Factory komponen katalog paket
+│   │   ├── PackageFactory.php                     # Factory paket (+ state active, archived, withStandardComponents)
 │   │   ├── PartnerProfileFactory.php              # Factory profil mitra (+ state paused)
 │   │   └── UserFactory.php                        # Factory user (+ state customer, admin, partner, inactive)
 │   ├── migrations/
@@ -167,8 +182,9 @@ backend/
 │   │   ├── 2026_12_23_144629_create_briefs_and_versions_tables.php
 │   │   └── 2026_12_23_144630_create_orders_and_lifecycle_tables.php
 │   └── seeders/
-│       ├── DatabaseSeeder.php                     # Entry seeder utama
-│       └── IdentitySeeder.php                     # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
+│       ├── DatabaseSeeder.php                     # Entry seeder utama (memanggil IdentitySeeder & PackageSeeder)
+│       ├── IdentitySeeder.php                     # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
+│       └── PackageSeeder.php                      # Seeder idempoten paket awal `coffee_starter_v1` (status Draft)
 ├── routes/
 │   ├── console.php                                # Route perintah Artisan
 │   ├── web.php                                    # Entry router yang memuat seluruh file `routes/roles/*.php`

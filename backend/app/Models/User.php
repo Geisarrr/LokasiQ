@@ -56,6 +56,16 @@ class User extends Authenticatable
         return $this->hasMany(AuditEvent::class, 'actor_id');
     }
 
+    public function briefs(): HasMany
+    {
+        return $this->hasMany(Brief::class, 'customer_id');
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'customer_id');
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
