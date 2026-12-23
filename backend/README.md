@@ -55,13 +55,12 @@ Password semua akun awal: `password123`
 - **Manajemen Akun Mitra oleh Admin:** Admin dapat membuat akun `partner` beserta `partner_profiles` (`POST /admin/mitra`) dan mengubah status aktif/nonaktif (`PATCH /admin/mitra/{partner}/status`).
 - **Audit Trail *Append-Only*:** Mencatat `user.registered`, `user.logged_in`, `user.logged_out`, `user.password_reset`, `partner.account_created`, dan `partner.status_updated` ke tabel `audit_events`.
 
-### Sedang Dikerjakan — Tahap 2 (Modul `Orders`)
-- **Langkah 1 (Selesai):** Enum Modul `Orders` (`CoffeeConcept`, `PackageStatus`, `OrderStatus`, `WorkEventType`, `OrderChangeStatus`) dan konfigurasi operasional `config/lokasiq.php` (wilayah Jabodetabek, kapasitas pilot, SLA jam kerja).
-- **Langkah 2 (Selesai):** Migration 8 tabel Modul `Orders` (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`) lengkap dengan composite FK PostgreSQL, `restrictOnDelete`, dan snapshot harga.
-- **Langkah 3 (Selesai):** 8 Model Eloquent + relasi `User`, 6 Factory, serta `PackageSeeder` idempoten (paket awal `coffee_starter_v1` dalam status `draft` dengan 3 komponen `property_search`, `analysis_report`, `consultation`).
-- **Langkah 4 (Selesai):** Policies (`BriefPolicy`, `OrderPolicy`) & Services per role (`Services/Customer/BriefService`, `Services/Customer/OrderCheckoutService`, `Services/Admin/PackageCatalogService`) dengan transaksi atomik, kunci snapshot harga/ketentuan, validasi Jabodetabek, dan batas kapasitas pilot.
-- **Langkah 5 (Selesai):** Form Requests, Controllers & Routes per role (`Customer\BriefController`, `Customer\OrderController`, `Admin\PackageController`) serta dukungan render order database nyata dengan pengecekan `OrderPolicy` di `PreviewPageRenderer`.
-- **Langkah 6 (Berikutnya):** Automated Feature Tests (`OrdersModuleTest`) untuk menguji AC-01, AC-20, AC-35, FR-01, FR-02, FR-18, FR-29, dan isolasi akses lintas pelanggan.
+### Sudah Selesai — Tahap 2 (Modul `Orders`)
+- **Katalog Paket & Komponen Harga:** `packages` dan `package_components` (`property_search`, `analysis_report`, `consultation`) dikelola admin melalui `PackageController` & `PackageCatalogService` (`PUT /admin/paket/{package}`). Paket `Draft` atau total Rp0 otomatis memblokir checkout.
+- **Draf Brief & Versi Brief *Immutable* (FR-01 / FR-02 / AC-01):** Pelanggan menyimpan draf parsial (`POST /pelanggan/brief`, `PUT /pelanggan/brief/{brief}`) lalu mengirim versi brief terkunci (`POST /pelanggan/brief/{brief}/kirim`) dengan validasi 1 konsep (`takeaway` / `dine_in`) dan cakupan 13 kota/kabupaten Jabodetabek.
+- **Checkout & Penguncian Snapshot Harga (FR-18 / AC-20 / AC-35):** `OrderController` & `OrderCheckoutService` (`POST /pelanggan/pesanan`) memeriksa batas kapasitas pilot global (`config/lokasiq.php`), menyalin `package_components` → `order_components`, serta mengunci `terms_snapshot` agar perubahan katalog tidak mengubah pesanan lama.
+- **Otorisasi & Audit:** `BriefPolicy`, `OrderPolicy`, dan `PreviewPageRenderer` memastikan pelanggan tidak bisa mengakses brief/order milik akun lain (`403`), serta mencatat seluruh kejadian ke `audit_events`.
+- **Automated Tests:** 8 skenario end-to-end di `OrdersModuleTest` lulus penuh.
 
 ### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
 - **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
@@ -213,7 +212,8 @@ backend/
 │   ├── Feature/
 │   │   ├── CustomerReferenceLayoutTest.php        # Uji tampilan pelanggan & aturan akses fixture
 │   │   ├── FrontendPreviewTest.php                # Uji render 44 halaman & keamanan rute dasar
-│   │   └── IdentityAuthTest.php                   # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
+│   │   ├── IdentityAuthTest.php                   # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
+│   │   └── OrdersModuleTest.php                   # 8 uji end-to-end Tahap 2 (AC-01, AC-20, AC-35, FR-01, FR-02, FR-18, FR-29)
 │   ├── Unit/
 │   │   └── ExampleTest.php
 │   └── TestCase.php

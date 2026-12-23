@@ -5,8 +5,14 @@
 <div class="stack">
 <div class="panel">
 <h2>Ringkasan kebutuhan</h2>
-<p class="small muted" style="margin-top:15px" data-checkout-draft>Rencana Kopi Halaman · Dine-in · Depok</p>
+<p class="small muted" style="margin-top:15px" data-checkout-draft>Rencana {{ $order['name'] }} · {{ $order['concept'] }} · {{ $order['city'] }}</p>
 <dl class="detail-list">
+@if($dbOrder !== null)
+<div>
+<dt>Nomor pesanan</dt>
+<dd>{{ $dbOrder->public_number }}</dd>
+</div>
+@endif
 <div>
 <dt>Hasil layanan</dt>
 <dd>2–3 properti total</dd>
@@ -34,6 +40,18 @@
 <aside class="panel glass stack">
 <h2>Rincian biaya jasa</h2>
 <dl class="detail-list">
+@if($dbOrder !== null)
+@foreach($dbOrder->components as $component)
+<div>
+<dt>{{ $component->name }}</dt>
+<dd>Rp{{ number_format($component->price_idr, 0, ',', '.') }}</dd>
+</div>
+@endforeach
+<div>
+<dt>Total</dt>
+<dd>Rp{{ number_format($dbOrder->total_price_idr, 0, ',', '.') }}</dd>
+</div>
+@else
 <div>
 <dt>Pencarian & verifikasi</dt>
 <dd>Belum ditetapkan</dd>
@@ -50,6 +68,7 @@
 <dt>Total</dt>
 <dd>Belum ditetapkan</dd>
 </div>
+@endif
 </dl>
 <label class="check">
 <input type="checkbox">
