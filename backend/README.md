@@ -55,8 +55,11 @@ Password semua akun awal: `password123`
 - **Manajemen Akun Mitra oleh Admin:** Admin dapat membuat akun `partner` beserta `partner_profiles` (`POST /admin/mitra`) dan mengubah status aktif/nonaktif (`PATCH /admin/mitra/{partner}/status`).
 - **Audit Trail *Append-Only*:** Mencatat `user.registered`, `user.logged_in`, `user.logged_out`, `user.password_reset`, `partner.account_created`, dan `partner.status_updated` ke tabel `audit_events`.
 
-### Roadmap Berikutnya (Tahap 2–9 sesuai PRD)
-- **Tahap 2 — Modul `Orders`:** Katalog paket & komponen harga (`packages`, `package_components`), simpan draf & versi brief (`briefs`, `brief_versions`), checkout dengan kunci snapshot harga/ketentuan (`orders`, `order_components`), `order_changes`, dan `work_events`.
+### Sedang Dikerjakan — Tahap 2 (Modul `Orders`)
+- **Langkah 1 (Selesai):** Enum Modul `Orders` (`CoffeeConcept`, `PackageStatus`, `OrderStatus`, `WorkEventType`, `OrderChangeStatus`) dan konfigurasi operasional `config/lokasiq.php` (wilayah Jabodetabek, kapasitas pilot, SLA jam kerja).
+- **Langkah 2–6 (Berikutnya):** Migration 8 tabel (`packages`, `package_components`, `briefs`, `brief_versions`, `orders`, `order_components`, `order_changes`, `work_events`), Model/Factory/Seeder, Policies & Services (`BriefService`, `OrderCheckoutService`, `PackageCatalogService`), Controllers & Routes per role, serta `OrdersModuleTest`.
+
+### Roadmap Berikutnya (Tahap 3–9 sesuai PRD)
 - **Tahap 3 — Modul `Payments` (Bagian 1):** Integrasi payment gateway (kandidat Midtrans), verifikasi webhook idempoten (`payments`, `payment_events`), dan aktivasi SLA jam kerja otomatis.
 - **Tahap 4 — Modul `Areas & Properties`:** Zona komersial berversi (`MultiPolygon`), katalog properti bersama (`Point` SRID 4326), deduplikasi unit fisik, verifikasi jarak jauh per pesanan, serta query spasial radius 500 m & 1 km (`ST_DWithin`).
 - **Tahap 5 — Modul `Analysis & Reports`:** Penawaran & penugasan mitra (`partner_offers`, `partner_assignments`), editor bobot wajib 100%, penilaian skor, penerbitan langsung oleh mitra aktif, snapshot laporan *immutable*, dan generate PDF (`laravel-dompdf`).
@@ -91,8 +94,13 @@ backend/
 │   │   └── Commands/
 │   │       └── BuildFrontendAssets.php            # Perintah `artisan frontend:build` (copy CSS/JS frontend ke public)
 │   ├── Enums/                                     # Shared enums lintas role
+│   │   ├── CoffeeConcept.php                      # Konsep usaha: Takeaway, DineIn
+│   │   ├── OrderChangeStatus.php                  # Status perubahan scope/tenggat: Proposed, Accepted, Rejected, Expired
+│   │   ├── OrderStatus.php                        # Siklus status pesanan + helper consumesCapacity()
+│   │   ├── PackageStatus.php                      # Status paket: Draft, Active, Archived + isPurchasable()
 │   │   ├── UserRole.php                           # Enum role: Customer, Admin, Partner + homeRoute() & label()
-│   │   └── UserStatus.php                         # Enum status akun: Active, Inactive + isActive() & label()
+│   │   ├── UserStatus.php                         # Enum status akun: Active, Inactive + isActive() & label()
+│   │   └── WorkEventType.php                      # Jenis log kerja komponen: Started, Completed, CorrectionNote
 │   ├── Http/
 │   │   ├── Controllers/                           # Dikelompokkan per role user
 │   │   │   ├── Controller.php                     # Base controller Laravel
@@ -141,6 +149,7 @@ backend/
 ├── config/
 │   ├── app.php, auth.php, cache.php, ...          # Konfigurasi standar Laravel
 │   ├── frontend.php                               # Katalog 44 definisi route halaman lintas role
+│   ├── lokasiq.php                                # Aturan operasional (Jabodetabek, kapasitas pilot, batas SLA)
 │   └── view.php                                   # Mengarahkan path Blade view ke `../frontend/resources/views`
 ├── database/
 │   ├── factories/
