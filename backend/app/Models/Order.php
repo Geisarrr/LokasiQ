@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\OrderAreaStatus;
 use App\Enums\OrderStatus;
+use App\Enums\PartnerAssignmentStatus;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -115,6 +116,33 @@ class Order extends Model
     public function orderProperties(): HasMany
     {
         return $this->hasMany(OrderProperty::class)->orderBy('id');
+    }
+
+    public function partnerOffers(): HasMany
+    {
+        return $this->hasMany(PartnerOffer::class)->orderBy('sequence_number')->orderBy('id');
+    }
+
+    public function partnerAssignments(): HasMany
+    {
+        return $this->hasMany(PartnerAssignment::class)->orderByDesc('started_at')->orderByDesc('id');
+    }
+
+    public function activeAssignment(): ?PartnerAssignment
+    {
+        return $this->partnerAssignments()
+            ->where('status', PartnerAssignmentStatus::Active->value)
+            ->first();
+    }
+
+    public function analyses(): HasMany
+    {
+        return $this->hasMany(Analysis::class)->orderByDesc('version');
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class)->orderByDesc('version');
     }
 
     public function bumpAnalysisInputRevision(): void
