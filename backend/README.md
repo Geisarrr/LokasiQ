@@ -89,48 +89,63 @@ backend/
 ├── app/
 │   ├── Console/
 │   │   └── Commands/
-│   │       └── BuildFrontendAssets.php        # Perintah `artisan frontend:build` (copy CSS/JS frontend ke public)
-│   ├── Enums/
-│   │   ├── UserRole.php                       # Enum role: Customer, Admin, Partner + homeRoute() & label()
-│   │   └── UserStatus.php                     # Enum status akun: Active, Inactive + isActive() & label()
+│   │       └── BuildFrontendAssets.php            # Perintah `artisan frontend:build` (copy CSS/JS frontend ke public)
+│   ├── Enums/                                     # Shared enums lintas role
+│   │   ├── UserRole.php                           # Enum role: Customer, Admin, Partner + homeRoute() & label()
+│   │   └── UserStatus.php                         # Enum status akun: Active, Inactive + isActive() & label()
 │   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── Admin/
-│   │   │   │   └── PartnerAccountController.php  # Admin buat akun mitra & ubah status aktif/nonaktif
+│   │   ├── Controllers/                           # Dikelompokkan per role user
+│   │   │   ├── Controller.php                     # Base controller Laravel
+│   │   │   ├── Public/
+│   │   │   │   └── PublicPageController.php       # Halaman publik (/, /paket, /ketentuan, /privasi, /demo) & halaman form auth
 │   │   │   ├── Auth/
-│   │   │   │   ├── AuthController.php            # Register (customer), Login (rate limit), Logout
-│   │   │   │   └── PasswordResetController.php   # Kirim tautan lupa password & simpan password baru
-│   │   │   ├── Controller.php                    # Base controller Laravel
-│   │   │   └── FrontendController.php            # Renderer 44 halaman Blade + demo preview
+│   │   │   │   ├── AuthController.php             # Register (customer), Login (rate limit), Logout
+│   │   │   │   └── PasswordResetController.php    # Kirim tautan lupa password & simpan password baru
+│   │   │   ├── Customer/
+│   │   │   │   └── CustomerPageController.php     # Seluruh halaman workspace pelanggan (/pelanggan/*)
+│   │   │   ├── Partner/
+│   │   │   │   └── PartnerPageController.php      # Seluruh halaman portal mitra (/mitra/*)
+│   │   │   └── Admin/
+│   │   │       ├── AdminPageController.php        # Seluruh halaman operasional admin (/admin/*)
+│   │   │       └── PartnerAccountController.php   # Admin buat akun mitra & ubah status aktif/nonaktif
 │   │   ├── Middleware/
-│   │   │   └── EnsureUserHasRole.php             # Cek login, status aktif, dan kecocokan role (alias: `role`)
-│   │   └── Requests/
-│   │       ├── Admin/
-│   │       │   └── CreatePartnerRequest.php      # Validasi & otorisasi pembuatan akun mitra oleh admin
-│   │       └── Auth/
-│   │           ├── ForgotPasswordRequest.php     # Normalisasi email & validasi lupa password
-│   │           ├── LoginRequest.php              # Normalisasi email, validasi login, & throttleKey()
-│   │           ├── RegisterRequest.php           # Normalisasi email, validasi daftar (tolak duplikat)
-│   │           └── ResetPasswordRequest.php      # Validasi token, email, & konfirmasi password baru
-│   ├── Models/
-│   │   ├── AuditEvent.php                     # Model log audit append-only + helper AuditEvent::record()
-│   │   ├── PartnerProfile.php                 # Model profil mitra (PK/FK user_id)
-│   │   └── User.php                           # Model user + cast Enum, normalisasi email, & helper role
+│   │   │   └── EnsureUserHasRole.php              # Cek login, status aktif, & kecocokan role (alias: `role`)
+│   │   └── Requests/                              # Validasi Form Request dikelompokkan per role
+│   │       ├── Auth/
+│   │       │   ├── ForgotPasswordRequest.php      # Normalisasi email & validasi lupa password
+│   │       │   ├── LoginRequest.php               # Normalisasi email, validasi login, & throttleKey()
+│   │       │   ├── RegisterRequest.php            # Normalisasi email, validasi daftar (tolak duplikat)
+│   │       │   └── ResetPasswordRequest.php       # Validasi token, email, & konfirmasi password baru
+│   │       ├── Customer/                          # Siap untuk Tahap 2+ (brief, pilihan area, permintaan layanan)
+│   │       ├── Partner/                           # Siap untuk Tahap 5+ (tawaran, bobot analisis, terbit laporan)
+│   │       └── Admin/
+│   │           └── CreatePartnerRequest.php       # Validasi & otorisasi pembuatan akun mitra oleh admin
+│   ├── Models/                                    # Shared Eloquent models lintas role
+│   │   ├── AuditEvent.php                         # Model log audit append-only + helper AuditEvent::record()
+│   │   ├── PartnerProfile.php                     # Model profil mitra (PK/FK user_id)
+│   │   └── User.php                               # Model user + cast Enum, normalisasi email, & helper role
+│   ├── Policies/                                  # Authorization Policies per resource (siap untuk Tahap 2+)
 │   ├── Providers/
-│   │   └── AppServiceProvider.php             # Service provider utama aplikasi
+│   │   └── AppServiceProvider.php                 # Service provider utama aplikasi
+│   ├── Services/                                  # Logika bisnis dikelompokkan per role + shared
+│   │   ├── Admin/                                 # Layanan operasional admin (kurasi, verifikasi, refund)
+│   │   ├── Customer/                              # Layanan pelanggan (brief, checkout, pilihan area)
+│   │   ├── Partner/                               # Layanan mitra (penugasan, bobot, penerbitan laporan)
+│   │   └── Shared/                                # Layanan bersama (SLA jam kerja, spasial, pembayaran)
 │   └── Support/
-│       └── PreviewData.php                    # Fixture data contoh sementara untuk tampilan UI
+│       ├── PreviewData.php                        # Fixture data contoh sementara untuk tampilan UI
+│       └── PreviewPageRenderer.php                # Helper bersama render view Blade sesuai role
 ├── bootstrap/
-│   ├── app.php                                # Bootstrap Laravel, alias middleware `role`, redirect auth/guest, & `usePublicPath`
-│   └── providers.php                          # Registrasi service provider
+│   ├── app.php                                    # Bootstrap Laravel, alias middleware `role`, redirect auth/guest, & `usePublicPath`
+│   └── providers.php                              # Registrasi service provider
 ├── config/
-│   ├── app.php, auth.php, cache.php, ...      # Konfigurasi standar Laravel
-│   ├── frontend.php                           # Katalog 44 definisi route halaman lintas role
-│   └── view.php                               # Mengarahkan path Blade view ke `../frontend/resources/views`
+│   ├── app.php, auth.php, cache.php, ...          # Konfigurasi standar Laravel
+│   ├── frontend.php                               # Katalog 44 definisi route halaman lintas role
+│   └── view.php                                   # Mengarahkan path Blade view ke `../frontend/resources/views`
 ├── database/
 │   ├── factories/
-│   │   ├── PartnerProfileFactory.php          # Factory profil mitra (+ state paused)
-│   │   └── UserFactory.php                    # Factory user (+ state customer, admin, partner, inactive)
+│   │   ├── PartnerProfileFactory.php              # Factory profil mitra (+ state paused)
+│   │   └── UserFactory.php                        # Factory user (+ state customer, admin, partner, inactive)
 │   ├── migrations/
 │   │   ├── 0001_01_01_000000_create_users_table.php
 │   │   ├── 0001_01_01_000001_create_cache_table.php
@@ -139,25 +154,31 @@ backend/
 │   │   ├── 2026_12_23_140351_create_partner_profiles_table.php
 │   │   └── 2026_12_23_140352_create_audit_events_table.php
 │   └── seeders/
-│       ├── DatabaseSeeder.php                 # Entry seeder utama
-│       └── IdentitySeeder.php                 # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
+│       ├── DatabaseSeeder.php                     # Entry seeder utama
+│       └── IdentitySeeder.php                     # Seeder idempoten 1 admin, 1 mitra (+ profil), 1 pelanggan
 ├── routes/
-│   ├── console.php                            # Route perintah Artisan
-│   └── web.php                                # Definisi 54 route web, auth, & grup middleware role
-├── storage/                                   # Log, compiled Blade views, dan penyimpanan privat
+│   ├── console.php                                # Route perintah Artisan
+│   ├── web.php                                    # Entry router yang memuat seluruh file `routes/roles/*.php`
+│   └── roles/                                     # File route terpisah per role
+│       ├── public.php                             # Route halaman publik (/, /paket, /ketentuan, /privasi, /demo)
+│       ├── auth.php                               # Route autentikasi (/masuk, /daftar, /keluar, /lupa-password, /reset-password)
+│       ├── customer.php                           # Route pelanggan (/pelanggan/*) — middleware auth + role:customer
+│       ├── partner.php                            # Route mitra (/mitra/*) — middleware auth + role:partner
+│       └── admin.php                              # Route admin (/admin/*) — middleware auth + role:admin
+├── storage/                                       # Log, compiled Blade views, dan penyimpanan privat
 ├── tests/
 │   ├── Feature/
-│   │   ├── CustomerReferenceLayoutTest.php    # Uji tampilan pelanggan & aturan akses fixture
-│   │   ├── FrontendPreviewTest.php            # Uji render 44 halaman & keamanan rute dasar
-│   │   └── IdentityAuthTest.php               # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
+│   │   ├── CustomerReferenceLayoutTest.php        # Uji tampilan pelanggan & aturan akses fixture
+│   │   ├── FrontendPreviewTest.php                # Uji render 44 halaman & keamanan rute dasar
+│   │   └── IdentityAuthTest.php                   # 10 uji end-to-end Tahap 1 (AC-21, FR-20, FR-27, rate limit, audit)
 │   ├── Unit/
 │   │   └── ExampleTest.php
 │   └── TestCase.php
-├── artisan                                    # CLI Laravel
-├── composer.json & composer.lock              # Dependensi PHP terkunci
-├── phpunit.xml                                # Konfigurasi test (SQLite :memory:, mail/session array)
-├── .env.example                               # Template variabel lingkungan
-└── AGENTS.md / CLAUDE.md                      # Konvensi coding Laravel, Pint, & PHPUnit
+├── artisan                                        # CLI Laravel
+├── composer.json & composer.lock                  # Dependensi PHP terkunci
+├── phpunit.xml                                    # Konfigurasi test (SQLite :memory:, mail/session array)
+├── .env.example                                   # Template variabel lingkungan
+└── AGENTS.md / CLAUDE.md                          # Konvensi coding Laravel, Pint, & PHPUnit
 ```
 
 ---
@@ -170,30 +191,30 @@ backend/
 flowchart TD
     Browser["Browser / Client"] --> PublicEntry["frontend/public/index.php"]
     PublicEntry --> Bootstrap["backend/bootstrap/app.php"]
-    Bootstrap --> Router["Router (backend/routes/web.php)"]
+    Bootstrap --> Router["routes/web.php -> routes/roles/*.php"]
 
-    Router --> MWGuest{"Middleware: guest"}
-    Router --> MWAuth{"Middleware: auth + role:*"}
-    Router --> PublicCtrl["FrontendController (Publik)"]
+    Router --> PublicRoute["routes/roles/public.php"]
+    Router --> AuthRoute["routes/roles/auth.php"]
+    Router --> RoleRoute["routes/roles/customer|partner|admin.php"]
 
-    MWGuest -->|"Sudah login"| HomeRedirect["Redirect ke homeRoute() sesuai role"]
-    MWGuest -->|"Guest"| AuthForm["GET: FrontendController / POST: FormRequest"]
+    PublicRoute --> PublicCtrl["Controllers/Public/PublicPageController"]
 
+    AuthRoute --> MWGuest{"Middleware: guest / auth"}
+    MWGuest -->|"Sudah login (guest)"| HomeRedirect["Redirect ke homeRoute() sesuai role"]
+    MWGuest -->|"Lolos"| AuthReq["Requests/Auth/* -> Controllers/Auth/*"]
+
+    RoleRoute --> MWAuth{"Middleware: auth + role:*"}
     MWAuth -->|"Belum login"| LoginRedirect["Redirect 302 ke /masuk"]
     MWAuth -->|"Status inactive"| ForceLogout["Logout + Hapus Sesi -> /masuk"]
     MWAuth -->|"Role tidak cocok"| Forbidden["HTTP 403 Forbidden"]
-    MWAuth -->|"Lolos"| RoleCtrl["Controller (Workspace / Admin)"]
+    MWAuth -->|"Lolos"| RoleCtrl["Controllers/Customer | Partner | Admin"]
 
-    AuthForm --> Validate{"FormRequest Validation"}
-    Validate -->|"Gagal"| BackError["Redirect balik + @error & old()"]
-    Validate -->|"Lolos"| AuthCtrl["AuthController / PasswordResetController"]
-
-    AuthCtrl --> Models["Models & DB Transaction (User, PartnerProfile, AuditEvent)"]
+    AuthReq --> Models["Services + Models + DB Transaction"]
     RoleCtrl --> Models
     Models --> DB[("Database")]
 
-    Models -->|"Aksi POST/PATCH"| ActionRedirect["Redirect 302 + Flash Status / Session"]
-    RoleCtrl -->|"Halaman GET"| BladeView["View Blade (frontend/resources/views)"]
+    Models -->|"POST / PATCH"| ActionRedirect["Redirect 302 + Flash Status / Session"]
+    RoleCtrl -->|"GET"| BladeView["View Blade (frontend/resources/views/{role}/...)"]
     PublicCtrl --> BladeView
     BladeView --> Browser
     ActionRedirect --> Browser

@@ -1,19 +1,21 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Support;
 
-use App\Support\PreviewData;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-class FrontendController extends Controller
+class PreviewPageRenderer
 {
-    public function page(Request $request): View
+    public function render(Request $request, string $expectedRole): View
     {
-        $key = $request->route('pageKey');
+        $key = (string) $request->route('pageKey');
         $definition = config('frontend.pages')[$key] ?? null;
         abort_if($definition === null, 404);
+
         [$path, $title, $role, $template] = $definition;
+        abort_if($role !== $expectedRole, 404);
+
         $previewEnabled = config('frontend.preview') && app()->environment(['local', 'testing']);
 
         $allOrders = PreviewData::orders();
@@ -24,8 +26,10 @@ class FrontendController extends Controller
             default => array_keys($allOrders),
         };
         abort_unless(in_array($orderId, $allowedOrders, true), 404);
+
         $version = (int) ($request->route('version') ?? 1);
         abort_if($version !== 1, 404);
+
         $properties = PreviewData::properties($orderId);
         $propertyId = $key === 'customer.property' ? $request->query('unit', $properties[0]['id']) : $properties[0]['id'];
         $property = collect($properties)->firstWhere('id', $propertyId);
@@ -55,12 +59,5 @@ class FrontendController extends Controller
             'resetToken' => $request->route('token') ?? $request->query('token'),
             'resetEmail' => $request->query('email'),
         ]);
-    }
-
-    public function demo(): View
-    {
-        abort_unless(config('frontend.preview') && app()->environment(['local', 'testing']), 404);
-
-        return view('frontend.demo');
     }
 }
