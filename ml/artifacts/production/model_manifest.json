@@ -1,0 +1,190 @@
+{
+  "model_version": "lokasiq-hybrid-v2.1-t4",
+  "prd_version": "0.7",
+  "exported_at_utc": "2026-12-24T10:17:46+00:00",
+  "trained_at_utc": "2026-12-24T09:10:26+00:00",
+  "training_environment": {
+    "platform": "kaggle",
+    "kaggle_slug": "geisarrampan/lokasiq-modeling",
+    "accelerator": {
+      "cuda_active": true,
+      "gpu_name": "Tesla T4",
+      "vram_gb": 14.56
+    },
+    "random_seed": 42
+  },
+  "spatial_coverage": {
+    "region": "Jabodetabek (13 kota/kabupaten)",
+    "h3_resolution": 8,
+    "total_land_cells": 5815,
+    "max_snap_distance_m": 2500.0,
+    "bbox": {
+      "south": -6.61732,
+      "north": -6.090885,
+      "west": 106.505905,
+      "east": 107.188072
+    }
+  },
+  "evaluation_metrics": {
+    "spatial_cv_folds": 5,
+    "spatial_cv_blocks_res6": 148,
+    "roc_auc_oof_calibrated": 0.9244,
+    "pr_auc_oof_calibrated": 0.887,
+    "brier_score_calibrated": 0.106,
+    "ece_10bin_calibrated": 0.0126,
+    "mcda_sensitivity_min_rho_takeaway": 0.9989,
+    "mcda_sensitivity_min_rho_dinein": 0.9899,
+    "treeshap_surrogate_spearman": 0.9911
+  },
+  "mcda_weights": {
+    "takeaway": {
+      "pu_demand_score": 0.25,
+      "sub_transit_access": 0.25,
+      "sub_pop_takeaway": 0.2,
+      "sub_commercial_vibrancy": 0.15,
+      "sub_comp_takeaway": 0.1,
+      "sub_purchasing_power": 0.05
+    },
+    "dine_in": {
+      "sub_comp_dinein": 0.3,
+      "sub_purchasing_power": 0.25,
+      "pu_demand_score": 0.2,
+      "sub_pop_dinein": 0.2,
+      "sub_transit_access": 0.05
+    }
+  },
+  "mcda_baseline_means": {
+    "takeaway": {
+      "pu_demand_score": 49.61417712811694,
+      "sub_transit_access": 50.01717454858125,
+      "sub_pop_takeaway": 50.00080309544282,
+      "sub_commercial_vibrancy": 50.00670507308684,
+      "sub_comp_takeaway": 80.13347549441102,
+      "sub_purchasing_power": 49.70903009458298
+    },
+    "dine_in": {
+      "sub_comp_dinein": 76.65819948409286,
+      "sub_purchasing_power": 49.70903009458298,
+      "pu_demand_score": 49.61417712811694,
+      "sub_pop_dinein": 50.00531040412726,
+      "sub_transit_access": 50.01717454858125
+    }
+  },
+  "cluster_tier_option_a": {
+    "Inti Urban & Komersial Padat": {
+      "rank": 1,
+      "label": "Sangat Potensial"
+    },
+    "Permukiman Padat Potensial": {
+      "rank": 2,
+      "label": "Potensial"
+    },
+    "Koridor Transit & Sub-Urban": {
+      "rank": 3,
+      "label": "Cukup Potensial"
+    },
+    "Kawasan Penyangga Berkembang": {
+      "rank": 4,
+      "label": "Kurang Potensial"
+    },
+    "Pinggiran / Populasi Rendah": {
+      "rank": 5,
+      "label": "Tidak Disarankan"
+    }
+  },
+  "score_tier_thresholds_option_a": [
+    {
+      "min_score": 80,
+      "label": "Sangat Potensial"
+    },
+    {
+      "min_score": 65,
+      "label": "Potensial"
+    },
+    {
+      "min_score": 50,
+      "label": "Cukup Potensial"
+    },
+    {
+      "min_score": 35,
+      "label": "Kurang Potensial"
+    },
+    {
+      "min_score": 0,
+      "label": "Tidak Disarankan"
+    }
+  ],
+  "serving_contract": {
+    "status_skor_wajib": "indikatif, bukan laporan resmi",
+    "disclaimer_wajib": "Skor bersifat indikatif berbasis data spasial publik dan bukan prediksi omzet/laba atau pengganti laporan terverifikasi mitra.",
+    "required_attributions": [
+      "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+      "Data peta dan POI sebagian bersumber dari OpenStreetMap contributors (ODbL).",
+      "Data tempat usaha (Places) sebagian bersumber dari Overture Maps Foundation.",
+      "Data populasi grid 100m bersumber dari WorldPop R2025A v1 constrained.",
+      "Indeks bahaya banjir bersumber dari InaRISK BNPB.",
+      "Data halte dan rute transit bersumber dari GTFS PT Transportasi Jakarta."
+    ],
+    "bps_attribution_exact": "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+  },
+  "artifacts": {
+    "h3_serving_res8": {
+      "filename": "h3_serving_res8.parquet",
+      "rows": 5815,
+      "cols": 45,
+      "size_kb": 604.7,
+      "sha256_12": "38282e9b40c1"
+    },
+    "zone_catalog_42_scored": {
+      "filename": "zone_catalog_42_scored.parquet",
+      "rows": 42,
+      "cols": 23,
+      "size_kb": 19.5,
+      "sha256_12": "bb0d09fef4fd"
+    },
+    "xgboost_pu_surrogate": {
+      "filename": "xgboost_pu_surrogate.json",
+      "size_kb": 309.2,
+      "sha256_12": "744b97ed13e7"
+    }
+  },
+  "production_release_gates": [
+    {
+      "gate": "PR1_upstream_gates_verified",
+      "status": "PASS",
+      "detail": "NB04 (6/6), NB06 (7/7), NB07 (5/5) semua PASS"
+    },
+    {
+      "gate": "PR2_zero_pickle_lockin",
+      "status": "PASS",
+      "detail": "Artefak produksi murni Parquet + JSON (0 file pickle/joblib wajib untuk serving)"
+    },
+    {
+      "gate": "PR3_startup_and_ram_budget",
+      "status": "PASS",
+      "detail": "Cold-start load=15.0 ms (<500 ms), RAM=3.12 MB (<25 MB)"
+    },
+    {
+      "gate": "PR4_inference_latency_sla",
+      "status": "PASS",
+      "detail": "500 queries: p50=3.61 ms, p95=6.8 ms, p99=9.01 ms (<15 ms)"
+    },
+    {
+      "gate": "PR5_ac43_concept_differentiation",
+      "status": "PASS",
+      "detail": "Blok M: TA=81.7 (Sangat Potensial) vs DI=62.3 (Cukup Potensial)"
+    },
+    {
+      "gate": "PR6_ac44_out_of_bounds_reject",
+      "status": "PASS",
+      "detail": "Bandung ditolak bersih (58,477 m di luar cakupan)"
+    }
+  ],
+  "serving_benchmark_500q": {
+    "cold_start_load_ms": 14.96,
+    "ram_footprint_mb": 3.12,
+    "latency_p50_ms": 3.61,
+    "latency_p95_ms": 6.8,
+    "latency_p99_ms": 9.01
+  }
+}

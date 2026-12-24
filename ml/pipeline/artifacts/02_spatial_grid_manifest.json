@@ -1,0 +1,129 @@
+{
+  "notebook": "02_spatial_grid.ipynb",
+  "prd_version": "0.7",
+  "run_at_utc": "2026-12-24T07:27:05+00:00",
+  "random_seed": 42,
+  "h3_version": "4.5.1",
+  "h3_resolution": 8,
+  "spatial_cv_block_resolution": 6,
+  "jabodetabek_bbox": {
+    "south": -6.61732,
+    "north": -6.090885,
+    "west": 106.505905,
+    "east": 107.188072
+  },
+  "reconciliation": {
+    "overture_raw_rows": 16098,
+    "overture_excluded_non_coffee": 178,
+    "overture_dedup_exact_name_coord": 13,
+    "overture_kept_rows": 15907,
+    "h3_candidate_cells": 5927,
+    "h3_dropped_non_land_cells": 112,
+    "h3_land_cells_final": 5815,
+    "spatial_cv_blocks_res6": 148,
+    "pu_positive_cells": 2553,
+    "pu_positive_conf70_cells": 2237,
+    "catalog_zone_1km_cells": 178
+  },
+  "zone_reconciliation": [
+    {
+      "metric": "Overture cafe 1km",
+      "n_zones": 42,
+      "pearson_r": 0.982,
+      "spearman_r": 0.975,
+      "mean_abs_diff": 8.3,
+      "status": "PASS"
+    },
+    {
+      "metric": "WorldPop pop 1km",
+      "n_zones": 42,
+      "pearson_r": 0.9898,
+      "spearman_r": 0.9848,
+      "mean_abs_diff": 2301.5,
+      "status": "PASS"
+    },
+    {
+      "metric": "GTFS TJ stops 1km",
+      "n_zones": 42,
+      "pearson_r": 0.9915,
+      "spearman_r": 0.9853,
+      "mean_abs_diff": 2.0,
+      "status": "PASS"
+    }
+  ],
+  "column_non_null_pct": {
+    "h3_index": 100.0,
+    "lat": 100.0,
+    "lng": 100.0,
+    "cell_area_km2": 100.0,
+    "h3_parent_res6": 100.0,
+    "pop_cell": 99.98,
+    "worldpop_valid_pixels": 99.98,
+    "pop_density_km2_cell": 99.98,
+    "pop_ring1_sum": 100.0,
+    "worldpop_500m": 99.95,
+    "worldpop_1km": 100.0,
+    "overture_cafe_count_cell": 100.0,
+    "overture_cafe_conf70_cell": 100.0,
+    "overture_cafe_mean_conf_cell": 43.9,
+    "has_cafe_cell": 100.0,
+    "has_cafe_conf70_cell": 100.0,
+    "overture_cafe_ring1_neighbors": 100.0,
+    "overture_cafe_count_500m": 100.0,
+    "overture_cafe_count_1km": 100.0,
+    "overture_nearest_cafe_m": 100.0,
+    "nearest_tj_stop_m": 100.0,
+    "tj_stop_count_1km": 100.0,
+    "tj_route_count_1km": 100.0,
+    "nearest_catalog_area_code": 100.0,
+    "nearest_catalog_dist_m": 100.0,
+    "city": 100.0,
+    "city_assignment_method": 100.0,
+    "bps_city_population": 100.0,
+    "bps_city_population_year": 100.0,
+    "bps_city_density_km2": 100.0,
+    "bps_city_density_year": 100.0,
+    "bps_city_monthly_spending_idr": 100.0,
+    "bps_city_spending_year": 100.0,
+    "is_catalog_anchor_cell": 100.0,
+    "is_in_catalog_zone_1km": 100.0,
+    "restaurant_count_500m": 2.99,
+    "office_count_1km": 2.99,
+    "campus_count_1km": 2.99,
+    "school_count_1km": 2.99,
+    "mall_count_1km": 2.99,
+    "hospital_count_1km": 2.99,
+    "parking_count_500m": 2.99,
+    "nearest_station_m": 3.06,
+    "nearest_bus_stop_m": 2.85,
+    "park_distance_m": 2.98,
+    "main_road_distance_m": 3.06,
+    "osm_mapped_poi_1km": 3.06,
+    "flood_hazard_index_mean": 2.82,
+    "flood_hazard_index_max": 2.82
+  },
+  "outputs": {
+    "h3_grid_res8": {
+      "rel_path": "pipeline/artifacts/h3_grid_res8.parquet",
+      "rows": 5815,
+      "cols": 49,
+      "size_kb": 629.3,
+      "sha256_12": "2bd1ad85a2ad"
+    },
+    "zone_features_42": {
+      "rel_path": "pipeline/artifacts/zone_features_42.parquet",
+      "rows": 42,
+      "cols": 38,
+      "size_kb": 32.2,
+      "sha256_12": "ffbb3b18912d"
+    }
+  },
+  "required_attributions": [
+    "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+    "Data peta dan POI sebagian bersumber dari OpenStreetMap contributors (ODbL).",
+    "Data tempat usaha (Places) sebagian bersumber dari Overture Maps Foundation.",
+    "Data populasi grid 100m bersumber dari WorldPop R2025A v1 constrained.",
+    "Indeks bahaya banjir bersumber dari InaRISK BNPB.",
+    "Data halte dan rute transit bersumber dari GTFS PT Transportasi Jakarta."
+  ]
+}

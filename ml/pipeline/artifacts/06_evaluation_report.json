@@ -1,0 +1,526 @@
+{
+  "notebook": "06_evaluation.ipynb",
+  "model_version_audited": "lokasiq-hybrid-v2.1-t4",
+  "prd_version": "0.7",
+  "run_at_utc": "2026-12-24T09:49:55+00:00",
+  "calibration": {
+    "before_raw_bag": {
+      "brier_score": 0.1107,
+      "ece_10bin": 0.0512
+    },
+    "after_bayes_prior_shift": {
+      "brier_score": 0.106,
+      "ece_10bin": 0.0126,
+      "roc_auc": 0.9244,
+      "pr_auc": 0.887
+    },
+    "bins": [
+      {
+        "b": 0,
+        "n": 584,
+        "mean_pred_s": 0.005512328767123287,
+        "obs_pos_rate": 0.003424657534246575
+      },
+      {
+        "b": 1,
+        "n": 582,
+        "mean_pred_s": 0.013411168384879725,
+        "obs_pos_rate": 0.018900343642611683
+      },
+      {
+        "b": 2,
+        "n": 579,
+        "mean_pred_s": 0.03701139896373057,
+        "obs_pos_rate": 0.055267702936096716
+      },
+      {
+        "b": 3,
+        "n": 582,
+        "mean_pred_s": 0.08814484536082474,
+        "obs_pos_rate": 0.07388316151202749
+      },
+      {
+        "b": 4,
+        "n": 582,
+        "mean_pred_s": 0.19304965635738833,
+        "obs_pos_rate": 0.1872852233676976
+      },
+      {
+        "b": 5,
+        "n": 580,
+        "mean_pred_s": 0.35347758620689657,
+        "obs_pos_rate": 0.33275862068965517
+      },
+      {
+        "b": 6,
+        "n": 581,
+        "mean_pred_s": 0.5655652323580034,
+        "obs_pos_rate": 0.5645438898450946
+      },
+      {
+        "b": 7,
+        "n": 582,
+        "mean_pred_s": 0.763021821305842,
+        "obs_pos_rate": 0.7439862542955327
+      },
+      {
+        "b": 8,
+        "n": 581,
+        "mean_pred_s": 0.8765433734939759,
+        "obs_pos_rate": 0.8984509466437177
+      },
+      {
+        "b": 9,
+        "n": 582,
+        "mean_pred_s": 0.9514573883161512,
+        "obs_pos_rate": 0.9690721649484536
+      }
+    ]
+  },
+  "lift_deciles": [
+    {
+      "_decile": 1,
+      "cells": 582,
+      "pos_rate_pct": 96.9,
+      "lift": 2.52,
+      "cum_pos_capture_pct": 25.2,
+      "mean_pu_score": 94.3,
+      "med_pop_1km": 61669
+    },
+    {
+      "_decile": 2,
+      "cells": 581,
+      "pos_rate_pct": 89.3,
+      "lift": 2.32,
+      "cum_pos_capture_pct": 48.4,
+      "mean_pu_score": 83.6,
+      "med_pop_1km": 44018
+    },
+    {
+      "_decile": 3,
+      "cells": 582,
+      "pos_rate_pct": 75.3,
+      "lift": 1.96,
+      "cum_pos_capture_pct": 68.0,
+      "mean_pu_score": 74.3,
+      "med_pop_1km": 35200
+    },
+    {
+      "_decile": 4,
+      "cells": 581,
+      "pos_rate_pct": 56.1,
+      "lift": 1.46,
+      "cum_pos_capture_pct": 82.6,
+      "mean_pu_score": 64.4,
+      "med_pop_1km": 25572
+    },
+    {
+      "_decile": 5,
+      "cells": 581,
+      "pos_rate_pct": 33.0,
+      "lift": 0.86,
+      "cum_pos_capture_pct": 91.1,
+      "mean_pu_score": 54.6,
+      "med_pop_1km": 18780
+    },
+    {
+      "_decile": 6,
+      "cells": 582,
+      "pos_rate_pct": 18.9,
+      "lift": 0.49,
+      "cum_pos_capture_pct": 96.1,
+      "mean_pu_score": 45.1,
+      "med_pop_1km": 12621
+    },
+    {
+      "_decile": 7,
+      "cells": 581,
+      "pos_rate_pct": 7.6,
+      "lift": 0.2,
+      "cum_pos_capture_pct": 98.0,
+      "mean_pu_score": 35.2,
+      "med_pop_1km": 7485
+    },
+    {
+      "_decile": 8,
+      "cells": 582,
+      "pos_rate_pct": 5.2,
+      "lift": 0.13,
+      "cum_pos_capture_pct": 99.4,
+      "mean_pu_score": 25.1,
+      "med_pop_1km": 4057
+    },
+    {
+      "_decile": 9,
+      "cells": 581,
+      "pos_rate_pct": 2.1,
+      "lift": 0.05,
+      "cum_pos_capture_pct": 99.9,
+      "mean_pu_score": 14.6,
+      "med_pop_1km": 2157
+    },
+    {
+      "_decile": 10,
+      "cells": 582,
+      "pos_rate_pct": 0.3,
+      "lift": 0.01,
+      "cum_pos_capture_pct": 100.0,
+      "mean_pu_score": 4.9,
+      "med_pop_1km": 758
+    }
+  ],
+  "pu_target_sensitivity": [
+    {
+      "target_definition": "Primary: >=1 kafe (conf>=0.70)",
+      "pos_pct": 38.5,
+      "roc_auc_global": 0.9245,
+      "pr_auc_global": 0.8873,
+      "roc_auc_dki": 0.9168,
+      "roc_auc_bodetabek": 0.9145
+    },
+    {
+      "target_definition": "All cafes: >=1 kafe (conf>=0.50)",
+      "pos_pct": 43.9,
+      "roc_auc_global": 0.9315,
+      "pr_auc_global": 0.918,
+      "roc_auc_dki": 0.9258,
+      "roc_auc_bodetabek": 0.9221
+    },
+    {
+      "target_definition": "Clustered: >=2 kafe di sel",
+      "pos_pct": 32.2,
+      "roc_auc_global": 0.9423,
+      "pr_auc_global": 0.8861,
+      "roc_auc_dki": 0.9313,
+      "roc_auc_bodetabek": 0.9344
+    }
+  ],
+  "mcda_weight_sensitivity_200x": [
+    {
+      "concept": "takeaway",
+      "spearman_mean": 0.9997,
+      "spearman_min": 0.9989,
+      "z42_spearman_mean": 0.9959,
+      "top100_overlap_mean_pct": 94.1,
+      "top100_overlap_min_pct": 83.0,
+      "mean_abs_score_shift": 0.58
+    },
+    {
+      "concept": "dinein",
+      "spearman_mean": 0.9978,
+      "spearman_min": 0.9899,
+      "z42_spearman_mean": 0.995,
+      "top100_overlap_mean_pct": 93.2,
+      "top100_overlap_min_pct": 82.0,
+      "mean_abs_score_shift": 1.04
+    }
+  ],
+  "city_13_fairness": [
+    {
+      "region": "DKI Jakarta",
+      "city": "Jakarta Pusat",
+      "cells": 85,
+      "pos_pct": 96.5,
+      "pu_roc_auc": 0.967,
+      "med_takeaway": 84.8,
+      "med_dinein": 70.6,
+      "pct_in_top20_ta": 89.4,
+      "pct_in_top20_di": 35.3
+    },
+    {
+      "region": "DKI Jakarta",
+      "city": "Jakarta Selatan",
+      "cells": 188,
+      "pos_pct": 98.4,
+      "pu_roc_auc": 0.95,
+      "med_takeaway": 82.0,
+      "med_dinein": 72.1,
+      "pct_in_top20_ta": 83.0,
+      "pct_in_top20_di": 47.3
+    },
+    {
+      "region": "DKI Jakarta",
+      "city": "Jakarta Barat",
+      "cells": 157,
+      "pos_pct": 88.5,
+      "pu_roc_auc": 0.817,
+      "med_takeaway": 79.6,
+      "med_dinein": 77.0,
+      "pct_in_top20_ta": 64.3,
+      "pct_in_top20_di": 72.6
+    },
+    {
+      "region": "DKI Jakarta",
+      "city": "Jakarta Utara",
+      "cells": 265,
+      "pos_pct": 64.9,
+      "pu_roc_auc": 0.869,
+      "med_takeaway": 70.2,
+      "med_dinein": 75.8,
+      "pct_in_top20_ta": 38.5,
+      "pct_in_top20_di": 57.0
+    },
+    {
+      "region": "DKI Jakarta",
+      "city": "Jakarta Timur",
+      "cells": 495,
+      "pos_pct": 51.3,
+      "pu_roc_auc": 0.879,
+      "med_takeaway": 53.8,
+      "med_dinein": 67.1,
+      "pct_in_top20_ta": 22.6,
+      "pct_in_top20_di": 28.7
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kota Depok",
+      "cells": 398,
+      "pos_pct": 65.1,
+      "pu_roc_auc": 0.776,
+      "med_takeaway": 72.1,
+      "med_dinein": 72.2,
+      "pct_in_top20_ta": 37.4,
+      "pct_in_top20_di": 40.5
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kota Bekasi",
+      "cells": 653,
+      "pos_pct": 46.6,
+      "pu_roc_auc": 0.925,
+      "med_takeaway": 67.1,
+      "med_dinein": 68.9,
+      "pct_in_top20_ta": 33.8,
+      "pct_in_top20_di": 38.7
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kota Tangerang",
+      "cells": 337,
+      "pos_pct": 45.4,
+      "pu_roc_auc": 0.846,
+      "med_takeaway": 64.3,
+      "med_dinein": 72.2,
+      "pct_in_top20_ta": 27.6,
+      "pct_in_top20_di": 44.2
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kota Tangerang Selatan",
+      "cells": 811,
+      "pos_pct": 32.6,
+      "pu_roc_auc": 0.946,
+      "med_takeaway": 48.9,
+      "med_dinein": 58.1,
+      "pct_in_top20_ta": 12.9,
+      "pct_in_top20_di": 8.8
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kabupaten Tangerang",
+      "cells": 365,
+      "pos_pct": 23.6,
+      "pu_roc_auc": 0.838,
+      "med_takeaway": 47.6,
+      "med_dinein": 51.5,
+      "pct_in_top20_ta": 4.1,
+      "pct_in_top20_di": 0.0
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kota Bogor",
+      "cells": 573,
+      "pos_pct": 24.1,
+      "pu_roc_auc": 0.928,
+      "med_takeaway": 38.6,
+      "med_dinein": 52.1,
+      "pct_in_top20_ta": 3.5,
+      "pct_in_top20_di": 0.5
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kabupaten Bekasi",
+      "cells": 958,
+      "pos_pct": 14.9,
+      "pu_roc_auc": 0.876,
+      "med_takeaway": 37.0,
+      "med_dinein": 49.3,
+      "pct_in_top20_ta": 1.1,
+      "pct_in_top20_di": 0.0
+    },
+    {
+      "region": "Bodetabek",
+      "city": "Kabupaten Bogor",
+      "cells": 530,
+      "pos_pct": 10.9,
+      "pu_roc_auc": 0.843,
+      "med_takeaway": 27.4,
+      "med_dinein": 31.6,
+      "pct_in_top20_ta": 0.4,
+      "pct_in_top20_di": 0.0
+    }
+  ],
+  "boundary_edge_comparison": [
+    {
+      "is_bbox_edge_cell": false,
+      "cells": 5290,
+      "pos_pct": 41.3,
+      "med_pu": 53.5,
+      "med_takeaway": 56.7,
+      "med_dinein": 61.9,
+      "pu_roc_auc": 0.9221
+    },
+    {
+      "is_bbox_edge_cell": true,
+      "cells": 525,
+      "pos_pct": 9.5,
+      "med_pu": 14.2,
+      "med_takeaway": 23.7,
+      "med_dinein": 35.4,
+      "pu_roc_auc": 0.8591
+    }
+  ],
+  "error_analysis_summary": [
+    {
+      "error_category": "True Unlabeled-Low (Demand <50, 0 Kafe)",
+      "cells": 2712,
+      "med_pop_1km": 3583,
+      "med_cafe_1km": 0.0,
+      "med_takeaway": 32.0,
+      "med_dinein": 45.4,
+      "pct_bodetabek": 93.0
+    },
+    {
+      "error_category": "True Positive (Demand >=50, Ada Kafe)",
+      "cells": 2039,
+      "med_pop_1km": 40400,
+      "med_cafe_1km": 20.0,
+      "med_takeaway": 76.6,
+      "med_dinein": 72.5,
+      "pct_bodetabek": 61.0
+    },
+    {
+      "error_category": "Zona Transisi (Demand 35-70)",
+      "cells": 791,
+      "med_pop_1km": 19263,
+      "med_cafe_1km": 3.0,
+      "med_takeaway": 58.5,
+      "med_dinein": 65.8,
+      "pct_bodetabek": 81.5
+    },
+    {
+      "error_category": "High-Demand White-Space (Demand >=70, 0 Kafe)",
+      "cells": 211,
+      "med_pop_1km": 39239,
+      "med_cafe_1km": 9.0,
+      "med_takeaway": 75.1,
+      "med_dinein": 77.8,
+      "pct_bodetabek": 77.7
+    },
+    {
+      "error_category": "Blind Spot / Destinasi (Demand <35, Ada Kafe)",
+      "cells": 62,
+      "med_pop_1km": 4904,
+      "med_cafe_1km": 2.0,
+      "med_takeaway": 37.1,
+      "med_dinein": 47.0,
+      "pct_bodetabek": 80.6
+    }
+  ],
+  "external_42zone_validation": [
+    {
+      "external_indicator_not_in_pu": "office_count_1km",
+      "n": 41,
+      "rho_vs_pu_demand": 0.726,
+      "p_pu": 0.0,
+      "rho_vs_base_takeaway": 0.6,
+      "rho_vs_base_dinein": 0.482
+    },
+    {
+      "external_indicator_not_in_pu": "nearest_station_m",
+      "n": 42,
+      "rho_vs_pu_demand": -0.511,
+      "p_pu": 0.0005,
+      "rho_vs_base_takeaway": -0.366,
+      "rho_vs_base_dinein": -0.349
+    },
+    {
+      "external_indicator_not_in_pu": "restaurant_count_500m",
+      "n": 41,
+      "rho_vs_pu_demand": 0.169,
+      "p_pu": 0.2908,
+      "rho_vs_base_takeaway": 0.035,
+      "rho_vs_base_dinein": -0.189
+    },
+    {
+      "external_indicator_not_in_pu": "mall_count_1km",
+      "n": 41,
+      "rho_vs_pu_demand": 0.112,
+      "p_pu": 0.4844,
+      "rho_vs_base_takeaway": 0.033,
+      "rho_vs_base_dinein": -0.116
+    },
+    {
+      "external_indicator_not_in_pu": "campus_count_1km",
+      "n": 41,
+      "rho_vs_pu_demand": 0.369,
+      "p_pu": 0.0177,
+      "rho_vs_base_takeaway": 0.293,
+      "rho_vs_base_dinein": 0.08
+    },
+    {
+      "external_indicator_not_in_pu": "avg_annual_rent_idr",
+      "n": 42,
+      "rho_vs_pu_demand": 0.184,
+      "p_pu": 0.2439,
+      "rho_vs_base_takeaway": -0.087,
+      "rho_vs_base_dinein": -0.124
+    },
+    {
+      "external_indicator_not_in_pu": "flood_hazard_index_mean",
+      "n": 39,
+      "rho_vs_pu_demand": -0.179,
+      "p_pu": 0.2762,
+      "rho_vs_base_takeaway": -0.05,
+      "rho_vs_base_dinein": -0.139
+    }
+  ],
+  "evaluation_gates": [
+    {
+      "gate": "EV1_spatial_cv_auc_and_calibration",
+      "status": "PASS",
+      "detail": "ROC-AUC=0.9244, PR-AUC=0.8870, Brier=0.1060 (dari 0.1107), ECE=0.0126 (dari 0.0512, <0.05)"
+    },
+    {
+      "gate": "EV2_pu_target_sensitivity",
+      "status": "PASS",
+      "detail": "ROC-AUC across 3 target defs: min=0.9245, max=0.9423"
+    },
+    {
+      "gate": "EV3_mcda_weight_robustness",
+      "status": "PASS",
+      "detail": "200x +-20% Monte Carlo: min rho TA=0.9989, DI=0.9899; Top100 overlap TA=94.1%, DI=93.2%"
+    },
+    {
+      "gate": "EV4_13_city_fairness",
+      "status": "PASS",
+      "detail": "13-city PU ROC-AUC: median=0.876, min=0.776 (Kota Depok)"
+    },
+    {
+      "gate": "EV5_blind_spot_rate",
+      "status": "PASS",
+      "detail": "Blind spots (ada kafe tapi PU<35) = 62 sel (1.07% dari grid)"
+    },
+    {
+      "gate": "EV6_external_osm_validity",
+      "status": "PASS",
+      "detail": "Validasi independen 42 zona: PU vs office_1km rho=0.726, vs nearest_station rho=-0.511"
+    },
+    {
+      "gate": "EV7_prd_v07_compliance",
+      "status": "PASS",
+      "detail": "AC-05=True, AC-43=True, AC-44 Bandung rejected (58.5 km outside grid)=True"
+    }
+  ],
+  "dashboard_chart": "pipeline/artifacts/06_evaluation_dashboard.png"
+}

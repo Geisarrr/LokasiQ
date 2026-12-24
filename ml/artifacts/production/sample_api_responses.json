@@ -1,0 +1,444 @@
+{
+  "ac43_blok_m_takeaway": {
+    "ok": true,
+    "status_skor": "indikatif, bukan laporan resmi",
+    "model_version": "lokasiq-hybrid-v2.1-t4",
+    "trained_at_utc": "2026-12-24T09:10:26+00:00",
+    "h3_index": "888c1078d7fffff",
+    "city": "Jakarta Selatan",
+    "konsep": "takeaway",
+    "skor": 81.7,
+    "tier_kelayakan": "Sangat Potensial",
+    "klaster_peringkat": {
+      "rank": 1,
+      "label": "Sangat Potensial"
+    },
+    "tipe_kawasan": "Pusat Bisnis & Kuliner Jenuh",
+    "saturasi": "Red Ocean (Sangat Jenuh)",
+    "ringkasan_data": {
+      "penduduk_1km": 42332,
+      "kafe_1km": 230,
+      "jarak_halte_tj_m": 124,
+      "enrichment_delta": 3.21
+    },
+    "breakdown": [
+      {
+        "key": "pu_demand_score",
+        "label": "Potensi Permintaan Lingkungan (ML)",
+        "weight_pct": 25,
+        "sub_score": 89.8,
+        "points": 22.45,
+        "vs_jabodetabek_avg": 10.05
+      },
+      {
+        "key": "sub_transit_access",
+        "label": "Akses Koridor Transit Regional",
+        "weight_pct": 25,
+        "sub_score": 91.1,
+        "points": 22.78,
+        "vs_jabodetabek_avg": 10.28
+      },
+      {
+        "key": "sub_pop_takeaway",
+        "label": "Kepadatan Penduduk Jalan Kaki (500m–1km)",
+        "weight_pct": 20,
+        "sub_score": 63.5,
+        "points": 12.71,
+        "vs_jabodetabek_avg": 2.71
+      },
+      {
+        "key": "sub_commercial_vibrancy",
+        "label": "Ekosistem Komersial Tetangga",
+        "weight_pct": 15,
+        "sub_score": 99.8,
+        "points": 14.97,
+        "vs_jabodetabek_avg": 7.47
+      },
+      {
+        "key": "sub_comp_takeaway",
+        "label": "Ruang Kompetisi Takeaway",
+        "weight_pct": 10,
+        "sub_score": 8.0,
+        "points": 0.8,
+        "vs_jabodetabek_avg": -7.21
+      },
+      {
+        "key": "sub_purchasing_power",
+        "label": "Daya Beli Kota (BPS)",
+        "weight_pct": 5,
+        "sub_score": 95.0,
+        "points": 4.75,
+        "vs_jabodetabek_avg": 2.26
+      }
+    ],
+    "enrichment_breakdown": [
+      {
+        "key": "sub_poi_takeaway",
+        "label": "Enrichment OSM POI Pendukung",
+        "sub_score": 90.1,
+        "delta_points": 3.21
+      }
+    ],
+    "alasan": {
+      "positif": [
+        "Akses Koridor Transit Regional kuat (sub-skor 91/100).",
+        "Sinyal permintaan lingkungan kuat (90/100), didorong utama oleh populasi radius 1 km.",
+        "Ekosistem Komersial Tetangga kuat (sub-skor 100/100)."
+      ],
+      "negatif": [
+        "Persaingan sangat ketat (Red Ocean (Sangat Jenuh): 230 kafe dalam 1 km; sub-skor 8/100)."
+      ]
+    },
+    "peringatan_khusus": [],
+    "komponen_tidak_diketahui": [
+      "inarisk_risiko_banjir"
+    ],
+    "alternatif_terdekat": [
+      {
+        "h3_index": "888c107891fffff",
+        "lat": -6.23611,
+        "lng": 106.78607,
+        "skor": 86.0,
+        "tier_kelayakan": "Sangat Potensial",
+        "jarak_m": 1736,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      },
+      {
+        "h3_index": "888c1078c3fffff",
+        "lat": -6.24482,
+        "lng": 106.81489,
+        "skor": 84.9,
+        "tier_kelayakan": "Sangat Potensial",
+        "jarak_m": 1703,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      },
+      {
+        "h3_index": "888c107895fffff",
+        "lat": -6.22919,
+        "lng": 106.79109,
+        "skor": 83.4,
+        "tier_kelayakan": "Sangat Potensial",
+        "jarak_m": 1911,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      }
+    ],
+    "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+    "disclaimer": "Skor bersifat indikatif berbasis data spasial publik dan bukan prediksi omzet/laba atau pengganti laporan terverifikasi mitra."
+  },
+  "ac43_blok_m_dine_in": {
+    "ok": true,
+    "status_skor": "indikatif, bukan laporan resmi",
+    "model_version": "lokasiq-hybrid-v2.1-t4",
+    "trained_at_utc": "2026-12-24T09:10:26+00:00",
+    "h3_index": "888c1078d7fffff",
+    "city": "Jakarta Selatan",
+    "konsep": "dine_in",
+    "skor": 62.3,
+    "tier_kelayakan": "Cukup Potensial",
+    "klaster_peringkat": {
+      "rank": 1,
+      "label": "Sangat Potensial"
+    },
+    "tipe_kawasan": "Pusat Bisnis & Kuliner Jenuh",
+    "saturasi": "Red Ocean (Sangat Jenuh)",
+    "ringkasan_data": {
+      "penduduk_1km": 42332,
+      "kafe_1km": 230,
+      "jarak_halte_tj_m": 124,
+      "enrichment_delta": 1.99
+    },
+    "breakdown": [
+      {
+        "key": "sub_comp_dinein",
+        "label": "Ruang Kompetisi Dine-In",
+        "weight_pct": 30,
+        "sub_score": 6.0,
+        "points": 1.8,
+        "vs_jabodetabek_avg": -21.2
+      },
+      {
+        "key": "sub_purchasing_power",
+        "label": "Daya Beli Kota (BPS)",
+        "weight_pct": 25,
+        "sub_score": 95.0,
+        "points": 23.75,
+        "vs_jabodetabek_avg": 11.32
+      },
+      {
+        "key": "pu_demand_score",
+        "label": "Potensi Permintaan Lingkungan (ML)",
+        "weight_pct": 20,
+        "sub_score": 89.8,
+        "points": 17.96,
+        "vs_jabodetabek_avg": 8.04
+      },
+      {
+        "key": "sub_pop_dinein",
+        "label": "Basis Penduduk Sekitar (1km & Dalam Kota)",
+        "weight_pct": 20,
+        "sub_score": 61.3,
+        "points": 12.25,
+        "vs_jabodetabek_avg": 2.25
+      },
+      {
+        "key": "sub_transit_access",
+        "label": "Akses Koridor Transit Regional",
+        "weight_pct": 5,
+        "sub_score": 91.1,
+        "points": 4.56,
+        "vs_jabodetabek_avg": 2.06
+      }
+    ],
+    "enrichment_breakdown": [
+      {
+        "key": "sub_poi_dinein",
+        "label": "Enrichment OSM POI Pendukung",
+        "sub_score": 78.4,
+        "delta_points": 1.99
+      }
+    ],
+    "alasan": {
+      "positif": [
+        "Daya beli tingkat kota Jakarta Selatan tinggi (BPS Rp 3,27 jt/bln; sub-skor 95/100).",
+        "Sinyal permintaan lingkungan kuat (90/100), didorong utama oleh populasi radius 1 km.",
+        "Akses Koridor Transit Regional kuat (sub-skor 91/100)."
+      ],
+      "negatif": [
+        "Persaingan sangat ketat (Red Ocean (Sangat Jenuh): 230 kafe dalam 1 km; sub-skor 6/100)."
+      ]
+    },
+    "peringatan_khusus": [],
+    "komponen_tidak_diketahui": [
+      "inarisk_risiko_banjir"
+    ],
+    "alternatif_terdekat": [
+      {
+        "h3_index": "888c107891fffff",
+        "lat": -6.23611,
+        "lng": 106.78607,
+        "skor": 69.8,
+        "tier_kelayakan": "Potensial",
+        "jarak_m": 1736,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      },
+      {
+        "h3_index": "888c10632dfffff",
+        "lat": -6.25779,
+        "lng": 106.78793,
+        "skor": 69.0,
+        "tier_kelayakan": "Potensial",
+        "jarak_m": 1979,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      },
+      {
+        "h3_index": "888c106325fffff",
+        "lat": -6.25041,
+        "lng": 106.78449,
+        "skor": 68.1,
+        "tier_kelayakan": "Potensial",
+        "jarak_m": 1797,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      }
+    ],
+    "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+    "disclaimer": "Skor bersifat indikatif berbasis data spasial publik dan bukan prediksi omzet/laba atau pengganti laporan terverifikasi mitra."
+  },
+  "whitespace_galaxy_bekasi_dine_in": {
+    "ok": true,
+    "status_skor": "indikatif, bukan laporan resmi",
+    "model_version": "lokasiq-hybrid-v2.1-t4",
+    "trained_at_utc": "2026-12-24T09:10:26+00:00",
+    "h3_index": "888c104517fffff",
+    "city": "Kota Bekasi",
+    "konsep": "dine_in",
+    "skor": 81.3,
+    "tier_kelayakan": "Sangat Potensial",
+    "klaster_peringkat": {
+      "rank": 1,
+      "label": "Sangat Potensial"
+    },
+    "tipe_kawasan": "Urban Padat — Peluang White-Space",
+    "saturasi": "Underserved (Minim Kompetitor)",
+    "ringkasan_data": {
+      "penduduk_1km": 37237,
+      "kafe_1km": 2,
+      "jarak_halte_tj_m": 947,
+      "enrichment_delta": 0.0
+    },
+    "breakdown": [
+      {
+        "key": "sub_comp_dinein",
+        "label": "Ruang Kompetisi Dine-In",
+        "weight_pct": 30,
+        "sub_score": 96.8,
+        "points": 29.04,
+        "vs_jabodetabek_avg": 6.04
+      },
+      {
+        "key": "sub_purchasing_power",
+        "label": "Daya Beli Kota (BPS)",
+        "weight_pct": 25,
+        "sub_score": 65.2,
+        "points": 16.31,
+        "vs_jabodetabek_avg": 3.89
+      },
+      {
+        "key": "pu_demand_score",
+        "label": "Potensi Permintaan Lingkungan (ML)",
+        "weight_pct": 20,
+        "sub_score": 82.5,
+        "points": 16.5,
+        "vs_jabodetabek_avg": 6.58
+      },
+      {
+        "key": "sub_pop_dinein",
+        "label": "Basis Penduduk Sekitar (1km & Dalam Kota)",
+        "weight_pct": 20,
+        "sub_score": 74.5,
+        "points": 14.9,
+        "vs_jabodetabek_avg": 4.9
+      },
+      {
+        "key": "sub_transit_access",
+        "label": "Akses Koridor Transit Regional",
+        "weight_pct": 5,
+        "sub_score": 92.0,
+        "points": 4.6,
+        "vs_jabodetabek_avg": 2.1
+      }
+    ],
+    "enrichment_breakdown": [],
+    "alasan": {
+      "positif": [
+        "Sinyal permintaan lingkungan kuat (82/100), didorong utama oleh populasi radius 1 km.",
+        "Ruang kompetisi mendukung (Underserved (Minim Kompetitor), 2 kafe dalam 1 km; sub-skor 97/100).",
+        "Basis penduduk kuat: sekitar 37.237 jiwa dalam 1 km (sub-skor 74/100)."
+      ],
+      "negatif": [
+        "Tidak ada kelemahan ekstrem pada indikator inti; tetap verifikasi sewa & kondisi fisik lapangan."
+      ]
+    },
+    "peringatan_khusus": [],
+    "komponen_tidak_diketahui": [
+      "osm_poi_pendukung_kantor_kampus_stasiun",
+      "inarisk_risiko_banjir",
+      "cakupan_transjakarta_terbatas_di_bodetabek"
+    ],
+    "alternatif_terdekat": [],
+    "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+    "disclaimer": "Skor bersifat indikatif berbasis data spasial publik dan bukan prediksi omzet/laba atau pengganti laporan terverifikasi mitra."
+  },
+  "destination_pik_golf_dine_in": {
+    "ok": true,
+    "status_skor": "indikatif, bukan laporan resmi",
+    "model_version": "lokasiq-hybrid-v2.1-t4",
+    "trained_at_utc": "2026-12-24T09:10:26+00:00",
+    "h3_index": "888c1069c3fffff",
+    "city": "Jakarta Utara",
+    "konsep": "dine_in",
+    "skor": 44.1,
+    "tier_kelayakan": "Kurang Potensial",
+    "klaster_peringkat": {
+      "rank": 1,
+      "label": "Sangat Potensial"
+    },
+    "tipe_kawasan": "Kawasan Destinasi / Non-Residensial",
+    "saturasi": "Populasi Rendah (<5k/1km)",
+    "ringkasan_data": {
+      "penduduk_1km": 875,
+      "kafe_1km": 18,
+      "jarak_halte_tj_m": 298,
+      "enrichment_delta": 0.0
+    },
+    "breakdown": [
+      {
+        "key": "sub_comp_dinein",
+        "label": "Ruang Kompetisi Dine-In",
+        "weight_pct": 30,
+        "sub_score": 46.3,
+        "points": 13.9,
+        "vs_jabodetabek_avg": -9.1
+      },
+      {
+        "key": "sub_purchasing_power",
+        "label": "Daya Beli Kota (BPS)",
+        "weight_pct": 25,
+        "sub_score": 85.3,
+        "points": 21.33,
+        "vs_jabodetabek_avg": 8.91
+      },
+      {
+        "key": "pu_demand_score",
+        "label": "Potensi Permintaan Lingkungan (ML)",
+        "weight_pct": 20,
+        "sub_score": 25.4,
+        "points": 5.08,
+        "vs_jabodetabek_avg": -4.84
+      },
+      {
+        "key": "sub_pop_dinein",
+        "label": "Basis Penduduk Sekitar (1km & Dalam Kota)",
+        "weight_pct": 20,
+        "sub_score": 6.9,
+        "points": 1.39,
+        "vs_jabodetabek_avg": -8.62
+      },
+      {
+        "key": "sub_transit_access",
+        "label": "Akses Koridor Transit Regional",
+        "weight_pct": 5,
+        "sub_score": 47.9,
+        "points": 2.4,
+        "vs_jabodetabek_avg": -0.1
+      }
+    ],
+    "enrichment_breakdown": [],
+    "alasan": {
+      "positif": [
+        "Daya beli tingkat kota Jakarta Utara tinggi (BPS Rp 3,05 jt/bln; sub-skor 85/100)."
+      ],
+      "negatif": [
+        "Kepadatan penduduk residensial rendah (875 jiwa dalam 1 km; sub-skor 7/100).",
+        "Sinyal permintaan lingkungan terbatas (25/100), tertahan terutama oleh populasi radius 1 km.",
+        "Rasio kafe terhadap penduduk lokal sangat tinggi (18 kafe dalam 1 km di area residensial rendah; sub-skor 46/100)."
+      ]
+    },
+    "peringatan_khusus": [
+      "Terindikasi kawasan destinasi/non-residensial; skor berbasis penduduk dapat meremehkan trafik pengunjung harian.",
+      "Titik berada di tepi luar batas cakupan Jabodetabek; hitungan radius 1 km dapat sebagian terpotong."
+    ],
+    "komponen_tidak_diketahui": [
+      "osm_poi_pendukung_kantor_kampus_stasiun",
+      "inarisk_risiko_banjir",
+      "sel_tepi_batas_cakupan_jabodetabek"
+    ],
+    "alternatif_terdekat": [
+      {
+        "h3_index": "888c106835fffff",
+        "lat": -6.10463,
+        "lng": 106.74947,
+        "skor": 58.4,
+        "tier_kelayakan": "Cukup Potensial",
+        "jarak_m": 1726,
+        "saturasi": "Padat (Kompetisi Ketat)"
+      },
+      {
+        "h3_index": "888c106837fffff",
+        "lat": -6.10417,
+        "lng": 106.741,
+        "skor": 50.2,
+        "tier_kelayakan": "Cukup Potensial",
+        "jarak_m": 1469,
+        "saturasi": "Red Ocean (Sangat Jenuh)"
+      }
+    ],
+    "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+    "disclaimer": "Skor bersifat indikatif berbasis data spasial publik dan bukan prediksi omzet/laba atau pengganti laporan terverifikasi mitra."
+  },
+  "ac44_outside_jabodetabek_bandung": {
+    "ok": false,
+    "error_code": "OUT_OF_JABODETABEK_COVERAGE",
+    "message": "Titik yang dipilih berada di luar cakupan Jabodetabek yang didukung LokasiQ.",
+    "distance_outside_m": 58477
+  }
+}

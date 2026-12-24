@@ -1,0 +1,378 @@
+{
+  "notebook": "05_modeling.ipynb",
+  "model_version": "lokasiq-hybrid-v2.1-t4",
+  "prd_version": "0.7",
+  "run_at_utc": "2026-12-24T09:10:26+00:00",
+  "random_seed": 42,
+  "environment": "kaggle",
+  "accelerator": {
+    "cuda_active": true,
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56
+  },
+  "spatial_cv_comparison": [
+    {
+      "model": "hybrid_pu_ensemble",
+      "roc_auc_global": 0.9151,
+      "pr_auc_global": 0.8369,
+      "roc_auc_dki": 0.8796,
+      "roc_auc_bodetabek": 0.9103,
+      "dki_bode_auc_gap": 0.0306,
+      "pos_recall_at_top20pct": 0.4484,
+      "pos_recall_at_top40pct": 0.8257,
+      "elkan_noto_c": 0.7803,
+      "brier_raw": 0.1107,
+      "train_time_sec": 68.28
+    },
+    {
+      "model": "pytorch_resmlp_cuda",
+      "roc_auc_global": 0.9144,
+      "pr_auc_global": 0.8372,
+      "roc_auc_dki": 0.876,
+      "roc_auc_bodetabek": 0.9105,
+      "dki_bode_auc_gap": 0.0345,
+      "pos_recall_at_top20pct": 0.447,
+      "pos_recall_at_top40pct": 0.8257,
+      "elkan_noto_c": 0.7816,
+      "brier_raw": 0.1112,
+      "train_time_sec": 37.32
+    },
+    {
+      "model": "logreg_pu_bagging",
+      "roc_auc_global": 0.9137,
+      "pr_auc_global": 0.8357,
+      "roc_auc_dki": 0.8882,
+      "roc_auc_bodetabek": 0.9086,
+      "dki_bode_auc_gap": 0.0204,
+      "pos_recall_at_top20pct": 0.4497,
+      "pos_recall_at_top40pct": 0.8243,
+      "elkan_noto_c": 0.7739,
+      "brier_raw": 0.1143,
+      "train_time_sec": 0.77
+    },
+    {
+      "model": "xgboost_pu_cuda",
+      "roc_auc_global": 0.913,
+      "pr_auc_global": 0.8324,
+      "roc_auc_dki": 0.8661,
+      "roc_auc_bodetabek": 0.9082,
+      "dki_bode_auc_gap": 0.0422,
+      "pos_recall_at_top20pct": 0.4515,
+      "pos_recall_at_top40pct": 0.8261,
+      "elkan_noto_c": 0.7822,
+      "brier_raw": 0.1114,
+      "train_time_sec": 21.58
+    },
+    {
+      "model": "lightgbm_pu_bagging",
+      "roc_auc_global": 0.913,
+      "pr_auc_global": 0.8323,
+      "roc_auc_dki": 0.8714,
+      "roc_auc_bodetabek": 0.9081,
+      "dki_bode_auc_gap": 0.0366,
+      "pos_recall_at_top20pct": 0.4448,
+      "pos_recall_at_top40pct": 0.8243,
+      "elkan_noto_c": 0.7834,
+      "brier_raw": 0.1114,
+      "train_time_sec": 8.61
+    }
+  ],
+  "champion_model": {
+    "model": "hybrid_pu_ensemble",
+    "roc_auc_global": 0.9244,
+    "pr_auc_global": 0.887,
+    "roc_auc_dki": 0.8796,
+    "roc_auc_bodetabek": 0.9103,
+    "dki_bode_auc_gap": 0.0306,
+    "pos_recall_at_top20pct": 0.4484,
+    "pos_recall_at_top40pct": 0.8257,
+    "elkan_noto_c": 0.721,
+    "brier_raw": 0.1107,
+    "train_time_sec": 68.28,
+    "brier_calibrated": 0.106
+  },
+  "clustering_k_evaluation": [
+    {
+      "k": 4,
+      "silhouette": 0.2629,
+      "davies_bouldin": 1.3318,
+      "calinski_harabasz": 2527.4,
+      "min_cluster_size": 856
+    },
+    {
+      "k": 5,
+      "silhouette": 0.2808,
+      "davies_bouldin": 1.2309,
+      "calinski_harabasz": 2439.5,
+      "min_cluster_size": 769
+    },
+    {
+      "k": 6,
+      "silhouette": 0.2501,
+      "davies_bouldin": 1.2546,
+      "calinski_harabasz": 2220.8,
+      "min_cluster_size": 398
+    },
+    {
+      "k": 7,
+      "silhouette": 0.2405,
+      "davies_bouldin": 1.2943,
+      "calinski_harabasz": 2046.1,
+      "min_cluster_size": 420
+    }
+  ],
+  "clustering_chosen_k": 5,
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "cells": 926,
+      "med_pop_1km": 1432,
+      "med_cafe_1km": 0.0,
+      "med_cafe_per_10k": 0.0,
+      "med_transit": 24.7,
+      "med_spending_m": 1.75,
+      "pct_dki": 4.5,
+      "cluster_base_name": "Pinggiran / Populasi Rendah"
+    },
+    {
+      "cluster_id": 1,
+      "cells": 1306,
+      "med_pop_1km": 17084,
+      "med_cafe_1km": 2.0,
+      "med_cafe_per_10k": 1.21,
+      "med_transit": 46.5,
+      "med_spending_m": 2.54,
+      "pct_dki": 35.1,
+      "cluster_base_name": "Permukiman Padat Potensial"
+    },
+    {
+      "cluster_id": 2,
+      "cells": 1710,
+      "med_pop_1km": 43125,
+      "med_cafe_1km": 24.0,
+      "med_cafe_per_10k": 5.61,
+      "med_transit": 75.2,
+      "med_spending_m": 2.57,
+      "pct_dki": 38.7,
+      "cluster_base_name": "Inti Urban & Komersial Padat"
+    },
+    {
+      "cluster_id": 3,
+      "cells": 1104,
+      "med_pop_1km": 14390,
+      "med_cafe_1km": 2.0,
+      "med_cafe_per_10k": 1.63,
+      "med_transit": 52.2,
+      "med_spending_m": 1.75,
+      "pct_dki": 0.0,
+      "cluster_base_name": "Koridor Transit & Sub-Urban"
+    },
+    {
+      "cluster_id": 4,
+      "cells": 769,
+      "med_pop_1km": 2767,
+      "med_cafe_1km": 0.0,
+      "med_cafe_per_10k": 0.0,
+      "med_transit": 25.0,
+      "med_spending_m": 1.75,
+      "pct_dki": 3.5,
+      "cluster_base_name": "Kawasan Penyangga Berkembang"
+    }
+  ],
+  "mcda_weights": {
+    "takeaway": {
+      "pu_demand_score": 0.25,
+      "sub_transit_access": 0.25,
+      "sub_pop_takeaway": 0.2,
+      "sub_commercial_vibrancy": 0.15,
+      "sub_comp_takeaway": 0.1,
+      "sub_purchasing_power": 0.05
+    },
+    "dine_in": {
+      "sub_comp_dinein": 0.3,
+      "sub_purchasing_power": 0.25,
+      "pu_demand_score": 0.2,
+      "sub_pop_dinein": 0.2,
+      "sub_transit_access": 0.05
+    }
+  },
+  "score_distributions": {
+    "takeaway": {
+      "count": 5815.0,
+      "mean": 52.9,
+      "std": 22.48,
+      "min": 12.36,
+      "10%": 21.05,
+      "25%": 33.27,
+      "50%": 53.64,
+      "75%": 72.8,
+      "90%": 82.84,
+      "max": 96.76
+    },
+    "dine_in": {
+      "count": 5815.0,
+      "mean": 57.83,
+      "std": 17.08,
+      "min": 20.46,
+      "10%": 31.97,
+      "25%": 45.62,
+      "50%": 60.39,
+      "75%": 71.02,
+      "90%": 79.0,
+      "max": 93.72
+    }
+  },
+  "sample_ac43_checks": {
+    "jaksel_blok_m_takeaway": {
+      "status_skor": "indikatif, bukan laporan resmi",
+      "model_version": "lokasiq-hybrid-v2.0-t4",
+      "h3_index": "888c1078d7fffff",
+      "city": "Jakarta Selatan",
+      "konsep": "takeaway",
+      "skor": 81.7,
+      "tipe_kawasan": "Pusat Bisnis & Kuliner Jenuh",
+      "saturasi": "Red Ocean (Sangat Jenuh)",
+      "kafe_1km": 230,
+      "penduduk_1km": 42332,
+      "alasan": {
+        "positif": [
+          "Ekosistem komersial sekitar kuat (sub-skor 100/100)",
+          "Daya beli kota BPS (Jakarta Selatan) kuat (sub-skor 95/100)",
+          "Akses koridor transit regional kuat (sub-skor 91/100)"
+        ],
+        "negatif": [
+          "Ruang kompetisi takeaway (Red Ocean (Sangat Jenuh)) perlu perhatian (sub-skor 8/100)"
+        ]
+      },
+      "komponen_tidak_diketahui": [
+        "inarisk_risiko_banjir"
+      ],
+      "alternatif_terdekat": [
+        {
+          "h3_index": "888c107891fffff",
+          "lat": -6.23611,
+          "lng": 106.78607,
+          "skor": 86.0,
+          "jarak_m": 1736,
+          "saturasi": "Red Ocean (Sangat Jenuh)"
+        },
+        {
+          "h3_index": "888c1078c3fffff",
+          "lat": -6.24482,
+          "lng": 106.81489,
+          "skor": 84.9,
+          "jarak_m": 1703,
+          "saturasi": "Red Ocean (Sangat Jenuh)"
+        },
+        {
+          "h3_index": "888c107895fffff",
+          "lat": -6.22919,
+          "lng": 106.79109,
+          "skor": 83.4,
+          "jarak_m": 1911,
+          "saturasi": "Red Ocean (Sangat Jenuh)"
+        }
+      ],
+      "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+    },
+    "jaksel_blok_m_dine_in": {
+      "status_skor": "indikatif, bukan laporan resmi",
+      "model_version": "lokasiq-hybrid-v2.0-t4",
+      "h3_index": "888c1078d7fffff",
+      "city": "Jakarta Selatan",
+      "konsep": "dine_in",
+      "skor": 62.3,
+      "tipe_kawasan": "Pusat Bisnis & Kuliner Jenuh",
+      "saturasi": "Red Ocean (Sangat Jenuh)",
+      "kafe_1km": 230,
+      "penduduk_1km": 42332,
+      "alasan": {
+        "positif": [
+          "Daya beli kota BPS (Jakarta Selatan) kuat (sub-skor 95/100)",
+          "Akses koridor transit regional kuat (sub-skor 91/100)",
+          "Potensi permintaan lingkungan (PU ML) kuat (sub-skor 90/100)"
+        ],
+        "negatif": [
+          "Ruang kompetisi dine-in (Red Ocean (Sangat Jenuh)) perlu perhatian (sub-skor 6/100)"
+        ]
+      },
+      "komponen_tidak_diketahui": [
+        "inarisk_risiko_banjir"
+      ],
+      "alternatif_terdekat": [
+        {
+          "h3_index": "888c107891fffff",
+          "lat": -6.23611,
+          "lng": 106.78607,
+          "skor": 69.8,
+          "jarak_m": 1736,
+          "saturasi": "Red Ocean (Sangat Jenuh)"
+        },
+        {
+          "h3_index": "888c10632dfffff",
+          "lat": -6.25779,
+          "lng": 106.78793,
+          "skor": 69.0,
+          "jarak_m": 1979,
+          "saturasi": "Red Ocean (Sangat Jenuh)"
+        },
+        {
+          "h3_index": "888c106325fffff",
+          "lat": -6.25041,
+          "lng": 106.78449,
+          "skor": 68.1,
+          "jarak_m": 1797,
+          "saturasi": "Red Ocean (Sangat Jenuh)"
+        }
+      ],
+      "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+    },
+    "bekasi_galaxy_dine_in": {
+      "status_skor": "indikatif, bukan laporan resmi",
+      "model_version": "lokasiq-hybrid-v2.0-t4",
+      "h3_index": "888c104517fffff",
+      "city": "Kota Bekasi",
+      "konsep": "dine_in",
+      "skor": 81.3,
+      "tipe_kawasan": "Urban Padat — Peluang White-Space",
+      "saturasi": "Underserved (Minim Kompetitor)",
+      "kafe_1km": 2,
+      "penduduk_1km": 37237,
+      "alasan": {
+        "positif": [
+          "Ruang kompetisi dine-in (Underserved (Minim Kompetitor)) kuat (sub-skor 97/100)",
+          "Akses koridor transit regional kuat (sub-skor 92/100)",
+          "Potensi permintaan lingkungan (PU ML) kuat (sub-skor 82/100)"
+        ],
+        "negatif": []
+      },
+      "komponen_tidak_diketahui": [
+        "osm_poi_pendukung_kantor_kampus_stasiun",
+        "inarisk_risiko_banjir",
+        "cakupan_transjakarta_terbatas_di_bodetabek"
+      ],
+      "alternatif_terdekat": [],
+      "atribusi": "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+    }
+  },
+  "v2_improvements_check": {
+    "pu_demand_ceiling_ge_99_9_pct": 0.22,
+    "takeaway_vs_dinein_spearman": 0.8762,
+    "takeaway_vs_dinein_median_abs_diff": 10.3,
+    "takeaway_vs_dinein_p90_abs_diff": 18.3,
+    "archetype_contradiction_count": 0,
+    "pca_explained_variance_2d_pct": 72.44
+  },
+  "outputs": {
+    "h3_scored_res8": {
+      "filename": "h3_scored_res8.parquet",
+      "rows": 5815,
+      "cols": 97,
+      "size_kb": 1589.0,
+      "sha256_12": "af8590629fe9"
+    },
+    "chart": "05_modeling_results.png",
+    "cluster_scatter_chart": "05_model_cluster_scatter.png"
+  },
+  "required_attribution": "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+}

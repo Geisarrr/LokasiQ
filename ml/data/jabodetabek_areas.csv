@@ -1,0 +1,43 @@
+area_code,name,city,latitude,longitude,similar_business_count,place_comfort_score,population_density_per_km2,traffic_congestion_index,transit_access_score,office_campus_count,parking_score,avg_annual_rent_idr,dominant_segment
+jaksel-blok-m-melawai,Koridor Blok M - Melawai,Jakarta Selatan,-6.2442,106.7995,28,84,18500,72,96,34,62,185000000,pekerja_kantor
+jaksel-tebet-barat,Koridor Tebet Barat - Prof. Dr. Soepomo,Jakarta Selatan,-6.2305,106.8495,24,79,22400,68,84,22,68,145000000,pekerja_harian
+jaksel-kemang-raya,Koridor Kemang Raya,Jakarta Selatan,-6.2608,106.8135,35,88,14200,82,58,12,74,220000000,komunitas_kreatif
+jaksel-senopati-scbd,Koridor Senopati - Gunawarman,Jakarta Selatan,-6.2314,106.8108,40,91,13800,85,80,45,65,290000000,pekerja_kantor
+jaksel-cipete-fatmawati,Koridor Cipete Raya - MRT Fatmawati,Jakarta Selatan,-6.2788,106.7972,18,86,16900,56,88,16,78,135000000,pekerja_remote
+jaksel-kuningan-setiabudi,Koridor Setiabudi - Kuningan Timur,Jakarta Selatan,-6.2245,106.8312,26,78,19200,84,90,52,55,210000000,pekerja_kantor
+jaksel-cilandak-tb-simatupang,Koridor TB Simatupang - Cilandak,Jakarta Selatan,-6.2921,106.7944,15,82,15400,76,74,38,84,160000000,pekerja_kantor
+jakpus-cikini-menteng,Koridor Cikini - Menteng Timur,Jakarta Pusat,-6.1916,106.8404,22,85,20100,66,91,31,64,175000000,pekerja_kantor
+jakpus-bendungan-hilir,Koridor Bendungan Hilir,Jakarta Pusat,-6.2124,106.8148,19,73,24500,79,89,44,48,155000000,pekerja_kantor
+jakpus-tanah-abang-cideng,Koridor Cideng - Tanah Abang,Jakarta Pusat,-6.1782,106.8112,11,64,25800,86,82,29,44,130000000,pekerja_harian
+jakpus-cempaka-putih,Koridor Cempaka Putih Tengah,Jakarta Pusat,-6.1768,106.8712,14,76,21600,62,74,18,75,120000000,keluarga_muda
+jakbar-tanjung-duren,Koridor Tanjung Duren - Grogol,Jakarta Barat,-6.1755,106.7845,27,77,26400,81,83,30,58,140000000,mahasiswa
+jakbar-puri-indah,Koridor Puri Indah - Kembangan,Jakarta Barat,-6.1886,106.7372,16,86,14800,60,64,21,88,165000000,keluarga_muda
+jakbar-kebon-jeruk,Koridor Panjang - Kebon Jeruk,Jakarta Barat,-6.1995,106.7689,13,72,21300,77,68,19,70,125000000,pekerja_harian
+jakut-kelapa-gading-bulevar,Koridor Bulevar Kelapa Gading,Jakarta Utara,-6.1588,106.9058,31,87,17200,74,76,24,86,195000000,keluarga_muda
+jakut-pik-golf-island,Koridor Pantai Indah Kapuk,Jakarta Utara,-6.1088,106.7402,38,93,9800,65,42,10,92,260000000,komunitas_kreatif
+jakut-sunter-agung,Koridor Danau Sunter Agung,Jakarta Utara,-6.1434,106.8664,14,78,18900,67,62,17,80,130000000,pekerja_harian
+jaktim-rawamangun-pemuda,Koridor Pemuda - Rawamangun,Jakarta Timur,-6.1945,106.8856,19,78,23800,71,85,28,68,118000000,mahasiswa
+jaktim-duren-sawit,Koridor Radin Inten - Duren Sawit,Jakarta Timur,-6.2286,106.9212,12,75,22100,64,66,14,79,105000000,keluarga_muda
+jaktim-cibubur-alternatif,Koridor Transyogi - Cibubur,Jakarta Timur,-6.3645,106.9022,15,80,14500,83,52,11,86,115000000,keluarga_muda
+depok-margonda-utara,Koridor Margonda Utara - Pondok Cina,Kota Depok,-6.3688,106.8336,29,76,24100,80,88,36,61,115000000,mahasiswa
+depok-margonda-selatan,Koridor Margonda Selatan - Balai Kota,Kota Depok,-6.3915,106.8242,18,74,21800,78,79,20,72,102000000,pekerja_harian
+depok-cinere-raya,Koridor Cinere Raya,Kota Depok,-6.3264,106.7832,12,81,15900,61,54,9,84,98000000,keluarga_muda
+depok-gdc-sukmajaya,Koridor Grand Depok City,Kota Depok,-6.4162,106.8278,9,82,14300,48,58,8,89,88000000,keluarga_muda
+tangsel-bintaro-sektor-9,Koridor Bintaro Jaya Sektor 9,Kota Tangerang Selatan,-6.2779,106.7164,21,90,13600,52,72,16,91,150000000,pekerja_remote
+tangsel-bsd-the-breeze,Koridor BSD City - Sunburst,Kota Tangerang Selatan,-6.3012,106.6524,25,92,11200,44,68,29,94,175000000,pekerja_remote
+tangsel-gading-serpong,Koridor Bulevar Gading Serpong,Kabupaten Tangerang,-6.2422,106.6288,30,89,12900,58,55,24,90,160000000,mahasiswa
+tangsel-pamulang-unpam,Koridor Pamulang - Universitas Pamulang,Kota Tangerang Selatan,-6.3452,106.7376,16,71,22600,74,56,22,67,85000000,mahasiswa
+tangsel-ciputat-uin,Koridor Ciputat - UIN Syarif Hidayatullah,Kota Tangerang Selatan,-6.3074,106.7568,17,70,23500,81,69,25,58,92000000,mahasiswa
+tangerang-alam-sutera,Koridor Jalur Sutera - Alam Sutera,Kota Tangerang,-6.2248,106.6562,22,90,11800,49,60,26,93,168000000,pekerja_remote
+tangerang-modernland,Koridor Modernland - Cikokol,Kota Tangerang,-6.1972,106.6378,11,76,18400,66,64,15,82,95000000,keluarga_muda
+tangerang-kisamaun,Koridor Pasar Lama - Kisamaun,Kota Tangerang,-6.1784,106.6305,20,78,23900,75,80,14,52,108000000,komunitas_kreatif
+kab-tangerang-citra-raya,Koridor Bulevar Citra Raya Cikupa,Kabupaten Tangerang,-6.2564,106.5236,10,79,14100,55,46,12,88,78000000,keluarga_muda
+bekasi-summarecon-bulevar,Koridor Bulevar Selatan Bekasi,Kota Bekasi,-6.2266,107.0012,18,86,18600,63,74,20,89,132000000,keluarga_muda
+bekasi-galaxy-pekkayon,Koridor Grand Galaxy City,Kota Bekasi,-6.2698,106.9735,23,85,19800,60,62,14,85,122000000,komunitas_kreatif
+bekasi-ahmad-yani,Koridor Ahmad Yani - Stasiun Bekasi,Kota Bekasi,-6.2412,106.9932,14,72,22700,82,86,27,60,128000000,pekerja_komuter
+bekasi-harapan-indah,Koridor Bulevar Kota Harapan Indah,Kota Bekasi,-6.1832,106.9742,15,83,16700,57,64,16,88,110000000,keluarga_muda
+kab-bekasi-jababeka,Koridor Movieland - Jababeka Cikarang,Kabupaten Bekasi,-6.2882,107.1704,13,80,15200,54,58,31,87,96000000,pekerja_kantor
+kab-bekasi-lippo-cikarang,Koridor MH Thamrin - Lippo Cikarang,Kabupaten Bekasi,-6.3324,107.1456,16,84,12400,51,50,28,91,112000000,pekerja_kantor
+bogor-pajajaran-botani,Koridor Pajajaran - Botani Square,Kota Bogor,-6.5994,106.8076,26,87,19400,77,82,29,70,138000000,mahasiswa
+bogor-taman-kencana,Koridor Taman Kencana - Pangrango,Kota Bogor,-6.5882,106.8012,24,93,14600,54,68,16,76,145000000,komunitas_kreatif
+kab-bogor-sentul-city,Koridor MH Thamrin - Sentul City,Kabupaten Bogor,-6.5688,106.8576,14,91,8900,38,44,12,95,125000000,keluarga_muda
