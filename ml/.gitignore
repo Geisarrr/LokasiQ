@@ -1,0 +1,12 @@
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Raw downloaded geospatial caches (e.g. 161MB WorldPop GeoTIFF > GitHub 100MB limit)
+# Re-downloadable via ml/ingest/*.py; extracted CSV features live in ml/data/features/
+data/raw/

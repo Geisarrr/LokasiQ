@@ -1,0 +1,421 @@
+domain,var_id,variable,unit,region_id,region,derived,year,part,value,source,retrieved_at
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Jumlah Penduduk (ribu),2024,Tahunan,28.81,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Jumlah Penduduk (ribu),2025,Tahunan,29.09,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Kepadatan Penduduk per km2,2024,Tahunan,2686.15,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Kepadatan Penduduk per km2,2025,Tahunan,2712.17,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,1,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,1,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Persentase Penduduk,2024,Tahunan,0.27,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Persentase Penduduk,2025,Tahunan,0.27,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Rasio Jenis Kelamin Penduduk,2024,Tahunan,100.01,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,1,Kep Seribu,Rasio Jenis Kelamin Penduduk,2025,Tahunan,99.42,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Jumlah Penduduk (ribu),2024,Tahunan,2230.65,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Jumlah Penduduk (ribu),2025,Tahunan,2219.22,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Kepadatan Penduduk per km2,2024,Tahunan,15389.97,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Kepadatan Penduduk per km2,2025,Tahunan,15311.12,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,0.05,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,-0.07,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Persentase Penduduk,2024,Tahunan,20.88,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Persentase Penduduk,2025,Tahunan,20.78,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Rasio Jenis Kelamin Penduduk,2024,Tahunan,100.65,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,2,Jakarta Selatan,Rasio Jenis Kelamin Penduduk,2025,Tahunan,100.38,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Jumlah Penduduk (ribu),2024,Tahunan,3086.01,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Jumlah Penduduk (ribu),2025,Tahunan,3085.06,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Kepadatan Penduduk per km2,2024,Tahunan,16632.77,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Kepadatan Penduduk per km2,2025,Tahunan,16627.63,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,0.43,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,0.33,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Persentase Penduduk,2024,Tahunan,28.88,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Persentase Penduduk,2025,Tahunan,28.89,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Rasio Jenis Kelamin Penduduk,2024,Tahunan,100.54,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,3,Jakarta Timur,Rasio Jenis Kelamin Penduduk,2025,Tahunan,100.27,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Jumlah Penduduk (ribu),2024,Tahunan,1044.3,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Jumlah Penduduk (ribu),2025,Tahunan,1038.4,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Kepadatan Penduduk per km2,2024,Tahunan,21955.16,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Kepadatan Penduduk per km2,2025,Tahunan,21831.09,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,-0.32,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,-0.37,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Persentase Penduduk,2024,Tahunan,9.77,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Persentase Penduduk,2025,Tahunan,9.72,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Rasio Jenis Kelamin Penduduk,2024,Tahunan,102.66,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,4,Jakarta Pusat,Rasio Jenis Kelamin Penduduk,2025,Tahunan,102.35,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Jumlah Penduduk (ribu),2024,Tahunan,2479.57,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Jumlah Penduduk (ribu),2025,Tahunan,2487.2,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Kepadatan Penduduk per km2,2024,Tahunan,19836.57,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Kepadatan Penduduk per km2,2025,Tahunan,19897.59,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,0.49,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,0.45,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Persentase Penduduk,2024,Tahunan,23.21,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Persentase Penduduk,2025,Tahunan,23.29,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Rasio Jenis Kelamin Penduduk,2024,Tahunan,101.1,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,5,Jakarta Barat,Rasio Jenis Kelamin Penduduk,2025,Tahunan,100.85,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Jumlah Penduduk (ribu),2024,Tahunan,1815.61,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Jumlah Penduduk (ribu),2025,Tahunan,1819.01,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Kepadatan Penduduk per km2,2024,Tahunan,12333.27,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Kepadatan Penduduk per km2,2025,Tahunan,12356.39,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,0.54,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,0.47,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Persentase Penduduk,2024,Tahunan,16.99,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Persentase Penduduk,2025,Tahunan,17.04,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Rasio Jenis Kelamin Penduduk,2024,Tahunan,101.68,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,6,Jakarta Utara,Rasio Jenis Kelamin Penduduk,2025,Tahunan,101.41,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Jumlah Penduduk (ribu),2024,Tahunan,10684.95,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Jumlah Penduduk (ribu),2025,Tahunan,10677.98,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Kepadatan Penduduk per km2,2024,Tahunan,16165.26,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Kepadatan Penduduk per km2,2025,Tahunan,16154.71,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Laju Pertumbuhan Penduduk per Tahun,2024,Tahunan,0.31,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Laju Pertumbuhan Penduduk per Tahun,2025,Tahunan,0.23,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Persentase Penduduk,2024,Tahunan,100,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Persentase Penduduk,2025,Tahunan,100,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Rasio Jenis Kelamin Penduduk,2024,Tahunan,101.09,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,124,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi/Kabupaten/Kota",,7,DKI Jakarta,Rasio Jenis Kelamin Penduduk,2025,Tahunan,100.82,BPS WebAPI,2026-12-24T04:30:41+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,1,Kep Seribu,Tidak ada,2025,Tahunan,29088,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,1,Kep Seribu,Tidak ada,2026,Tahunan,29355,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,2,Jakarta Selatan,Tidak ada,2025,Tahunan,2219225,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,2,Jakarta Selatan,Tidak ada,2026,Tahunan,2207857,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,3,Jakarta Timur,Tidak ada,2025,Tahunan,3085058,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,3,Jakarta Timur,Tidak ada,2026,Tahunan,3083988,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,4,Jakarta Pusat,Tidak ada,2025,Tahunan,1038396,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,4,Jakarta Pusat,Tidak ada,2026,Tahunan,1032236,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,5,Jakarta Barat,Tidak ada,2025,Tahunan,2487199,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,5,Jakarta Barat,Tidak ada,2026,Tahunan,2494110,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,6,Jakarta Utara,Tidak ada,2025,Tahunan,1819009,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,6,Jakarta Utara,Tidak ada,2026,Tahunan,1822156,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,7,DKI Jakarta,Tidak ada,2025,Tahunan,10677975,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,1270,Jumlah Penduduk Menurut Kabupaten/Kota di Provinsi DKI Jakarta ,Jiwa,7,DKI Jakarta,Tidak ada,2026,Tahunan,10669702,BPS WebAPI,2026-12-24T04:30:37+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,1,Kep.  Seribu,Bukan Makanan,2023,Tahunan,532298,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,1,Kep.  Seribu,Bukan Makanan,2024,Tahunan,577701,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,1,Kep.  Seribu,Jumlah,2023,Tahunan,1315101,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,1,Kep.  Seribu,Jumlah,2024,Tahunan,1415690,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,1,Kep.  Seribu,Makanan,2023,Tahunan,782803,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,1,Kep.  Seribu,Makanan,2024,Tahunan,837989,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,2,Jakarta Selatan,Bukan Makanan,2023,Tahunan,1700682,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,2,Jakarta Selatan,Bukan Makanan,2024,Tahunan,2000859,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,2,Jakarta Selatan,Jumlah,2023,Tahunan,2743643,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,2,Jakarta Selatan,Jumlah,2024,Tahunan,3274714,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,2,Jakarta Selatan,Makanan,2023,Tahunan,1042961,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,2,Jakarta Selatan,Makanan,2024,Tahunan,1273855,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,3,Jakarta Timur,Bukan Makanan,2023,Tahunan,1525380,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,3,Jakarta Timur,Bukan Makanan,2024,Tahunan,1446934,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,3,Jakarta Timur,Jumlah,2023,Tahunan,2514927,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,3,Jakarta Timur,Jumlah,2024,Tahunan,2430017,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,3,Jakarta Timur,Makanan,2023,Tahunan,989547,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,3,Jakarta Timur,Makanan,2024,Tahunan,983082,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,4,Jakarta Pusat,Bukan Makanan,2023,Tahunan,1388135,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,4,Jakarta Pusat,Bukan Makanan,2024,Tahunan,1370728,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,4,Jakarta Pusat,Jumlah,2023,Tahunan,2427397,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,4,Jakarta Pusat,Jumlah,2024,Tahunan,2443794,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,4,Jakarta Pusat,Makanan,2023,Tahunan,1039262,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,4,Jakarta Pusat,Makanan,2024,Tahunan,1073067,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,5,Jakarta Barat,Bukan Makanan,2023,Tahunan,1922723,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,5,Jakarta Barat,Bukan Makanan,2024,Tahunan,1688651,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,5,Jakarta Barat,Jumlah,2023,Tahunan,3006799,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,5,Jakarta Barat,Jumlah,2024,Tahunan,2738942,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,5,Jakarta Barat,Makanan,2023,Tahunan,1084076,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,5,Jakarta Barat,Makanan,2024,Tahunan,1050291,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,6,Jakarta Utara,Bukan Makanan,2023,Tahunan,2033340,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,6,Jakarta Utara,Bukan Makanan,2024,Tahunan,1840628,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,6,Jakarta Utara,Jumlah,2023,Tahunan,3182429,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,6,Jakarta Utara,Jumlah,2024,Tahunan,3045738,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,6,Jakarta Utara,Makanan,2023,Tahunan,1149089,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,6,Jakarta Utara,Makanan,2024,Tahunan,1205110,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,7,DKI Jakarta,Bukan Makanan,2023,Tahunan,1735820,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,7,DKI Jakarta,Bukan Makanan,2024,Tahunan,1686257,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,7,DKI Jakarta,Jumlah,2023,Tahunan,2791716,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,7,DKI Jakarta,Jumlah,2024,Tahunan,2794485,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,7,DKI Jakarta,Makanan,2023,Tahunan,1055896,BPS WebAPI,2026-12-24T04:30:46+00:00
+3100,136,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan Menurut Kabupaten/Kota (rupiah),,7,DKI Jakarta,Makanan,2024,Tahunan,1108228,BPS WebAPI,2026-12-24T04:30:46+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3200,Provinsi Jawa Barat,Tidak ada,2021,Tahun,1372659,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3200,Provinsi Jawa Barat,Tidak ada,2022,Tahun,1437394,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3201,Bogor,Tidak ada,2021,Tahun,1220669,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3201,Bogor,Tidak ada,2022,Tahun,1377576,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3202,Sukabumi,Tidak ada,2021,Tahun,1018783,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3202,Sukabumi,Tidak ada,2022,Tahun,1034412,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3203,Cianjur,Tidak ada,2021,Tahun,959447,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3203,Cianjur,Tidak ada,2022,Tahun,867547,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3204,Bandung,Tidak ada,2021,Tahun,1210944,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3204,Bandung,Tidak ada,2022,Tahun,1169603,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3205,Garut,Tidak ada,2021,Tahun,831102,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3205,Garut,Tidak ada,2022,Tahun,858077,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3206,Tasikmalaya,Tidak ada,2021,Tahun,884303,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3206,Tasikmalaya,Tidak ada,2022,Tahun,985340,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3207,Ciamis,Tidak ada,2021,Tahun,1021571,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3207,Ciamis,Tidak ada,2022,Tahun,1201396,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3208,Kuningan,Tidak ada,2021,Tahun,1211685,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3208,Kuningan,Tidak ada,2022,Tahun,1100726,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3209,Cirebon,Tidak ada,2021,Tahun,1016767,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3209,Cirebon,Tidak ada,2022,Tahun,1135006,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3210,Majalengka,Tidak ada,2021,Tahun,1095739,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3210,Majalengka,Tidak ada,2022,Tahun,1029656,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3211,Sumedang,Tidak ada,2021,Tahun,1144317,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3211,Sumedang,Tidak ada,2022,Tahun,1333296,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3212,Indramayu,Tidak ada,2021,Tahun,1248638,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3212,Indramayu,Tidak ada,2022,Tahun,1254515,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3213,Subang,Tidak ada,2021,Tahun,1154420,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3213,Subang,Tidak ada,2022,Tahun,1230677,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3214,Purwakarta,Tidak ada,2021,Tahun,1400487,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3214,Purwakarta,Tidak ada,2022,Tahun,1240484,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3215,Karawang,Tidak ada,2021,Tahun,1242403,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3215,Karawang,Tidak ada,2022,Tahun,1276826,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3216,Bekasi,Tidak ada,2021,Tahun,1588582,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3216,Bekasi,Tidak ada,2022,Tahun,1754664,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3217,Bandung Barat,Tidak ada,2021,Tahun,952620,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3217,Bandung Barat,Tidak ada,2022,Tahun,1158398,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3218,Pangandaran,Tidak ada,2021,Tahun,1179731,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3218,Pangandaran,Tidak ada,2022,Tahun,1197041,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3271,Kota Bogor,Tidak ada,2021,Tahun,1960500,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3271,Kota Bogor,Tidak ada,2022,Tahun,1791592,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3272,Kota Sukabumi,Tidak ada,2021,Tahun,1483147,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3272,Kota Sukabumi,Tidak ada,2022,Tahun,1479933,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3273,Kota Bandung,Tidak ada,2021,Tahun,2082375,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3273,Kota Bandung,Tidak ada,2022,Tahun,2078106,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3274,Kota Cirebon,Tidak ada,2021,Tahun,1629708,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3274,Kota Cirebon,Tidak ada,2022,Tahun,1559130,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3275,Kota Bekasi,Tidak ada,2021,Tahun,2488463,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3275,Kota Bekasi,Tidak ada,2022,Tahun,2569193,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3276,Kota Depok,Tidak ada,2021,Tahun,2304941,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3276,Kota Depok,Tidak ada,2022,Tahun,2538382,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3277,Kota Cimahi,Tidak ada,2021,Tahun,1827072,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3277,Kota Cimahi,Tidak ada,2022,Tahun,1909733,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3278,Kota Tasikmalaya,Tidak ada,2021,Tahun,1310775,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3278,Kota Tasikmalaya,Tidak ada,2022,Tahun,1292484,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3279,Kota Banjar,Tidak ada,2021,Tahun,1088977,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,124,Rata -rata Pengeluaran per Kapita Sebulan Makanan Dan Non Makanan,Rupiah,3279,Kota Banjar,Tidak ada,2022,Tahun,1268890,BPS WebAPI,2026-12-24T04:31:00+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3200,Provinsi Jawa Barat,Tidak ada,2021,Tahun,1379,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3200,Provinsi Jawa Barat,Tidak ada,2022,Tahun,1334,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3201,Bogor,Tidak ada,2021,Tahun,2025,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3201,Bogor,Tidak ada,2022,Tahun,1861,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3202,Sukabumi,Tidak ada,2021,Tahun,666,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3202,Sukabumi,Tidak ada,2022,Tahun,674,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3203,Cianjur,Tidak ada,2021,Tahun,653,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3203,Cianjur,Tidak ada,2022,Tahun,700,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3204,Bandung,Tidak ada,2021,Tahun,2074,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3204,Bandung,Tidak ada,2022,Tahun,2136,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3205,Garut,Tidak ada,2021,Tahun,847,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3205,Garut,Tidak ada,2022,Tahun,847,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3206,Tasikmalaya,Tidak ada,2021,Tahun,738,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3206,Tasikmalaya,Tidak ada,2022,Tahun,705,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3207,Ciamis,Tidak ada,2021,Tahun,875,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3207,Ciamis,Tidak ada,2022,Tahun,782,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3208,Kuningan,Tidak ada,2021,Tahun,1063,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3208,Kuningan,Tidak ada,2022,Tahun,1003,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3209,Cirebon,Tidak ada,2021,Tahun,2327,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3209,Cirebon,Tidak ada,2022,Tahun,2150,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3210,Majalengka,Tidak ada,2021,Tahun,1095,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3210,Majalengka,Tidak ada,2022,Tahun,1004,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3211,Sumedang,Tidak ada,2021,Tahun,764,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3211,Sumedang,Tidak ada,2022,Tahun,745,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3212,Indramayu,Tidak ada,2021,Tahun,907,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3212,Indramayu,Tidak ada,2022,Tahun,902,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3213,Subang,Tidak ada,2021,Tahun,849,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3213,Subang,Tidak ada,2022,Tahun,750,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3214,Purwakarta,Tidak ada,2021,Tahun,1225,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3214,Purwakarta,Tidak ada,2022,Tahun,1036,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3215,Karawang,Tidak ada,2021,Tahun,1494,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3215,Karawang,Tidak ada,2022,Tahun,1309,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3216,Bekasi,Tidak ada,2021,Tahun,2578,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3216,Bekasi,Tidak ada,2022,Tahun,2570,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3217,Bandung Barat,Tidak ada,2021,Tahun,1389,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3217,Bandung Barat,Tidak ada,2022,Tahun,1439,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3218,Pangandaran,Tidak ada,2021,Tahun,423,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3218,Pangandaran,Tidak ada,2022,Tahun,383,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3271,Kota Bogor,Tidak ada,2021,Tahun,8881,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3271,Kota Bogor,Tidak ada,2022,Tahun,9550,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3272,Kota Sukabumi,Tidak ada,2021,Tahun,7271,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3272,Kota Sukabumi,Tidak ada,2022,Tahun,7377,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3273,Kota Bandung,Tidak ada,2021,Tahun,14630,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3273,Kota Bandung,Tidak ada,2022,Tahun,14776,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3274,Kota Cirebon,Tidak ada,2021,Tahun,9017,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3274,Kota Cirebon,Tidak ada,2022,Tahun,8646,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3275,Kota Bekasi,Tidak ada,2021,Tahun,12414,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3275,Kota Bekasi,Tidak ada,2022,Tahun,12159,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3276,Kota Depok,Tidak ada,2021,Tahun,10415,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3276,Kota Depok,Tidak ada,2022,Tahun,10622,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3277,Kota Cimahi,Tidak ada,2021,Tahun,14556,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3277,Kota Cimahi,Tidak ada,2022,Tahun,13557,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3278,Kota Tasikmalaya,Tidak ada,2021,Tahun,4218,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3278,Kota Tasikmalaya,Tidak ada,2022,Tahun,3988,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3279,Kota Banjar,Tidak ada,2021,Tahun,1792,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,245,Kepadatan Penduduk Menurut Kabupaten/Kota,jiwa/km,3279,Kota Banjar,Tidak ada,2022,Tahun,1576,BPS WebAPI,2026-12-24T04:30:55+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3200,Provinsi Jawa Barat,Tidak ada,2024,Tahun,50345.19,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3200,Provinsi Jawa Barat,Tidak ada,2025,Tahun,50759,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3201,Bogor,Tidak ada,2024,Tahun,5682.3,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3201,Bogor,Tidak ada,2025,Tahun,5721.62,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3202,Sukabumi,Tidak ada,2024,Tahun,2828.02,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3202,Sukabumi,Tidak ada,2025,Tahun,2852.11,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3203,Cianjur,Tidak ada,2024,Tahun,2584.99,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3203,Cianjur,Tidak ada,2025,Tahun,2610.32,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3204,Bandung,Tidak ada,2024,Tahun,3753.12,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3204,Bandung,Tidak ada,2025,Tahun,3783.21,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3205,Garut,Tidak ada,2024,Tahun,2716.95,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3205,Garut,Tidak ada,2025,Tahun,2748.7,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3206,Tasikmalaya,Tidak ada,2024,Tahun,1920.92,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3206,Tasikmalaya,Tidak ada,2025,Tahun,1933.81,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3207,Ciamis,Tidak ada,2024,Tahun,1259.23,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3207,Ciamis,Tidak ada,2025,Tahun,1266.33,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3208,Kuningan,Tidak ada,2024,Tahun,1213.93,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3208,Kuningan,Tidak ada,2025,Tahun,1225.49,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3209,Cirebon,Tidak ada,2024,Tahun,2387.96,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3209,Cirebon,Tidak ada,2025,Tahun,2413.81,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3210,Majalengka,Tidak ada,2024,Tahun,1352.54,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3210,Majalengka,Tidak ada,2025,Tahun,1363.76,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3211,Sumedang,Tidak ada,2024,Tahun,1187.13,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3211,Sumedang,Tidak ada,2025,Tahun,1195.53,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3212,Indramayu,Tidak ada,2024,Tahun,1914.04,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3212,Indramayu,Tidak ada,2025,Tahun,1932.52,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3213,Subang,Tidak ada,2024,Tahun,1663.16,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3213,Subang,Tidak ada,2025,Tahun,1675.52,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3214,Purwakarta,Tidak ada,2024,Tahun,1050.34,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3214,Purwakarta,Tidak ada,2025,Tahun,1062.97,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3215,Karawang,Tidak ada,2024,Tahun,2554.38,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3215,Karawang,Tidak ada,2025,Tahun,2581.25,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3216,Bekasi,Tidak ada,2024,Tahun,3273.87,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3216,Bekasi,Tidak ada,2025,Tahun,3303.02,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3217,Bandung Barat,Tidak ada,2024,Tahun,1884.19,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3217,Bandung Barat,Tidak ada,2025,Tahun,1907.82,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3218,Pangandaran,Tidak ada,2024,Tahun,434.1,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3218,Pangandaran,Tidak ada,2025,Tahun,436.49,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3271,Kota Bogor,Tidak ada,2024,Tahun,1078.35,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3271,Kota Bogor,Tidak ada,2025,Tahun,1083.78,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3272,Kota Sukabumi,Tidak ada,2024,Tahun,365.74,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3272,Kota Sukabumi,Tidak ada,2025,Tahun,370.68,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3273,Kota Bandung,Tidak ada,2024,Tahun,2528.16,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3273,Kota Bandung,Tidak ada,2025,Tahun,2548.78,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3274,Kota Cirebon,Tidak ada,2024,Tahun,344.85,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3274,Kota Cirebon,Tidak ada,2025,Tahun,347.54,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3275,Kota Bekasi,Tidak ada,2024,Tahun,2644.06,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3275,Kota Bekasi,Tidak ada,2025,Tahun,2648.27,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3276,Kota Depok,Tidak ada,2024,Tahun,2163.64,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3276,Kota Depok,Tidak ada,2025,Tahun,2167.96,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3277,Kota Cimahi,Tidak ada,2024,Tahun,598.7,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3277,Kota Cimahi,Tidak ada,2025,Tahun,606.38,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3278,Kota Tasikmalaya,Tidak ada,2024,Tahun,750.73,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3278,Kota Tasikmalaya,Tidak ada,2025,Tahun,759.37,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3279,Kota Banjar,Tidak ada,2024,Tahun,209.79,BPS WebAPI,2026-12-24T04:30:50+00:00
+3200,920,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat Hasil Sensus Penduduk 2020,Ribu Jiwa,3279,Kota Banjar,Tidak ada,2025,Tahun,211.96,BPS WebAPI,2026-12-24T04:30:50+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3601,Kab Pandeglang,Tidak ada,2025,Tahun,483,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3601,Kab Pandeglang,Tidak ada,2026,Tahun,487,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3602,Kab Lebak,Tidak ada,2025,Tahun,442,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3602,Kab Lebak,Tidak ada,2026,Tahun,446,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3603,Kab Tangerang,Tidak ada,2025,Tahun,3341,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3603,Kab Tangerang,Tidak ada,2026,Tahun,3373,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3604,Kab Serang,Tidak ada,2025,Tahun,1169,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3604,Kab Serang,Tidak ada,2026,Tahun,1181,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3671,Kota Tangerang,Tidak ada,2025,Tahun,11055,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3671,Kota Tangerang,Tidak ada,2026,Tahun,11098,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3672,Kota Cilegon,Tidak ada,2025,Tahun,2832,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3672,Kota Cilegon,Tidak ada,2026,Tahun,2860,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3673,Kota Serang,Tidak ada,2025,Tahun,2800,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3673,Kota Serang,Tidak ada,2026,Tahun,2839,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3674,Kota Tangerang Selatan,Tidak ada,2025,Tahun,8505,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3674,Kota Tangerang Selatan,Tidak ada,2026,Tahun,8523,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3699,Provinsi Banten,Tidak ada,2025,Tahun,1340,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,109,Kepadatan Penduduk Menurut Kabupaten/Kota di Provinsi Banten,jiwa/km2,3699,Provinsi Banten,Tidak ada,2026,Tahun,1351,BPS WebAPI,2026-12-24T04:31:08+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3601,Kab Pandeglang,Jumlah,2018,Tahun,1209011,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3601,Kab Pandeglang,Jumlah,2019,Tahun,1211909,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3601,Kab Pandeglang,Laki-laki,2018,Tahun,617012,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3601,Kab Pandeglang,Laki-laki,2019,Tahun,618304,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3601,Kab Pandeglang,Perempuan,2018,Tahun,591999,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3601,Kab Pandeglang,Perempuan,2019,Tahun,593605,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3602,Kab Lebak,Jumlah,2018,Tahun,1295810,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3602,Kab Lebak,Jumlah,2019,Tahun,1302608,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3602,Kab Lebak,Laki-laki,2018,Tahun,663511,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3602,Kab Lebak,Laki-laki,2019,Tahun,666802,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3602,Kab Lebak,Perempuan,2018,Tahun,632299,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3602,Kab Lebak,Perempuan,2019,Tahun,635806,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3603,Kab Tangerang,Jumlah,2018,Tahun,3692693,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3603,Kab Tangerang,Jumlah,2019,Tahun,3800787,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3603,Kab Tangerang,Laki-laki,2018,Tahun,1887915,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3603,Kab Tangerang,Laki-laki,2019,Tahun,1942490,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3603,Kab Tangerang,Perempuan,2018,Tahun,1804778,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3603,Kab Tangerang,Perempuan,2019,Tahun,1858297,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3604,Kab Serang,Jumlah,2018,Tahun,1501501,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3604,Kab Serang,Jumlah,2019,Tahun,1508397,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3604,Kab Serang,Laki-laki,2018,Tahun,760808,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3604,Kab Serang,Laki-laki,2019,Tahun,764097,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3604,Kab Serang,Perempuan,2018,Tahun,740693,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3604,Kab Serang,Perempuan,2019,Tahun,744300,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3671,Kota Tangerang,Jumlah,2018,Tahun,2185304,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3671,Kota Tangerang,Jumlah,2019,Tahun,2229901,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3671,Kota Tangerang,Laki-laki,2018,Tahun,1114613,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3671,Kota Tangerang,Laki-laki,2019,Tahun,1136898,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3671,Kota Tangerang,Perempuan,2018,Tahun,1070691,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3671,Kota Tangerang,Perempuan,2019,Tahun,1093003,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3672,Kota Cilegon,Jumlah,2018,Tahun,431305,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3672,Kota Cilegon,Jumlah,2019,Tahun,437205,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3672,Kota Cilegon,Laki-laki,2018,Tahun,220105,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3672,Kota Cilegon,Laki-laki,2019,Tahun,223002,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3672,Kota Cilegon,Perempuan,2018,Tahun,211200,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3672,Kota Cilegon,Perempuan,2019,Tahun,214203,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3673,Kota Serang,Jumlah,2018,Tahun,677804,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3673,Kota Serang,Jumlah,2019,Tahun,688603,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3673,Kota Serang,Laki-laki,2018,Tahun,347305,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3673,Kota Serang,Laki-laki,2019,Tahun,352601,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3673,Kota Serang,Perempuan,2018,Tahun,330499,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3673,Kota Serang,Perempuan,2019,Tahun,336002,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3674,Kota Tangerang Selatan,Jumlah,2018,Tahun,1696308,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3674,Kota Tangerang Selatan,Jumlah,2019,Tahun,1747906,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3674,Kota Tangerang Selatan,Laki-laki,2018,Tahun,854013,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3674,Kota Tangerang Selatan,Laki-laki,2019,Tahun,879701,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3674,Kota Tangerang Selatan,Perempuan,2018,Tahun,842295,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3674,Kota Tangerang Selatan,Perempuan,2019,Tahun,868205,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3699,Provinsi Banten,Jumlah,2018,Tahun,12689736,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3699,Provinsi Banten,Jumlah,2019,Tahun,12927316,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3699,Provinsi Banten,Laki-laki,2018,Tahun,6465282,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3699,Provinsi Banten,Laki-laki,2019,Tahun,6583895,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3699,Provinsi Banten,Perempuan,2018,Tahun,6224454,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,46,Penduduk Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Banten,jiwa,3699,Provinsi Banten,Perempuan,2019,Tahun,6343421,BPS WebAPI,2026-12-24T04:31:04+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3601,Kab Pandeglang,Bukan Makanan,2022,Tahun,411220,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3601,Kab Pandeglang,Bukan Makanan,2023,Tahun,379862,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3601,Kab Pandeglang,Jumlah,2022,Tahun,980956,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3601,Kab Pandeglang,Jumlah,2023,Tahun,945776,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3601,Kab Pandeglang,Makanan,2022,Tahun,569736,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3601,Kab Pandeglang,Makanan,2023,Tahun,565914,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3602,Kab Lebak,Bukan Makanan,2022,Tahun,428117,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3602,Kab Lebak,Bukan Makanan,2023,Tahun,395121,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3602,Kab Lebak,Jumlah,2022,Tahun,1185992,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3602,Kab Lebak,Jumlah,2023,Tahun,1092163,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3602,Kab Lebak,Makanan,2022,Tahun,757875,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3602,Kab Lebak,Makanan,2023,Tahun,697043,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3603,Kab Tangerang,Bukan Makanan,2022,Tahun,664661,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3603,Kab Tangerang,Bukan Makanan,2023,Tahun,716082,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3603,Kab Tangerang,Jumlah,2022,Tahun,1496513,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3603,Kab Tangerang,Jumlah,2023,Tahun,1505438,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3603,Kab Tangerang,Makanan,2022,Tahun,831852,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3603,Kab Tangerang,Makanan,2023,Tahun,789357,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3604,Kab Serang,Bukan Makanan,2022,Tahun,435155,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3604,Kab Serang,Bukan Makanan,2023,Tahun,544101,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3604,Kab Serang,Jumlah,2022,Tahun,1119327,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3604,Kab Serang,Jumlah,2023,Tahun,1296027,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3604,Kab Serang,Makanan,2022,Tahun,684172,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3604,Kab Serang,Makanan,2023,Tahun,751926,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3671,Kota Tangerang,Bukan Makanan,2022,Tahun,1283723,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3671,Kota Tangerang,Bukan Makanan,2023,Tahun,1624327,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3671,Kota Tangerang,Jumlah,2022,Tahun,2345528,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3671,Kota Tangerang,Jumlah,2023,Tahun,2812316,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3671,Kota Tangerang,Makanan,2022,Tahun,1061806,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3671,Kota Tangerang,Makanan,2023,Tahun,1187989,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3672,Kota Cilegon,Bukan Makanan,2022,Tahun,800839,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3672,Kota Cilegon,Bukan Makanan,2023,Tahun,1068048,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3672,Kota Cilegon,Jumlah,2022,Tahun,1599761,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3672,Kota Cilegon,Jumlah,2023,Tahun,1948335,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3672,Kota Cilegon,Makanan,2022,Tahun,798922,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3672,Kota Cilegon,Makanan,2023,Tahun,880286,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3673,Kota Serang,Bukan Makanan,2022,Tahun,614501,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3673,Kota Serang,Bukan Makanan,2023,Tahun,660380,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3673,Kota Serang,Jumlah,2022,Tahun,1358895,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3673,Kota Serang,Jumlah,2023,Tahun,1442005,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3673,Kota Serang,Makanan,2022,Tahun,744394,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3673,Kota Serang,Makanan,2023,Tahun,781625,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3674,Kota Tangerang Selatan,Bukan Makanan,2022,Tahun,1326104,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3674,Kota Tangerang Selatan,Bukan Makanan,2023,Tahun,1420005,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3674,Kota Tangerang Selatan,Jumlah,2022,Tahun,2253707,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3674,Kota Tangerang Selatan,Jumlah,2023,Tahun,2356016,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3674,Kota Tangerang Selatan,Makanan,2022,Tahun,927603,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3674,Kota Tangerang Selatan,Makanan,2023,Tahun,936011,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3699,Provinsi Banten,Bukan Makanan,2022,Tahun,789461,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3699,Provinsi Banten,Bukan Makanan,2023,Tahun,896235,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3699,Provinsi Banten,Jumlah,2022,Tahun,1619572,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3699,Provinsi Banten,Jumlah,2023,Tahun,1743687,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3699,Provinsi Banten,Makanan,2022,Tahun,830111,BPS WebAPI,2026-12-24T04:31:14+00:00
+3600,529,Rata-rata Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan Menurut Kabupaten/Kota di Provinsi Banten,Rupiah,3699,Provinsi Banten,Makanan,2023,Tahun,847452,BPS WebAPI,2026-12-24T04:31:14+00:00

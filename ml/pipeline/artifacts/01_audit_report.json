@@ -1,0 +1,460 @@
+{
+  "notebook": "01_data_audit.ipynb",
+  "prd_version": "0.7",
+  "run_at_utc": "2026-12-24T05:23:59+00:00",
+  "random_seed": 42,
+  "inventory": [
+    {
+      "dataset": "catalog",
+      "rel_path": "data/jabodetabek_areas.csv",
+      "rows": 42,
+      "cols": 14,
+      "size_kb": 5.7,
+      "sha256_12": "ef7c5b0d30d5"
+    },
+    {
+      "dataset": "gtfs",
+      "rel_path": "data/features/gtfs.csv",
+      "rows": 42,
+      "cols": 8,
+      "size_kb": 4.5,
+      "sha256_12": "e8f0968949ae"
+    },
+    {
+      "dataset": "inarisk",
+      "rel_path": "data/features/inarisk.csv",
+      "rows": 42,
+      "cols": 8,
+      "size_kb": 4.5,
+      "sha256_12": "3c29f9d22bac"
+    },
+    {
+      "dataset": "osm",
+      "rel_path": "data/features/osm.csv",
+      "rows": 42,
+      "cols": 21,
+      "size_kb": 6.3,
+      "sha256_12": "4b15f7e6aae6"
+    },
+    {
+      "dataset": "overture",
+      "rel_path": "data/features/overture.csv",
+      "rows": 42,
+      "cols": 8,
+      "size_kb": 4.3,
+      "sha256_12": "a8dc8128fe2f"
+    },
+    {
+      "dataset": "worldpop",
+      "rel_path": "data/features/worldpop.csv",
+      "rows": 42,
+      "cols": 7,
+      "size_kb": 5.5,
+      "sha256_12": "9708bc7328c3"
+    },
+    {
+      "dataset": "bps",
+      "rel_path": "data/features/bps.csv",
+      "rows": 420,
+      "cols": 12,
+      "size_kb": 78.2,
+      "sha256_12": "1682b6a7f914"
+    },
+    {
+      "dataset": "cafes_overture",
+      "rel_path": "data/features/cafes_overture.csv",
+      "rows": 16098,
+      "cols": 8,
+      "size_kb": 1972.5,
+      "sha256_12": "91dfc690bfa2"
+    },
+    {
+      "dataset": "cafes_osm",
+      "rel_path": "data/features/cafes_osm.csv",
+      "rows": 973,
+      "cols": 10,
+      "size_kb": 96.7,
+      "sha256_12": "99f546014653"
+    }
+  ],
+  "zone_join_audit": [
+    {
+      "source": "gtfs",
+      "rows": 42,
+      "unique_areas": 42,
+      "duplicates": 0,
+      "missing_vs_catalog": 0,
+      "extra_vs_catalog": 0,
+      "periods": "2026-12",
+      "status": "PASS"
+    },
+    {
+      "source": "inarisk",
+      "rows": 42,
+      "unique_areas": 42,
+      "duplicates": 0,
+      "missing_vs_catalog": 0,
+      "extra_vs_catalog": 0,
+      "periods": "2026-12",
+      "status": "PASS"
+    },
+    {
+      "source": "osm",
+      "rows": 42,
+      "unique_areas": 42,
+      "duplicates": 0,
+      "missing_vs_catalog": 0,
+      "extra_vs_catalog": 0,
+      "periods": "2026-12",
+      "status": "PASS"
+    },
+    {
+      "source": "overture",
+      "rows": 42,
+      "unique_areas": 42,
+      "duplicates": 0,
+      "missing_vs_catalog": 0,
+      "extra_vs_catalog": 0,
+      "periods": "2026-12",
+      "status": "PASS"
+    },
+    {
+      "source": "worldpop",
+      "rows": 42,
+      "unique_areas": 42,
+      "duplicates": 0,
+      "missing_vs_catalog": 0,
+      "extra_vs_catalog": 0,
+      "periods": "2026-12",
+      "status": "PASS"
+    }
+  ],
+  "bps_13_cities": [
+    {
+      "city": "Jakarta Pusat",
+      "domain": 3100,
+      "bps_region": "Jakarta Pusat",
+      "population": 1032236.0,
+      "population_year": 2026,
+      "density_km2": 21831.09,
+      "density_km2_year": 2025,
+      "monthly_spending_idr": 2443794.0,
+      "monthly_spending_idr_year": 2024
+    },
+    {
+      "city": "Jakarta Selatan",
+      "domain": 3100,
+      "bps_region": "Jakarta Selatan",
+      "population": 2207857.0,
+      "population_year": 2026,
+      "density_km2": 15311.12,
+      "density_km2_year": 2025,
+      "monthly_spending_idr": 3274714.0,
+      "monthly_spending_idr_year": 2024
+    },
+    {
+      "city": "Jakarta Barat",
+      "domain": 3100,
+      "bps_region": "Jakarta Barat",
+      "population": 2494110.0,
+      "population_year": 2026,
+      "density_km2": 19897.59,
+      "density_km2_year": 2025,
+      "monthly_spending_idr": 2738942.0,
+      "monthly_spending_idr_year": 2024
+    },
+    {
+      "city": "Jakarta Timur",
+      "domain": 3100,
+      "bps_region": "Jakarta Timur",
+      "population": 3083988.0,
+      "population_year": 2026,
+      "density_km2": 16627.63,
+      "density_km2_year": 2025,
+      "monthly_spending_idr": 2430017.0,
+      "monthly_spending_idr_year": 2024
+    },
+    {
+      "city": "Jakarta Utara",
+      "domain": 3100,
+      "bps_region": "Jakarta Utara",
+      "population": 1822156.0,
+      "population_year": 2026,
+      "density_km2": 12356.39,
+      "density_km2_year": 2025,
+      "monthly_spending_idr": 3045738.0,
+      "monthly_spending_idr_year": 2024
+    },
+    {
+      "city": "Kota Bogor",
+      "domain": 3200,
+      "bps_region": "Kota Bogor",
+      "population": 1083780.0,
+      "population_year": 2025,
+      "density_km2": 9550.0,
+      "density_km2_year": 2022,
+      "monthly_spending_idr": 1791592.0,
+      "monthly_spending_idr_year": 2022
+    },
+    {
+      "city": "Kabupaten Bogor",
+      "domain": 3200,
+      "bps_region": "Bogor",
+      "population": 5721620.0,
+      "population_year": 2025,
+      "density_km2": 1861.0,
+      "density_km2_year": 2022,
+      "monthly_spending_idr": 1377576.0,
+      "monthly_spending_idr_year": 2022
+    },
+    {
+      "city": "Kota Depok",
+      "domain": 3200,
+      "bps_region": "Kota Depok",
+      "population": 2167960.0,
+      "population_year": 2025,
+      "density_km2": 10622.0,
+      "density_km2_year": 2022,
+      "monthly_spending_idr": 2538382.0,
+      "monthly_spending_idr_year": 2022
+    },
+    {
+      "city": "Kota Bekasi",
+      "domain": 3200,
+      "bps_region": "Kota Bekasi",
+      "population": 2648270.0,
+      "population_year": 2025,
+      "density_km2": 12159.0,
+      "density_km2_year": 2022,
+      "monthly_spending_idr": 2569193.0,
+      "monthly_spending_idr_year": 2022
+    },
+    {
+      "city": "Kabupaten Bekasi",
+      "domain": 3200,
+      "bps_region": "Bekasi",
+      "population": 3303020.0,
+      "population_year": 2025,
+      "density_km2": 2570.0,
+      "density_km2_year": 2022,
+      "monthly_spending_idr": 1754664.0,
+      "monthly_spending_idr_year": 2022
+    },
+    {
+      "city": "Kota Tangerang",
+      "domain": 3600,
+      "bps_region": "Kota Tangerang",
+      "population": 2229901.0,
+      "population_year": 2019,
+      "density_km2": 11098.0,
+      "density_km2_year": 2026,
+      "monthly_spending_idr": 2812316.0,
+      "monthly_spending_idr_year": 2023
+    },
+    {
+      "city": "Kota Tangerang Selatan",
+      "domain": 3600,
+      "bps_region": "Kota Tangerang Selatan",
+      "population": 1747906.0,
+      "population_year": 2019,
+      "density_km2": 8523.0,
+      "density_km2_year": 2026,
+      "monthly_spending_idr": 2356016.0,
+      "monthly_spending_idr_year": 2023
+    },
+    {
+      "city": "Kabupaten Tangerang",
+      "domain": 3600,
+      "bps_region": "Kab Tangerang",
+      "population": 3800787.0,
+      "population_year": 2019,
+      "density_km2": 3373.0,
+      "density_km2_year": 2026,
+      "monthly_spending_idr": 1505438.0,
+      "monthly_spending_idr_year": 2023
+    }
+  ],
+  "coordinate_audit": [
+    {
+      "dataset": "catalog",
+      "rows": 42,
+      "lat_min": -6.5994,
+      "lat_max": -6.1088,
+      "lng_min": 106.5236,
+      "lng_max": 107.1704,
+      "out_of_jabodetabek_bbox": 0,
+      "swapped_lat_lng_suspect": 0,
+      "status": "PASS"
+    },
+    {
+      "dataset": "cafes_overture",
+      "rows": 16098,
+      "lat_min": -6.61732,
+      "lat_max": -6.09089,
+      "lng_min": 106.5059,
+      "lng_max": 107.18807,
+      "out_of_jabodetabek_bbox": 0,
+      "swapped_lat_lng_suspect": 0,
+      "status": "PASS"
+    },
+    {
+      "dataset": "cafes_osm",
+      "rows": 973,
+      "lat_min": -6.61717,
+      "lat_max": -6.09123,
+      "lng_min": 106.61616,
+      "lng_max": 107.15486,
+      "out_of_jabodetabek_bbox": 0,
+      "swapped_lat_lng_suspect": 0,
+      "status": "PASS"
+    }
+  ],
+  "domain_checks": [
+    {
+      "rule": "worldpop: population_1km >= population_500m >= 0",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "overture: cafe_count_1km >= cafe_count_500m >= 0",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "osm: cafe_count_1km >= cafe_count_500m >= 0 (non-null)",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "inarisk: 0 <= mean <= max <= 1",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "gtfs: nearest_transjakarta_stop_m >= 0",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "cafes_overture: confidence in [0, 1]",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "cafes_overture: unique source_id",
+      "violations": 0,
+      "status": "PASS"
+    },
+    {
+      "rule": "cafes_osm: unique source_id",
+      "violations": 0,
+      "status": "PASS"
+    }
+  ],
+  "cafe_overlap_osm_to_overture": {
+    "osm_total_points": 973,
+    "overture_total_points": 16098,
+    "osm_within_30m_of_overture_pct": 56.8,
+    "osm_within_50m_of_overture_pct": 69.3,
+    "osm_within_100m_of_overture_pct": 85.2,
+    "median_nearest_dist_m": 25.0
+  },
+  "h3_readiness": [
+    {
+      "layer": "Kafe / Kompetisi & Positif PU (Overture)",
+      "artifact": "data/features/cafes_overture.csv",
+      "available": true,
+      "coverage": "Penuh se-Jabodetabek (16.098 titik)",
+      "h3_ready": "SIAP LANGSUNG"
+    },
+    {
+      "layer": "Populasi 100m (WorldPop GeoTIFF)",
+      "artifact": "data/raw/worldpop/idn_pop_2025_CN_100m_R2025A_v1.tif",
+      "available": true,
+      "coverage": "Penuh se-Jabodetabek (raster 100m)",
+      "h3_ready": "SIAP LANGSUNG"
+    },
+    {
+      "layer": "Transit TransJakarta (GTFS ZIP)",
+      "artifact": "data/raw/gtfs/transjakarta-2026-12.zip",
+      "available": true,
+      "coverage": "Penuh jaringan TransJakarta (DKI + koridor penyangga)",
+      "h3_ready": "SIAP LANGSUNG"
+    },
+    {
+      "layer": "Daya Beli & Demografi Kota (BPS)",
+      "artifact": "data/features/bps.csv",
+      "available": true,
+      "coverage": "Penuh 13 kota/kabupaten (level kota, bukan titik)",
+      "h3_ready": "SIAP (perlu poligon batas 13 kota / nearest city)"
+    },
+    {
+      "layer": "POI Pendukung (OSM: kantor, kampus, mall, stasiun)",
+      "artifact": "data/raw/osm/ + data/features/osm.csv",
+      "available": true,
+      "coverage": "Baru 42 zona katalog (belum seluruh Jabodetabek)",
+      "h3_ready": "PERLU EKSTRAKSI FULL JABODETABEK (Overture/OSM PBF)"
+    },
+    {
+      "layer": "Risiko Banjir (InaRISK BNPB)",
+      "artifact": "data/features/inarisk.csv",
+      "available": true,
+      "coverage": "Baru 42 zona katalog",
+      "h3_ready": "PERLU SAMPLING GRID H3 / TANDAI NaN DI LUAR 42 ZONA"
+    }
+  ],
+  "python_packages": {
+    "h3": false,
+    "geopandas": true,
+    "shapely": true,
+    "rasterio": true,
+    "duckdb": true,
+    "sklearn": true,
+    "scipy": true
+  },
+  "quality_gates": [
+    {
+      "gate": "G1_all_9_csv_present",
+      "status": "PASS",
+      "detail": "9/9 file CSV tersedia"
+    },
+    {
+      "gate": "G2_42_zone_join_integrity",
+      "status": "PASS",
+      "detail": "42 area_code sinkron 100% di 5 sumber zona tanpa duplikat"
+    },
+    {
+      "gate": "G3_bps_13_cities_complete",
+      "status": "PASS",
+      "detail": "13 kota/kabupaten Jabodetabek lengkap untuk populasi, kepadatan, pengeluaran"
+    },
+    {
+      "gate": "G4_domain_consistency",
+      "status": "PASS",
+      "detail": "8/8 aturan domain lolos tanpa pelanggaran"
+    },
+    {
+      "gate": "G5_spatial_bbox_check",
+      "status": "PASS",
+      "detail": "Out-of-bbox: catalog=0, overture=0, osm=0"
+    },
+    {
+      "gate": "G6_ac05_missing_preserved",
+      "status": "PASS",
+      "detail": "NaN dipertahankan (bukan 0): 1 zona OSM sengaja kosong karena mapped POI < 10"
+    },
+    {
+      "gate": "G7_h3_package_ready",
+      "status": "WARN",
+      "detail": "Perlu install paket h3 sebelum menjalankan 02_spatial_grid.ipynb"
+    }
+  ],
+  "required_attributions": [
+    "Layanan ini menggunakan API Badan Pusat Statistik (BPS).",
+    "Data peta dan POI sebagian bersumber dari OpenStreetMap contributors (ODbL).",
+    "Data tempat usaha (Places) sebagian bersumber dari Overture Maps Foundation.",
+    "Data populasi grid 100m bersumber dari WorldPop R2025A v1 constrained.",
+    "Indeks bahaya banjir bersumber dari InaRISK BNPB.",
+    "Data halte dan rute transit bersumber dari GTFS PT Transportasi Jakarta."
+  ]
+}

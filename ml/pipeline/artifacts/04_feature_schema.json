@@ -1,0 +1,153 @@
+{
+  "notebook": "04_feature_engineering.ipynb",
+  "prd_version": "0.7",
+  "run_at_utc": "2026-12-24T08:11:40+00:00",
+  "random_seed": 42,
+  "feature_store": {
+    "rel_path": "pipeline/artifacts/h3_features_res8.parquet",
+    "rows": 5815,
+    "cols": 81,
+    "size_kb": 1287.4,
+    "sha256_12": "8783e433cce8"
+  },
+  "feature_groups": {
+    "pu_env_features": [
+      "fe_log_worldpop_1km",
+      "fe_pop_within_city_pct",
+      "fe_pop_concentration_ratio",
+      "fe_regional_transit_idx",
+      "fe_bps_spending_scaled"
+    ],
+    "pu_targets": {
+      "primary": "pu_target_primary",
+      "sensitivity_all": "pu_target_all_cafes",
+      "sensitivity_2plus": "pu_target_2plus_cafes"
+    },
+    "spatial_cv_group": "h3_parent_res6",
+    "cluster_features": [
+      "fe_log_worldpop_1km",
+      "fe_pop_concentration_ratio",
+      "fe_regional_transit_idx",
+      "fe_bps_spending_scaled",
+      "fe_log_cafe_per_10k_cluster"
+    ],
+    "mcda_core_subscores": {
+      "takeaway": [
+        "sub_pop_takeaway",
+        "sub_transit_access",
+        "sub_purchasing_power",
+        "sub_comp_takeaway",
+        "sub_commercial_vibrancy"
+      ],
+      "dine_in": [
+        "sub_pop_dinein",
+        "sub_transit_access",
+        "sub_purchasing_power",
+        "sub_comp_dinein",
+        "sub_commercial_vibrancy"
+      ]
+    },
+    "enrichment_subscores_ac05_nullable": [
+      "sub_flood_safety",
+      "sub_poi_takeaway",
+      "sub_poi_dinein"
+    ]
+  },
+  "competition_curves": {
+    "takeaway": {
+      "x_cafe_per_10k_pop": [
+        0.0,
+        1.5,
+        4.3,
+        7.4,
+        12.7,
+        20.0,
+        35.0
+      ],
+      "y_headroom": [
+        0.88,
+        0.96,
+        1.0,
+        0.8,
+        0.45,
+        0.22,
+        0.08
+      ]
+    },
+    "dine_in": {
+      "x_cafe_per_10k_pop": [
+        0.0,
+        1.5,
+        3.0,
+        5.5,
+        9.0,
+        12.7,
+        25.0
+      ],
+      "y_headroom": [
+        0.95,
+        1.0,
+        0.94,
+        0.72,
+        0.45,
+        0.25,
+        0.06
+      ]
+    }
+  },
+  "vif_pu_env": [
+    {
+      "feature": "fe_log_worldpop_1km",
+      "vif": 3.83
+    },
+    {
+      "feature": "fe_pop_within_city_pct",
+      "vif": 3.23
+    },
+    {
+      "feature": "fe_bps_spending_scaled",
+      "vif": 2.1
+    },
+    {
+      "feature": "fe_regional_transit_idx",
+      "vif": 1.87
+    },
+    {
+      "feature": "fe_pop_concentration_ratio",
+      "vif": 1.05
+    }
+  ],
+  "quality_gates": [
+    {
+      "gate": "FE1_zero_target_leakage",
+      "status": "PASS",
+      "detail": "Leaked features=[]"
+    },
+    {
+      "gate": "FE2_low_multicollinearity_vif",
+      "status": "PASS",
+      "detail": "Max VIF PU_ENV_FEATURES = 3.83 (< 5.0)"
+    },
+    {
+      "gate": "FE3_ac05_nan_and_osm_consistency",
+      "status": "PASS",
+      "detail": "NaN flood=5651, OSM takeaway=5641, OSM dine-in=5641"
+    },
+    {
+      "gate": "FE4_dki_bodetabek_transit_fairness",
+      "status": "PASS",
+      "detail": "Median sub_transit_access DKI=55.0 vs Bodetabek=48.9"
+    },
+    {
+      "gate": "FE5_cluster_low_redundancy",
+      "status": "PASS",
+      "detail": "Max |Spearman rho| antar CLUSTER_FEATURES = 0.75 (< 0.92)"
+    },
+    {
+      "gate": "FE6_rural_sanity_check",
+      "status": "PASS",
+      "detail": "Max sub_pop_takeaway (<2k pop)=29.0 (<30), Med sub_comp_dinein (<5k pop)=62.9 (<75)"
+    }
+  ],
+  "chart": "pipeline/artifacts/04_fe_curves_and_fairness.png"
+}
