@@ -13,6 +13,7 @@ use App\Models\Refund;
 use App\Models\RefundItem;
 use App\Models\SupportRequest;
 use App\Models\User;
+use App\Notifications\OrderMilestoneNotification;
 use App\Services\Shared\Payments\PaymentGatewayContract;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -348,6 +349,17 @@ class RefundEngineService
                         'provider_reference' => $ref->provider_reference,
                     ],
                 );
+
+                DB::afterCommit(static function () use ($ref): void {
+                    $order = $ref->order()->with('customer')->first();
+                    if ($order?->customer !== null) {
+                        $order->customer->notify(
+                            new OrderMilestoneNotification($order, 'refund_succeeded', [
+                                'amount_idr' => $ref->amount_idr,
+                            ]),
+                        );
+                    }
+                });
             } elseif ($gatewayResult['status'] === 'failed') {
                 // AC-15: never claim funds succeeded on API failure.
                 $ref->update([

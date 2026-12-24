@@ -5,13 +5,18 @@ namespace App\Services\Shared;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentEventStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
 use App\Models\AuditEvent;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\PaymentEvent;
+use App\Models\User;
+use App\Notifications\OrderMilestoneNotification;
 use App\Services\Shared\Payments\PaymentGatewayContract;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 class PaymentWebhookService
@@ -264,6 +269,26 @@ class PaymentWebhookService
                 'original_report_due_at' => $reportDue->toIso8601String(),
             ],
         );
+
+        DB::afterCommit(static function () use ($order): void {
+            $freshOrder = $order->fresh(['customer']);
+            if ($freshOrder === null) {
+                return;
+            }
+
+            $recipients = User::query()
+                ->where('role', UserRole::Admin->value)
+                ->where('status', UserStatus::Active->value)
+                ->get();
+
+            if ($freshOrder->customer !== null) {
+                $recipients = $recipients->push($freshOrder->customer)->unique('id')->values();
+            }
+
+            if ($recipients->isNotEmpty()) {
+                Notification::send($recipients, new OrderMilestoneNotification($freshOrder, 'payment_verified'));
+            }
+        });
 
         return [
             'http_status' => 200,

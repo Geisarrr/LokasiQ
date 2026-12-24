@@ -11,6 +11,7 @@ use App\Models\AuditEvent;
 use App\Models\Order;
 use App\Models\OrderArea;
 use App\Models\User;
+use App\Notifications\OrderMilestoneNotification;
 use App\Services\Shared\MlServiceClient;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -442,6 +443,13 @@ class OrderAreaRecommendationService
                     'sent_at' => $sentAt->toIso8601String(),
                 ],
             );
+
+            DB::afterCommit(static function () use ($lockedOrder): void {
+                $freshOrder = $lockedOrder->fresh(['customer']);
+                if ($freshOrder?->customer !== null) {
+                    $freshOrder->customer->notify(new OrderMilestoneNotification($freshOrder, 'areas_sent'));
+                }
+            });
 
             return $candidates->fresh()->load('areaVersion.area');
         });

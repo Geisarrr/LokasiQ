@@ -11,7 +11,10 @@ use App\Models\Order;
 use App\Models\PartnerAssignment;
 use App\Models\PartnerOffer;
 use App\Models\User;
+use App\Notifications\PartnerOfferEscalatedNotification;
+use App\Notifications\PartnerOfferReceivedNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 class PartnerAssignmentService
@@ -135,6 +138,20 @@ class PartnerAssignmentService
                 ],
             );
 
+            DB::afterCommit(static function () use ($lockedOrder, $alreadyOfferedPartnerIds): void {
+                $admins = User::query()
+                    ->where('role', UserRole::Admin->value)
+                    ->where('status', UserStatus::Active->value)
+                    ->get();
+
+                if ($admins->isNotEmpty()) {
+                    Notification::send(
+                        $admins,
+                        new PartnerOfferEscalatedNotification($lockedOrder, $alreadyOfferedPartnerIds),
+                    );
+                }
+            });
+
             return null;
         });
     }
@@ -256,6 +273,10 @@ class PartnerAssignmentService
                 'expires_at' => $offer->expires_at->toIso8601String(),
             ],
         );
+
+        DB::afterCommit(static function () use ($partner, $offer): void {
+            $partner->notify(new PartnerOfferReceivedNotification($offer));
+        });
 
         return $offer->load('partner');
     }

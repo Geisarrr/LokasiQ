@@ -100,9 +100,24 @@ Password semua akun awal: `password123`
 - **Draf Shortlist Berbasis ML untuk Admin (FR-04):** `Admin\OrderAreaRecommendationService::generateMlDraftCandidates()` & `Admin\OrderAreaController` membuka `POST /admin/pesanan/{order}/area/draf-ml` dan `GET /admin/ml/status` di `routes/roles/admin.php`. Seluruh hasil ranking ML disimpan dalam status `draft` (tersembunyi dari pelanggan sampai Admin meninjau & mengirim via `/area/kirim`) serta tercatat di `audit_events` (`order_areas.ml_drafts_generated`).
 - **Automated Tests:** 5 skenario end-to-end berbasis `Http::fake()` di `MlIntegrationTest` lulus penuh (AC-43, AC-44, cache grid/zona, isolasi draf FR-04, health & *graceful fallback* 503).
 
-### Roadmap Berikutnya (Tahap 8–9 sesuai PRD)
-- **Tahap 8 — Queue, Scheduler & Notifikasi:** Penawaran ulang mitra otomatis, pengingat batas pilih area/SLA/konsultasi, serta email transaksional.
-- **Tahap 9 — Integrasi Penuh & Kesiapan Pilot:** Mengganti fixture `PreviewData` di seluruh halaman dengan data database nyata dan validasi seluruh 42 AC.
+### Sudah Selesai — Tahap 8 (Queue, Scheduler & Notifikasi)
+- **Konfigurasi Otomasi (`config/lokasiq.php`):** Mengatur `partner_offer_ttl_hours` (4 jam), jendela pengingat pilih area (2 jam sebelum tenggat), peringatan SLA laporan (4 jam sebelum jatuh tempo), dan pengingat konsultasi (60 menit sebelum sesi).
+- **6 Notifikasi Email Transaksional Berbasis Queue (`ShouldQueue` + `afterCommit()`):** `PartnerOfferReceivedNotification` (pratinjau terbatas tawaran mitra), `PartnerOfferEscalatedNotification` (eskalasi admin bila seluruh mitra tidak tersedia), `AreaChoiceReminderNotification` (pengingat & pemberitahuan tenggat terlewat), `SlaDeadlineAlertNotification` (peringatan & pelanggaran SLA), `ConsultationReminderNotification` (pengingat sesi 30 menit), serta `OrderMilestoneNotification` (pembayaran terverifikasi, rekomendasi area dikirim, laporan resmi terbit, dan refund berhasil).
+- **Layanan Otomasi Idempoten (`Services\Shared\AutomationSchedulerService`):** Memeriksa `audit_events` dan `idempotency_key` agar penjadwalan berulang tidak pernah mengirim notifikasi atau pengajuan refund ganda:
+  - Penawaran ulang mitra otomatis saat tawaran kedaluwarsa tanpa memperpanjang SLA pelanggan (**FR-21 / AC-22**).
+  - Pengingat batas pilih area dan pengajuan refund penuh otomatis dalam status `pending_approval` bila tenggat terlewat tanpa pernah memilihkan area secara otomatis (**AC-09**).
+  - Pemantauan SLA laporan (`warning` & `breached`) untuk Admin + Mitra aktif.
+  - Pengingat sesi konsultasi terkonfirmasi untuk Pelanggan + Mitra aktif (**FR-24**).
+- **4 Queued Jobs & Artisan Scheduler (`app/Jobs/`, `app/Console/Commands/`, `routes/console.php`):**
+  - `lokasiq:process-partner-offers` (tiap 5 menit) → `ProcessExpiredPartnerOffersJob`
+  - `lokasiq:process-area-deadlines` (tiap 10 menit) → `ProcessAreaChoiceDeadlinesJob`
+  - `lokasiq:monitor-sla` (tiap 15 menit) → `MonitorOrderSlaJob`
+  - `lokasiq:send-consultation-reminders` (tiap 10 menit) → `SendConsultationRemindersJob`
+  - Seluruh perintah mendukung opsi `--sync` untuk eksekusi langsung serta `withoutOverlapping()->onOneServer()`.
+- **Automated Tests:** 5 skenario end-to-end di `QueueSchedulerAndNotificationsTest` lulus penuh.
+
+### Roadmap Berikutnya (Tahap 9 sesuai PRD)
+- **Tahap 9 — Integrasi Penuh & Kesiapan Pilot:** Mengganti fixture `PreviewData` di seluruh halaman dengan data database nyata dan validasi seluruh 44 AC.
 
 ---
 

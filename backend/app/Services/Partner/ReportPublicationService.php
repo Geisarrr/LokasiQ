@@ -5,6 +5,8 @@ namespace App\Services\Partner;
 use App\Enums\AnalysisStatus;
 use App\Enums\OrderStatus;
 use App\Enums\ReportType;
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
 use App\Models\Analysis;
 use App\Models\AuditEvent;
 use App\Models\CandidateAssessment;
@@ -12,7 +14,9 @@ use App\Models\Order;
 use App\Models\Report;
 use App\Models\ReportProperty;
 use App\Models\User;
+use App\Notifications\OrderMilestoneNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 class ReportPublicationService
@@ -251,6 +255,26 @@ class ReportPublicationService
                     'snapshot_hash' => $snapshotHash,
                 ],
             );
+
+            DB::afterCommit(static function () use ($lockedOrder, $report): void {
+                $recipients = User::query()
+                    ->where('role', UserRole::Admin->value)
+                    ->where('status', UserStatus::Active->value)
+                    ->get();
+
+                if ($lockedOrder->customer !== null) {
+                    $recipients = $recipients->push($lockedOrder->customer)->unique('id')->values();
+                }
+
+                if ($recipients->isNotEmpty()) {
+                    Notification::send(
+                        $recipients,
+                        new OrderMilestoneNotification($lockedOrder, 'report_published', [
+                            'report_version' => $report->version,
+                        ]),
+                    );
+                }
+            });
 
             return $report->load('reportProperties');
         });

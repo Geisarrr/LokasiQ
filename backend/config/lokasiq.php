@@ -22,6 +22,13 @@ return [
         'replacement_window_days' => 7,
     ],
 
+    'automation' => [
+        'partner_offer_ttl_hours' => (int) env('LOKASIQ_PARTNER_OFFER_TTL_HOURS', 4),
+        'area_choice_reminder_before_hours' => (int) env('LOKASIQ_AREA_REMINDER_HOURS', 2),
+        'sla_warning_before_hours' => (int) env('LOKASIQ_SLA_WARNING_HOURS', 4),
+        'consultation_reminder_before_minutes' => (int) env('LOKASIQ_CONSULTATION_REMINDER_MINUTES', 60),
+    ],
+
     'jabodetabek_cities' => [
         'Jakarta Pusat',
         'Jakarta Utara',
