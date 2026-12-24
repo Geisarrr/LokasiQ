@@ -3,6 +3,7 @@
 use App\Http\Controllers\Customer\BriefController;
 use App\Http\Controllers\Customer\ConversationController;
 use App\Http\Controllers\Customer\CustomerPageController;
+use App\Http\Controllers\Customer\MapExplorationController;
 use App\Http\Controllers\Customer\OrderAreaController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Customer\PaymentController;
@@ -24,6 +25,14 @@ Route::middleware(['auth', 'role:customer'])->group(function (): void {
             ->where('version', '[1-9][0-9]*')
             ->name($name);
     }
+
+    Route::post('/pelanggan/eksplorasi-peta/titik', [MapExplorationController::class, 'explorePoint'])
+        ->middleware('throttle:60,1')
+        ->name('customer.map.explore-point');
+    Route::get('/pelanggan/eksplorasi-peta/grid', [MapExplorationController::class, 'mapGrid'])
+        ->name('customer.map.grid');
+    Route::get('/pelanggan/eksplorasi-peta/zona', [MapExplorationController::class, 'zones'])
+        ->name('customer.map.zones');
 
     Route::post('/pelanggan/brief', [BriefController::class, 'storeDraft'])->name('customer.brief.store');
     Route::put('/pelanggan/brief/{brief}', [BriefController::class, 'updateDraft'])

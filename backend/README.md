@@ -94,6 +94,12 @@ Password semua akun awal: `password123`
 - **Mesin Refund Berbasis Persetujuan & Idempotensi (FR-14 / FR-25 / AC-15 / AC-19 / AC-28 / AC-31 / AC-39 / AC-40):** `refunds` & `refund_items` dikelola via `RefundEngineService` & `PaymentGatewayContract::requestRefund()`. Pembatalan sukarela menghitung refund penuh sebelum `property_search` dimulai atau komponen yang belum dimulai setelahnya; persetujuan admin selalu mendahului panggilan gateway; total refund + reservasi tidak pernah melebihi pembayaran awal.
 - **Automated Tests:** 4 skenario end-to-end di `ConsultationsSupportAndRefundsModuleTest` lulus penuh (**seluruh 37/37 tabel bisnis ERD PRD telah dimigrasi!**).
 
+### Sudah Selesai — Integrasi Spatial ML Service (PRD v0.7 FR-32 & FR-04)
+- **Konfigurasi & HTTP Client Terpusat:** `config/services.php` (`services.ml`) & `Services\Shared\MlServiceClient` (dengan *timeout*, caching terukur untuk `map-grid`/`zones`, serta `Exceptions\MlServiceException` agar error AC-44 diteruskan sebagai HTTP `422` dan gangguan jaringan/timeout ditangani bersih sebagai HTTP `503`).
+- **Eksplorasi Peta Pelanggan (FR-32 / AC-05 / AC-43 / AC-44):** `Customer\MapExplorationController` & `Customer\ExplorePointRequest` membuka `POST /pelanggan/eksplorasi-peta/titik` (*rate-limited* 60×/menit), `GET /pelanggan/eksplorasi-peta/grid`, dan `GET /pelanggan/eksplorasi-peta/zona` di `routes/roles/customer.php`.
+- **Draf Shortlist Berbasis ML untuk Admin (FR-04):** `Admin\OrderAreaRecommendationService::generateMlDraftCandidates()` & `Admin\OrderAreaController` membuka `POST /admin/pesanan/{order}/area/draf-ml` dan `GET /admin/ml/status` di `routes/roles/admin.php`. Seluruh hasil ranking ML disimpan dalam status `draft` (tersembunyi dari pelanggan sampai Admin meninjau & mengirim via `/area/kirim`) serta tercatat di `audit_events` (`order_areas.ml_drafts_generated`).
+- **Automated Tests:** 5 skenario end-to-end berbasis `Http::fake()` di `MlIntegrationTest` lulus penuh (AC-43, AC-44, cache grid/zona, isolasi draf FR-04, health & *graceful fallback* 503).
+
 ### Roadmap Berikutnya (Tahap 8–9 sesuai PRD)
 - **Tahap 8 — Queue, Scheduler & Notifikasi:** Penawaran ulang mitra otomatis, pengingat batas pilih area/SLA/konsultasi, serta email transaksional.
 - **Tahap 9 — Integrasi Penuh & Kesiapan Pilot:** Mengganti fixture `PreviewData` di seluruh halaman dengan data database nyata dan validasi seluruh 42 AC.

@@ -45,9 +45,15 @@ Route::middleware(['auth', 'role:admin'])->group(function (): void {
         ->whereNumber('area')
         ->name('admin.areas.archive');
 
+    Route::get('/admin/ml/status', [OrderAreaController::class, 'mlHealth'])
+        ->name('admin.ml.health');
+
     Route::post('/admin/pesanan/{order}/area/draf', [OrderAreaController::class, 'generateDrafts'])
         ->whereNumber('order')
         ->name('admin.orders.areas.drafts');
+    Route::post('/admin/pesanan/{order}/area/draf-ml', [OrderAreaController::class, 'generateMlDrafts'])
+        ->whereNumber('order')
+        ->name('admin.orders.areas.ml-drafts');
     Route::post('/admin/pesanan/{order}/area/kirim', [OrderAreaController::class, 'send'])
         ->whereNumber('order')
         ->name('admin.orders.areas.send');
