@@ -8,11 +8,16 @@
 <meta name="description" content="Riset lokasi coffee shop, perbandingan properti, dan konsultasi yang terarah.">
 <meta name="robots" content="noindex,nofollow">
  <link rel="icon" href="{{ asset('assets/icons/map-pin.svg') }}">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
  @if($pageKey === 'home')<link rel="stylesheet" href="{{ asset('assets/css/public/home/index.css') }}">@endif
  @if($role === 'customer')<link rel="stylesheet" href="{{ asset('assets/css/customer/site.css') }}">@endif
  <link rel="stylesheet" href="{{ asset('assets/css/shared/motion.css') }}">
  @if(in_array($pageKey, ['home', 'customer.home']) || in_array($role, ['customer', 'partner']))<link rel="stylesheet" href="{{ asset('assets/css/shared/landing.css') }}">@endif
+ <link rel="stylesheet" href="{{ asset('assets/css/shared/polish.css') }}">
+ @if($pageKey === 'customer.map')<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">@endif
  <script>try{if(!['home','login','register','forgot','reset'].includes(@json($pageKey)))document.documentElement.dataset.theme=localStorage.getItem('lq-theme')||'light'}catch{}</script>
 </head>
 <body data-role="{{ $role }}" data-page="{{ $pageKey }}" data-order="{{ $order['id'] }}" class="{{ $role === 'admin' ? 'admin-layout' : '' }} {{ $template === 'auth' ? 'auth-layout' : '' }}">
@@ -90,7 +95,7 @@
 <div class="footer-links">
 <a href="{{ route('terms') }}">Ketentuan layanan</a>
 <a href="{{ route('privacy') }}">Privasi</a>@if($previewEnabled)<a href="{{ route('demo') }}">Pratinjau role</a>@endif</div>
-<small>© 2026 LokasiQ · Data contoh</small>
+<small>© 2026 LokasiQ · {{ !empty($usingRealDatabase) ? 'Jabodetabek Spatial Intelligence' : 'Data contoh' }}</small>
 </footer>@endif
  <dialog class="action-dialog glass" id="action-dialog" aria-labelledby="dialog-title">
 <form method="dialog">
@@ -115,6 +120,7 @@
 <span>
 </span>
 </div>
+ @if($pageKey === 'customer.map')<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>@endif
  <script type="module" src="{{ asset('assets/js/app.js') }}">
 </script>
  @if($pageKey==='home')<script type="module" src="{{ asset('assets/js/public/home/index.js') }}">
