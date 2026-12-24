@@ -1,166 +1,165 @@
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Any, Literal
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
-import joblib
-import numpy as np
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
-from app.features import explain_candidate, extract_features
-from train import MODEL_PATH, train_and_save
+from app.config import settings
+from app.dependencies import get_serving_engine
+from app.schemas import (
+    ConceptType,
+    ExplorePointErrorResponse,
+    ExplorePointRequest,
+    ExplorePointResponse,
+    HealthResponse,
+    MapGridResponse,
+    RecommendAreasRequest,
+    RecommendAreasResponse,
+    ZonesCatalogResponse,
+)
+from app.serving import ProductionServingEngine
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    application.state.engine = ProductionServingEngine(settings.production_dir)
+    yield
+
 
 app = FastAPI(
-    title="LokasiQ Area Recommendation ML Service",
-    version="1.0.0",
-    description="Explainable Gradient Boosting recommender for Jabodetabek commercial zones.",
+    title=settings.app_name,
+    version=settings.app_version,
+    description=(
+        "Production explainable spatial ML service for LokasiQ Jabodetabek (PRD v0.7). "
+        "Zero-pickle Parquet + JSON serving with H3 res-8 lookup, calibrated PU-MCDA scores, "
+        "Opsi A 5-tier classification, and AC-05/AC-43/AC-44 compliance."
+    ),
+    lifespan=lifespan,
 )
 
-_MODEL_BUNDLE: dict[str, Any] | None = None
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(settings.cors_origins),
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
+
+v1_router = APIRouter(prefix="/api/v1", tags=["v1"])
 
 
-class BriefPayload(BaseModel):
-    concept: Literal["takeaway", "dine_in"] = "takeaway"
-    annual_rent_budget_idr: int = Field(default=140_000_000, ge=1_000_000)
-    min_size_sqm: float | None = Field(default=30.0, ge=5.0)
-    target_customers: str = ""
-    cities: list[str] = Field(default_factory=list)
+@v1_router.get("/health", response_model=HealthResponse, summary="Status layanan & metadata model produksi")
+def health_v1(engine: ProductionServingEngine = Depends(get_serving_engine)) -> HealthResponse:
+    return HealthResponse(**engine.health_payload())
 
 
-class AreaCandidatePayload(BaseModel):
-    area_id: int | None = None
-    area_version_id: int | None = None
-    area_code: str
-    name: str
-    city: str
-    similar_business_count: float | None = Field(default=None, ge=0)
-    place_comfort_score: float | None = Field(default=None, ge=0, le=100)
-    population_density_per_km2: float | None = Field(default=None, ge=0)
-    traffic_congestion_index: float | None = Field(default=None, ge=0, le=100)
-    transit_access_score: float | None = Field(default=None, ge=0, le=100)
-    office_campus_count: float | None = Field(default=None, ge=0)
-    parking_score: float | None = Field(default=None, ge=0, le=100)
-    avg_annual_rent_idr: float | None = Field(default=None, ge=0)
-    dominant_segment: str | None = None
-
-
-class RecommendAreasRequest(BaseModel):
-    brief: BriefPayload
-    candidates: list[AreaCandidatePayload] = Field(min_length=1)
-    top_k: int | None = Field(default=None, ge=1, le=50)
-
-
-class RankedAreaRecommendation(BaseModel):
-    area_id: int | None = None
-    area_version_id: int | None = None
-    area_code: str
-    name: str
-    city: str
-    rank: int
-    ml_score: float
-    confidence: Literal["high", "medium", "low"]
-    missing_features: list[str]
-    top_positive_factors: list[str]
-    top_risk_factors: list[str]
-    limitations_note: str
-
-
-class RecommendAreasResponse(BaseModel):
-    source: str
-    model_version: str
-    recommendations: list[RankedAreaRecommendation]
-
-
-def load_model_bundle(model_path: Path = MODEL_PATH) -> dict[str, Any]:
-    global _MODEL_BUNDLE
-    if _MODEL_BUNDLE is not None:
-        return _MODEL_BUNDLE
-
-    if not model_path.exists():
-        train_and_save()
-
-    _MODEL_BUNDLE = joblib.load(model_path)
-    return _MODEL_BUNDLE
-
-
-@app.get("/health")
-def health() -> dict[str, Any]:
-    bundle = load_model_bundle()
-    return {
-        "status": "ok",
-        "model_version": bundle["model_version"],
-        "trained_at": bundle["trained_at"],
-        "metrics": bundle["metrics"],
-    }
-
-
-@app.post("/recommend-areas", response_model=RecommendAreasResponse)
-def recommend_areas(payload: RecommendAreasRequest) -> RecommendAreasResponse:
-    if not payload.candidates:
-        raise HTTPException(status_code=422, detail="Daftar kandidat area tidak boleh kosong.")
-
-    bundle = load_model_bundle()
-    model = bundle["model"]
-    brief_dict = payload.brief.model_dump()
-
-    feature_matrix: list[list[float]] = []
-    extracted_rows = []
-
-    for candidate in payload.candidates:
-        extracted = extract_features(brief_dict, candidate.model_dump())
-        feature_matrix.append(extracted.vector)
-        extracted_rows.append((candidate, extracted))
-
-    predictions = np.clip(model.predict(np.array(feature_matrix, dtype=float)), 0.0, 100.0)
-
-    scored: list[tuple[float, AreaCandidatePayload, Any]] = []
-    for pred, (candidate, extracted) in zip(predictions, extracted_rows, strict=True):
-        scored.append((round(float(pred), 2), candidate, extracted))
-
-    scored.sort(key=lambda item: (-item[0], item[1].area_code))
-
-    if payload.top_k is not None:
-        scored = scored[: payload.top_k]
-
-    recommendations: list[RankedAreaRecommendation] = []
-
-    for idx, (score, candidate, extracted) in enumerate(scored, start=1):
-        missing_count = len(extracted.missing_fields)
-        if missing_count == 0:
-            confidence: Literal["high", "medium", "low"] = "high"
-        elif missing_count <= 2:
-            confidence = "medium"
-        else:
-            confidence = "low"
-
-        positives, risks = explain_candidate(extracted.raw_metrics)
-        limitations = (
-            "Skor ML merupakan rekomendasi awal untuk ditinjau Admin sebelum dikirim ke pelanggan; "
-            "bukan prediksi omzet atau jaminan performa usaha."
-        )
-        if extracted.missing_fields:
-            limitations += f" Terdapat {missing_count} fitur daerah yang belum lengkap sehingga memakai nilai acuan sementara."
-
-        recommendations.append(
-            RankedAreaRecommendation(
-                area_id=candidate.area_id,
-                area_version_id=candidate.area_version_id,
-                area_code=candidate.area_code,
-                name=candidate.name,
-                city=candidate.city,
-                rank=idx,
-                ml_score=score,
-                confidence=confidence,
-                missing_features=extracted.missing_fields,
-                top_positive_factors=positives,
-                top_risk_factors=risks,
-                limitations_note=limitations,
-            )
-        )
-
-    return RecommendAreasResponse(
-        source="ml_gradient_boosting",
-        model_version=str(bundle["model_version"]),
-        recommendations=recommendations,
+@v1_router.post(
+    "/explore-point",
+    response_model=ExplorePointResponse,
+    responses={
+        422: {
+            "model": ExplorePointErrorResponse,
+            "description": "Titik di luar cakupan Jabodetabek (AC-44) atau parameter tidak valid.",
+        }
+    },
+    summary="Eksplorasi skor indikatif klik peta (PRD v0.7 FR-32)",
+)
+def explore_point_v1(
+    payload: ExplorePointRequest,
+    engine: ProductionServingEngine = Depends(get_serving_engine),
+) -> ExplorePointResponse | JSONResponse:
+    result = engine.explore_point(
+        lat=payload.lat,
+        lng=payload.lng,
+        concept=payload.concept,
+        max_alternatives=payload.max_alternatives,
+        alternative_radius_m=payload.alternative_radius_m,
     )
+    if not result.get("ok"):
+        return JSONResponse(status_code=422, content=result)
+    return ExplorePointResponse(**result)
+
+
+@v1_router.get(
+    "/zones",
+    response_model=ZonesCatalogResponse,
+    summary="Daftar 42 kawasan komersial Jabodetabek terperingkat",
+)
+def list_zones_v1(
+    concept: ConceptType = Query(default="takeaway", description="Konsep usaha: takeaway atau dine_in"),
+    city: str | None = Query(default=None, description="Filter nama kota/kabupaten (substring)"),
+    tier: str | None = Query(default=None, description="Filter label tier kelayakan Opsi A"),
+    limit: int = Query(default=42, ge=1, le=42),
+    engine: ProductionServingEngine = Depends(get_serving_engine),
+) -> ZonesCatalogResponse:
+    return ZonesCatalogResponse(
+        **engine.list_zones(concept=concept, city=city, tier=tier, limit=limit)
+    )
+
+
+@v1_router.get(
+    "/map-grid",
+    response_model=MapGridResponse,
+    summary="Layer grid H3 resolusi-8 untuk visualisasi peta interaktif",
+)
+def map_grid_v1(
+    concept: ConceptType = Query(default="takeaway"),
+    city: str | None = Query(default=None),
+    min_score: float = Query(default=0.0, ge=0.0, le=100.0),
+    south: float | None = Query(default=None, ge=-90.0, le=90.0),
+    north: float | None = Query(default=None, ge=-90.0, le=90.0),
+    west: float | None = Query(default=None, ge=-180.0, le=180.0),
+    east: float | None = Query(default=None, ge=-180.0, le=180.0),
+    engine: ProductionServingEngine = Depends(get_serving_engine),
+) -> MapGridResponse:
+    return MapGridResponse(
+        **engine.map_grid(
+            concept=concept,
+            city=city,
+            min_score=min_score,
+            south=south,
+            north=north,
+            west=west,
+            east=east,
+        )
+    )
+
+
+@v1_router.post(
+    "/recommend-areas",
+    response_model=RecommendAreasResponse,
+    summary="Peringkat kandidat kawasan untuk shortlist Admin (FR-04)",
+)
+def recommend_areas_v1(
+    payload: RecommendAreasRequest,
+    engine: ProductionServingEngine = Depends(get_serving_engine),
+) -> RecommendAreasResponse:
+    return RecommendAreasResponse(
+        **engine.recommend_areas(
+            brief=payload.brief,
+            candidates=payload.candidates,
+            top_k=payload.top_k,
+        )
+    )
+
+
+app.include_router(v1_router)
+
+
+# ---------------------------------------------------------------------------
+# Backward-compatible root aliases (/health, /recommend-areas)
+# ---------------------------------------------------------------------------
+@app.get("/health", response_model=HealthResponse, tags=["legacy-compat"])
+def health_root(engine: ProductionServingEngine = Depends(get_serving_engine)) -> HealthResponse:
+    return health_v1(engine)
+
+
+@app.post("/recommend-areas", response_model=RecommendAreasResponse, tags=["legacy-compat"])
+def recommend_areas_root(
+    payload: RecommendAreasRequest,
+    engine: ProductionServingEngine = Depends(get_serving_engine),
+) -> RecommendAreasResponse:
+    return recommend_areas_v1(payload, engine)
