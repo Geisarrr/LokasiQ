@@ -1,7 +1,7 @@
 # LokasiQ — Product Requirements Document
 
-**Versi:** 0.6  
-**Tanggal:** 24 Oktober 2026 — Asia/Jakarta  
+**Versi:** 0.7  
+**Tanggal:** 24 Desember 2026 — Asia/Jakarta  
 **Status:** draf acuan desain dan implementasi, berdasarkan 49 jawaban discovery serta pilihan teknologi PHP/Laravel. Flow, use case, pembagian hak akses, serta ERD 37 tabel bisnis sudah dirinci; konfigurasi operasional, validasi bisnis, dan prasyarat peluncuran tetap ditandai. File aktif diperbarui langsung tanpa membuat salinan versi baru.  
 **Pemilik produk:** pendiri LokasiQ.  
 **Target:** uji dengan pelanggan berbayar dalam 2–3 bulan.
@@ -82,6 +82,20 @@ Pada 24 Oktober 2026 pengguna juga meminta skill Taste untuk penyusunan UI; land
 
 ZIP adalah referensi visual, bukan perubahan aturan bisnis. Hindari klaim audit fisik/legalitas, prediksi ROI, jumlah listing aktual, jaminan presisi 100%, atau isochrone/waktu tempuh yang muncul pada contoh ZIP. Gunakan verifikasi jarak jauh dan radius garis lurus 500 m/1 km sesuai PRD. Harga belum ditetapkan tetap ditampilkan jujur. Pelanggan wajib login sebelum brief; workspace berfokus tugas tanpa hero pemasaran.
 
+### 2.2 Eksplorasi titik peta oleh pelanggan — keputusan 24 Desember 2026
+
+Pengguna memutuskan bahwa **pelanggan boleh memilih titik mana pun di peta Jabodetabek dan langsung melihat skor eksplorasi** sebagai indikasi awal. Laporan resmi tetap dibuat mitra dan melalui alur review admin seperti semula.
+
+| Aspek | Keputusan |
+| --- | --- |
+| Siapa | Pelanggan yang sudah login (tidak wajib memiliki pesanan aktif). Admin dan mitra dapat memakai fitur yang sama sebagai alat bantu internal. |
+| Masukan | Satu titik (latitude, longitude) di dalam cakupan Jabodetabek dan konsep (takeaway atau dine-in). |
+| Keluaran | Skor indikatif 0–100, tipe kawasan, alasan positif/negatif per kriteria, komponen yang tidak diketahui, alternatif sel terdekat dengan skor lebih tinggi, versi model, waktu data, dan atribusi sumber. |
+| Metode | Model hybrid berbasis grid heksagon H3 yang dihitung offline: sinyal permintaan dari PU learning, skor berbobot multikriteria per konsep, serta label tipe kawasan dari clustering. Dilayani oleh layanan ML terpisah (FastAPI) dan dipanggil Laravel. |
+| Status hukum skor | **Indikatif, bukan laporan.** Tidak memuat properti, tidak menggantikan bobot mitra, tidak masuk snapshot laporan, dan tidak memengaruhi status pesanan. |
+
+Keputusan ini **mengubah** sebagian makna FR-04: kandidat area pada pesanan tetap ditinjau admin sebelum dikirim, tetapi skor eksplorasi titik peta boleh dilihat pelanggan tanpa review admin karena tidak berstatus rekomendasi pesanan. Batas makna skor wajib ditampilkan setiap kali skor muncul.
+
 ## 3. Masalah dan konteks pasar
 
 ### Hipotesis masalah
@@ -135,10 +149,14 @@ Hipotesis ini perlu diuji melalui wawancara, simulasi pemesanan, dan penjualan p
 - Pengelolaan konsultasi, refund, dan satu kali pencarian pengganti.
 - Akses pelanggan dan pengelola, pemisahan data antar pelanggan, serta catatan perubahan.
 
+### P1 — setelah pipeline ML tervalidasi
+
+- Eksplorasi titik peta dengan skor indikatif untuk pelanggan (bagian 2.2, FR-32). Fitur ini boleh diluncurkan setelah pilot dimulai dan tidak menjadi syarat penjualan paket.
+
 ### Di luar MVP
 
 - Prediksi omzet/laba, pengukuran pengunjung langsung, dan jaminan kesuksesan.
-- Inventaris lengkap semua properti di Jabodetabek atau rekomendasi setiap titik secara menyeluruh.
+- Inventaris lengkap semua properti di Jabodetabek, atau rekomendasi resmi (terverifikasi mitra) untuk setiap titik. Skor eksplorasi titik peta pada FR-32 bersifat indikatif dan bukan rekomendasi resmi.
 - Pengukuran waktu tempuh, rute kendaraan, atau aksesibilitas aktual hanya dari jarak garis lurus.
 - Scraping sumber yang tidak mengizinkan pemanfaatan datanya.
 - Pemeriksaan legalitas, status kepemilikan, kelayakan struktur, serta pengurusan izin.
@@ -173,6 +191,7 @@ Pengunjung tanpa akun boleh membaca informasi publik dan paket. Sebelum mengisi 
 | Mengelola paket, katalog, dan akun mitra | Tidak | Ya | Tidak |
 | Membayar/melihat transaksi paket | Pesanan sendiri | Seluruh transaksi terkait layanan | Tidak |
 | Meninjau/mengirim rekomendasi area | Membaca hasil yang dikirim | Ya | Membaca konteks pada penugasan aktif |
+| Melihat skor eksplorasi titik peta (indikatif) | Ya, setelah login | Ya | Ya |
 | Memilih area | Pesanan sendiri | Membaca; tidak memilihkan sepihak | Membaca pada penugasan aktif |
 | Mencari/verifikasi/mengubah listing | Tidak | Ya | Membaca bukti dan meminta perbaikan |
 | Menerima/menolak tawaran tugas | Tidak | Membuat/memantau penawaran | Tawaran untuk dirinya |
@@ -261,6 +280,7 @@ Diagram menunjukkan jalur utama. Loop perbaikan, penawaran mitra, dan klarifikas
 | UC-P07 | Pelanggan | Mengusulkan waktu, mengonfirmasi dan mengikuti konsultasi | Jadwal diatur admin setelah koordinasi; hak reschedule dan pengecualian tercatat. |
 | UC-P08 | Pelanggan | Meminta pembatalan/refund atau memilih tenggat baru | Permintaan diverifikasi; sistem menghitung nominal dan admin menyetujui refund sebelum gateway. |
 | UC-P09 | Pelanggan | Meminta pencarian pengganti | Masih dalam 7 hari, tersisa kurang dari 2, dan hak belum dipakai; kriteria awal menjadi acuan. |
+| UC-P10 | Pelanggan | Mengeksplorasi titik di peta dan melihat skor indikatif | Login; titik dalam Jabodetabek; skor, alasan, komponen tidak diketahui, alternatif terdekat dan batas makna skor tampil. Tidak membuat pesanan atau rekomendasi resmi. |
 | UC-A01 | Admin | Mengelola paket, katalog area, kapasitas dan akun mitra | Tindakan hanya admin; perubahan katalog tidak mengubah snapshot pesanan lama. |
 | UC-A02 | Admin | Memantau pesanan, SLA dan tindak lanjut pelanggan | Melihat antrean, pembayaran, batas pilihan, kendala, dan kasus yang perlu keputusan. |
 | UC-A03 | Admin | Meninjau/mengirim rekomendasi area | Kandidat sistem ditinjau sumber dan alasannya sebelum pelanggan diberi akses. |
@@ -347,6 +367,7 @@ Semua persyaratan berikut adalah P0 kecuali disebut lain. Rincian pelaksanaan me
 | FR-29 | **Pesanan mandiri.** Satu pelanggan dapat memiliki beberapa pesanan aktif. Setiap pesanan mempunyai satu brief dan konsep, pembayaran, tenggat, laporan, percakapan serta hak layanan sendiri; kapasitas global tetap diperiksa. |
 | FR-30 | **Katalog dan deduplikasi.** Satu unit fisik dapat memiliki banyak listing dan digunakan pada beberapa pesanan. Setiap pesanan membutuhkan verifikasi sendiri; satu unit tidak dapat dihitung dua kali untuk minimum pemenuhan. Snapshot lama tetap tersimpan. |
 | FR-31 | **Kontak untuk survei.** Laporan hanya memuat kontak agen/pemilik yang diizinkan dibagikan atau tautan sumber listing. Pelanggan mengatur survei/negosiasi langsung; bukti kontak internal tidak otomatis dapat diakses pelanggan. |
+| FR-32 | **Eksplorasi titik peta (P1).** Pelanggan yang login dapat memilih satu titik dan konsep lalu menerima skor indikatif 0–100, tipe kawasan, alasan per kriteria, komponen tidak diketahui, maksimal 3 alternatif sel terdekat yang skornya lebih tinggi, versi model, waktu data dan atribusi sumber (termasuk *"Layanan ini menggunakan API Badan Pusat Statistik (BPS)."*). Titik di luar Jabodetabek ditolak dengan pesan jelas. Skor dihitung dari grid H3 offline, nilai tidak diketahui tetap tidak diketahui (bukan nol), tidak ada klaim omzet/ROI, dan permintaan dibatasi laju per akun. Jika layanan ML tidak tersedia, sistem menampilkan pesan gagal tanpa skor palsu. Skor eksplorasi tidak disimpan sebagai snapshot laporan dan tidak menggantikan rekomendasi FR-04. |
 
 ### Isi minimum laporan
 
@@ -1068,6 +1089,7 @@ Pembagian modul yang direkomendasikan:
 - **Payments:** adapter gateway, webhook, rekonsiliasi status, serta refund penuh/komponen.
 - **Consultations:** jadwal, sesi, penjadwalan ulang, dan ringkasan.
 - **Support:** pengingat, permintaan pengganti, serta tindak lanjut kegagalan layanan.
+- **Exploration (P1):** proxy Laravel ke layanan ML FastAPI terpisah untuk skor eksplorasi titik peta; batas laju, timeout, pesan gagal, dan tampilan batas makna skor. Model dan grid H3 dilatih offline di folder `ml/` dengan versi yang tercatat.
 
 Controller, komponen Livewire, dan aksi Filament memanggil layanan bisnis yang sama agar aturan minimum properti, refund, dan skor tidak berbeda antar antarmuka. Endpoint JSON disiapkan pada kebutuhan integrasi/peta/webhook; aplikasi browser menggunakan session. Token API/Sanctum ditambahkan bila ada konsumen API eksternal yang benar-benar membutuhkan akses.
 
@@ -1151,6 +1173,8 @@ Manifest Sites yang lama dipertahankan sebagai identitas hasil persiapan awal. M
 | AC-40 | Dua refund komponen bersamaan atau refund penuh setelah sebagian sukses diminta. Reservasi dan alokasi diperiksa dalam transaksi; total pengembalian tidak melebihi dana diterima maupun alokasi komponen. Hasil gateway yang belum pasti tidak melepas reservasi otomatis. |
 | AC-41 | Konfirmasi reschedule atau awal pencarian pengganti dikirim bersamaan dua kali. Hanya satu penggunaan hak/upaya dicatat; usulan/permintaan yang ditolak tidak menghabiskan kuota. |
 | AC-42 | Laporan koreksi/pengganti diterbitkan atau pembayaran sukses tambahan masuk. Jendela dukungan dan awal SLA tidak diulang; dana tambahan masuk rekonsiliasi tanpa membuat pemenuhan paket atau layanan baru. |
+| AC-43 | Pelanggan login memilih titik di Jakarta Selatan dengan konsep takeaway, lalu titik yang sama dengan konsep dine-in. Kedua respons menampilkan skor indikatif dengan bobot konsep yang berbeda, alasan, komponen tidak diketahui, versi model, atribusi BPS dan label "indikatif, bukan laporan"; tidak ada pesanan, rekomendasi area, atau snapshot laporan yang tercipta. |
+| AC-44 | Pelanggan memilih titik di luar Jabodetabek, atau layanan ML sedang mati. Sistem menolak titik di luar cakupan dengan pesan jelas, atau menampilkan pesan gagal tanpa skor; tidak ada skor nol/default yang ditampilkan sebagai hasil. |
 
 ## 13. Rencana 2–3 bulan dan syarat peluncuran
 
@@ -1186,6 +1210,8 @@ Jika salah satu syarat inti belum siap, pengumpulan minat dapat dibuka melalui d
 | Mitra belum direkrut | Jadikan kemitraan sebagai prasyarat penjualan, bukan pekerjaan setelah checkout aktif. |
 | SLA terlalu singkat untuk cakupan luas | Simulasi penuh, kapasitas terbatas, batas pilihan area yang terlihat, dan pengukuran waktu manusia. |
 | Skor memberi kesan kepastian berlebihan | Tampilkan bukti, formula, asumsi, komponen tidak diketahui, dan batas makna skor. |
+| Skor eksplorasi titik peta dianggap sebagai laporan resmi atau jaminan | Label "indikatif, bukan laporan" pada setiap skor, tanpa properti dan klaim omzet, ajakan membeli paket untuk analisis terverifikasi, serta evaluasi model memakai validasi silang spasial sebelum P1 dibuka. |
+| Lisensi data untuk penggunaan komersial | Data BPS untuk produksi berbayar memerlukan izin/kerja sama BPS; sumber yang melarang penyimpanan atau pelatihan ML (mis. TomTom) tidak dipakai. Atribusi sumber selalu ditampilkan. |
 | Biaya pengganti/refund menghapus margin | Catat biaya per tahap, masukkan risiko ke harga, dan evaluasi sebelum memperbesar volume. |
 | Permintaan pasar belum terbukti | Pilot berbayar dan wawancara berbasis hasil; hindari klaim validasi dari jumlah kunjungan website. |
 
@@ -1238,3 +1264,6 @@ Referensi berikut mendukung konteks kompetitor dan kemampuan/ketentuan sumber da
 
 
 **v0.6 — 24 Oktober 2026, pembaruan langsung file aktif:** menetapkan identitas visual espresso–krem dari ZIP pengguna, Playfair Display/Poppins dan review di file Figma baru untuk seluruh role. Menambah bagian 2.1 tanpa mengubah 31 FR, 24 UC, 42 AC, kebijakan layanan atau rekomendasi stack produksi.
+
+
+**v0.7 — 24 Desember 2026, pembaruan langsung file aktif:** keputusan pengguna bahwa pelanggan boleh mengeksplorasi titik mana pun di peta dan melihat skor indikatif, sementara laporan resmi tetap melalui mitra dan review admin. Menambah bagian 2.2, prioritas P1, UC-P10, FR-32, AC-43–AC-44, baris matriks akses, modul Exploration, dan dua risiko baru. Total menjadi 32 FR, 25 UC, 44 AC; ERD tetap 37 tabel bisnis karena skor eksplorasi tidak disimpan sebagai data bisnis.
