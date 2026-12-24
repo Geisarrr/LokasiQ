@@ -5,6 +5,44 @@
 <x-customer-heading :page-key="$pageKey" :title="$title" kicker="EKSPLORASI KORIDOR & PEMILIHAN AREA" description="Tinjau karakter koridor Jabodetabek, lalu pilih hingga 3 area sesuai kebutuhan kedai pada pesanan contoh.">
 <x-badge :tone="$order['payment']==='Terverifikasi'?'success':'warning'">{{ $order['payment']==='Terverifikasi'?'Rekomendasi tersedia':'Akses rekomendasi terkunci' }}</x-badge>
 </x-customer-heading>
+<section class="panel glass cx-section" data-ml-explorer data-endpoint="{{ route('customer.map.explore-point') }}" data-csrf="{{ csrf_token() }}" style="padding:24px;margin-bottom:24px">
+<div class="cx-section-head" style="margin-bottom:16px">
+<div>
+<span class="eyebrow">EKSPLORASI TITIK PETA · ML SPASIAL (PRD v0.7 FR-32)</span>
+<h2>Cek skor indikatif lokasi Jabodetabek.</h2>
+<p class="small muted">Skor bersifat <strong>indikatif, bukan laporan resmi</strong> — pilih konsep kedai dan titik koordinat atau contoh lokasi di bawah untuk menguji model ML LokasiQ secara langsung.</p>
+</div>
+<x-badge tone="info">Indikatif · v2.1-t4</x-badge>
+</div>
+<form data-ml-form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end">
+<div>
+<label for="ml-concept" class="small">Konsep kedai</label>
+<select id="ml-concept" name="concept">
+<option value="takeaway">Takeaway</option>
+<option value="dine_in">Dine-In</option>
+</select>
+</div>
+<div>
+<label for="ml-lat" class="small">Latitude</label>
+<input id="ml-lat" name="lat" type="number" step="0.0001" value="-6.2442" required>
+</div>
+<div>
+<label for="ml-lng" class="small">Longitude</label>
+<input id="ml-lng" name="lng" type="number" step="0.0001" value="106.7995" required>
+</div>
+<button class="button primary" type="submit" data-ml-submit>Analisis Titik</button>
+</form>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+<button class="button" type="button" data-ml-preset="-6.2442,106.7995">Blok M (Jaksel)</button>
+<button class="button" type="button" data-ml-preset="-6.2896,106.9842">Galaxy (Bekasi)</button>
+<button class="button" type="button" data-ml-preset="-6.2790,106.7190">Bintaro (Tangsel)</button>
+<button class="button" type="button" data-ml-preset="-6.0910,106.7420">PIK Golf Island</button>
+<button class="button" type="button" data-ml-preset="-6.9175,107.6191">Bandung (Uji Luar Cakupan)</button>
+</div>
+<div data-ml-status class="small muted" style="margin-top:12px" hidden></div>
+<div data-ml-error class="notice danger" style="margin-top:12px" hidden></div>
+<div data-ml-result style="margin-top:16px" hidden></div>
+</section>
 @if($order['payment']==='Terverifikasi')
 <form class="panel glass cx-map-filters" data-corridor-filter>
 <div>

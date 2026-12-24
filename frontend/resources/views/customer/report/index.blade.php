@@ -2,7 +2,7 @@
 @section('hide-page-heading', 'true')
 @section('content')
 <x-customer-context :order="$order" current="Laporan & komparasi" />
-@if($order['id']!==103)
+@if(($order['stage'] ?? 0) < 4)
 <div class="empty-state">
 <x-icon name="file-text" />
 <h1>Laporan belum terbit</h1>
@@ -11,13 +11,13 @@
 </div>
 @else
 <header class="cx-report-head">
-<x-badge tone="success">LAPORAN VERSI 1 · DATA CONTOH</x-badge>
+<x-badge tone="success">LAPORAN VERSI {{ $version }} · {{ !empty($order['is_real_db']) ? 'TERVERIFIKASI' : 'DATA CONTOH' }}</x-badge>
 <x-page-title :page-key="$pageKey" :title="$title" />
 <p>Riset & komparasi {{ count($properties) }} kandidat ruko untuk {{ $order['name'] }}. Tinjau kesesuaian, sumber, dan hal yang masih perlu dikonfirmasi.</p>
 <div class="actions no-print">
 <button class="button primary" data-print>
 <x-icon name="download" /> Cetak / simpan PDF</button>
-<a class="button" href="{{ route('customer.consultation',['order'=>103]) }}">
+<a class="button" href="{{ route('customer.consultation',['order'=>$order['id']]) }}">
 <x-icon name="calendar-days" /> Jadwalkan konsultasi</a>
 </div>
 <div class="glass cx-report-meta">

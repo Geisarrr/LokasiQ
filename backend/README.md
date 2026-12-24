@@ -116,8 +116,12 @@ Password semua akun awal: `password123`
   - Seluruh perintah mendukung opsi `--sync` untuk eksekusi langsung serta `withoutOverlapping()->onOneServer()`.
 - **Automated Tests:** 5 skenario end-to-end di `QueueSchedulerAndNotificationsTest` lulus penuh.
 
-### Roadmap Berikutnya (Tahap 9 sesuai PRD)
-- **Tahap 9 — Integrasi Penuh & Kesiapan Pilot:** Mengganti fixture `PreviewData` di seluruh halaman dengan data database nyata dan validasi seluruh 44 AC.
+### Sudah Selesai — Tahap 9 (Integrasi Penuh & Kesiapan Pilot — Branch `prototype`)
+- **Penyedia Data Database Nyata (`Support\WorkspaceDataProvider` & `Support\PreviewPageRenderer`):** Seluruh 44 halaman Blade kini memprioritaskan data database nyata (`Order`, `Area`, `OrderArea`, `OrderProperty`, `Report`, `ConsultationAppointment`) sesuai otorisasi role server-side (`Gate::authorize`), dengan *fallback* otomatis ke `PreviewData` hanya ketika database kosong pada mode pratinjau lokal/pengujian.
+- **Seeder Pilot Lengkap (`Database\Seeders\PilotDemoSeeder`):** Mengisi skenario nyata Jabodetabek (Admin, 2 Mitra aktif, Pelanggan, paket aktif, 6 area kurasi, pesanan `LQ-PILOT-001` menunggu pilihan area, serta `LQ-PILOT-002` lengkap dengan 2 properti terverifikasi, analisis bobot 100%, laporan *immutable* v1 ber-hash SHA-256, dan jadwal konsultasi terkonfirmasi).
+- **Panel Eksplorasi Peta ML Langsung (`/pelanggan/area`):** `frontend/resources/views/customer/map/index.blade.php` & `frontend/resources/js/customer/map/index.js` terhubung langsung ke `POST /pelanggan/eksplorasi-peta/titik` → FastAPI `POST /api/v1/explore-point` (Takeaway vs Dine-In, tier Opsi A, alasan, `komponen_tidak_diketahui` AC-05, alternatif terdekat, penolakan AC-44, & atribusi BPS).
+- **Dokumentasi Kontrak API Tim Frontend:** Tersedia di [../docs/LokasiQ-API-Contract.md](../docs/LokasiQ-API-Contract.md) mencakup seluruh endpoint Customer, Admin, Partner, Auth, dan ML.
+- **Automated Tests:** 2 skenario kesiapan pilot end-to-end di `PilotEndToEndReadinessTest` lulus penuh bersama seluruh 63 test sebelumnya (**65/65 PHPUnit + 35/35 pytest FastAPI**).
 
 ---
 

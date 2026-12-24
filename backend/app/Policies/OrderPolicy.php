@@ -14,6 +14,12 @@ class OrderPolicy
             return true;
         }
 
+        if ($user->isPartner()) {
+            $active = $order->activeAssignment();
+
+            return $active !== null && $active->partner_id === $user->id;
+        }
+
         return $user->isCustomer() && $order->customer_id === $user->id;
     }
 
