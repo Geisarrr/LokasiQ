@@ -78,17 +78,17 @@ function initMlCartographyStudio() {
 
     activeCircle = L.circle([lat, lng], {
       radius: 1000,
-      color: '#b0743f',
+      color: '#A67C52',
       weight: 1.5,
-      fillColor: '#b0743f',
-      fillOpacity: 0.12,
+      fillColor: '#A67C52',
+      fillOpacity: 0.14,
     }).addTo(map);
 
     activeMarker = L.circleMarker([lat, lng], {
       radius: 9,
-      color: '#fffdf9',
+      color: '#FFFFFF',
       weight: 3,
-      fillColor: '#1e1512',
+      fillColor: '#231815',
       fillOpacity: 1,
     })
       .addTo(map)
@@ -97,9 +97,9 @@ function initMlCartographyStudio() {
     alternatives.forEach(alt => {
       const m = L.circleMarker([alt.lat, alt.lng], {
         radius: 7,
-        color: '#fffdf9',
+        color: '#FFFFFF',
         weight: 2,
-        fillColor: '#22784e',
+        fillColor: '#2D5A3F',
         fillOpacity: 0.95,
       })
         .addTo(altLayer)
@@ -249,7 +249,7 @@ function initMlCartographyStudio() {
                 <span class="ml-chip">Klaster #${escapeHtml(data.klaster_peringkat?.rank)} · ${escapeHtml(data.klaster_peringkat?.label)}</span>
               </div>
               <p class="small muted" style="line-height:1.45">${escapeHtml(data.tipe_kawasan)} · <strong>${escapeHtml(data.saturasi)}</strong></p>
-              <p class="caption" style="margin-top:4px;font-family:var(--font-mono)">Status: ${escapeHtml(data.status_skor)}</p>
+              <p class="caption" style="margin-top:4px">Status: ${escapeHtml(data.status_skor)}</p>
             </div>
           </div>
 

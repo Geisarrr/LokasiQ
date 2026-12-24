@@ -1,212 +1,115 @@
 /* ==========================================================================
-   LokasiQ — Editorial Roastery × Precision Cartography Polish Layer
-   Crafted with frontend-design, frontend-refactoring-ui & frontend-lean-ux
+   LokasiQ — Official Design System Extension (DESIGN.md v1.0 + design-system.md)
+   Strict Warm Liquid Glass + Roundor headings + Poppins UI/Data
+   No external fonts, no JetBrains Mono, 100% approved brand & status tokens.
    ========================================================================== */
 
 :root {
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', Poppins, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --espresso-deep: #231815;
+  --espresso-secondary: #36241c;
+  --warm-cocoa: #4a3528;
+  --surface-warm: #f3e9db;
+  --text-accent: #795332;
+  --bg-hover: #efe7db;
+  --bg-selected: #f3e5d6;
 
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* DESIGN.md §5 approved motion curve */
+  --ease-lokasiq: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --canvas: #f6f2eb;
-  --surface: #fffdf9;
-  --subtle: #ede6da;
-  --raised: #fffdf9;
-  --ink: #1e1512;
-  --secondary: #5c4b40;
-  --muted: #6f5d51;
-  --border: #dfd5c7;
-  --caramel: #b0743f;
-  --caramel-soft: rgb(176 116 63 / 0.12);
-  --espresso: #1e1512;
+  /* DESIGN.md §4 Warm Liquid Glass shadows */
+  --shadow-glass-panel: 0 16px 35px rgb(35 24 21 / 0.14);
+  --shadow-reading: 0 4px 16px rgb(35 24 21 / 0.06);
 
-  /* Refactoring UI two-layer elevation shadows */
-  --shadow-sm: 0 1px 2px rgb(30 21 18 / 0.06), 0 4px 12px rgb(30 21 18 / 0.04);
-  --shadow-md: 0 2px 4px rgb(30 21 18 / 0.05), 0 12px 28px rgb(30 21 18 / 0.08);
-  --shadow-lg: 0 4px 10px rgb(30 21 18 / 0.07), 0 24px 48px rgb(30 21 18 / 0.12);
+  /* Opsi A 5-tier mapped strictly to docs/design-system.md §2.3 status tokens */
+  --tier-1-fg: var(--success);
+  --tier-1-bg: var(--success-bg);
+  --tier-1-ring: var(--success);
 
-  /* Opsi A 5-tier semantic palette (WCAG AA compliant) */
-  --tier-1-fg: #185838;
-  --tier-1-bg: #e3f2ea;
-  --tier-1-ring: #22784e;
-  --tier-2-fg: #1d5d63;
-  --tier-2-bg: #e2f1f2;
-  --tier-2-ring: #298088;
-  --tier-3-fg: #875214;
-  --tier-3-bg: #fcf0dc;
-  --tier-3-ring: #c47d2a;
-  --tier-4-fg: #994324;
-  --tier-4-bg: #fbeae2;
-  --tier-4-ring: #cc5d35;
-  --tier-5-fg: #8c2426;
-  --tier-5-bg: #fae6e6;
-  --tier-5-ring: #bf3638;
+  --tier-2-fg: var(--info);
+  --tier-2-bg: var(--info-bg);
+  --tier-2-ring: var(--info);
+
+  --tier-3-fg: var(--warning);
+  --tier-3-bg: var(--warning-bg);
+  --tier-3-ring: var(--caramel);
+
+  --tier-4-fg: var(--text-accent);
+  --tier-4-bg: var(--surface-warm);
+  --tier-4-ring: var(--text-accent);
+
+  --tier-5-fg: var(--danger);
+  --tier-5-bg: var(--danger-bg);
+  --tier-5-ring: var(--danger);
 }
 
 :root[data-theme="dark"] {
-  --canvas: #16100d;
-  --surface: #211814;
-  --subtle: #2e221c;
-  --raised: #3a2b24;
-  --ink: #f6f2eb;
-  --secondary: #d7cabd;
-  --muted: #b8a798;
-  --border: #4e3b30;
-  --caramel: #d49b63;
-  --caramel-soft: rgb(212 155 99 / 0.16);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 12px rgb(0 0 0 / 0.22);
-  --shadow-md: 0 2px 6px rgb(0 0 0 / 0.4), 0 14px 32px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 6px 16px rgb(0 0 0 / 0.48), 0 24px 54px rgb(0 0 0 / 0.4);
-  --tier-1-fg: #9ce0b9;
-  --tier-1-bg: #183827;
-  --tier-1-ring: #47b57c;
-  --tier-2-fg: #95dbe0;
-  --tier-2-bg: #17363a;
-  --tier-2-ring: #4ab2ba;
-  --tier-3-fg: #f3c987;
-  --tier-3-bg: #402d14;
-  --tier-3-ring: #e0a043;
-  --tier-4-fg: #f5b398;
-  --tier-4-bg: #452316;
-  --tier-4-ring: #e0764d;
-  --tier-5-fg: #f6aba8;
-  --tier-5-bg: #471d1e;
-  --tier-5-ring: #e05a5c;
+  --text-accent: #dfd7cb;
+  --surface-warm: #36241c;
+  --bg-hover: #49362b;
+  --bg-selected: #5a412d;
+  --shadow-glass-panel: 0 16px 35px rgb(0 0 0 / 0.38);
+  --shadow-reading: 0 4px 18px rgb(0 0 0 / 0.28);
+}
+
+/* Official accessibility focus ring (docs/design-system.md §2.2 & §5.3) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: rgb(176 116 63 / 0.24);
+  background: var(--bg-selected);
   color: var(--ink);
 }
 
-body {
-  font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-image:
-    radial-gradient(ellipse 70% 45% at 6% 0%, rgb(176 116 63 / 0.08), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 96% 12%, rgb(43 97 68 / 0.05), transparent 60%);
+/* DESIGN.md §5 approved hover motion — calm, restrained, no bounce/scaling */
+.button.primary {
+  transition: transform 300ms var(--ease-lokasiq), background-color 220ms ease, box-shadow 300ms var(--ease-lokasiq);
 }
 
-/* Crisp Editorial Display Headings (replacing blurry PNGs) */
-.page-title--editorial {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.15rem, 4vw, 3.4rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  color: var(--ink);
-  margin: 8px 0 12px;
+.button.primary:hover:not(:disabled) {
+  background: var(--espresso-secondary);
+  transform: translateY(-2px);
 }
 
-.cx-hero .page-title--editorial {
-  color: #fbf7f0;
-  font-size: clamp(2.65rem, 5.2vw, 4.25rem);
-  line-height: 1.02;
-  max-width: 15ch;
-}
-
-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-h3 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--caramel);
-}
-
-.tabular,
-.metric strong,
-.cx-hero-metrics strong,
-.data-table td {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tactile Buttons & Interactive Surfaces */
-.button {
-  transition: transform 220ms var(--ease-expo), box-shadow 220ms var(--ease-expo), background-color 180ms ease, border-color 180ms ease;
-}
-
-.button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+:root[data-theme="dark"] .button.primary:hover:not(:disabled) {
+  background: #efe7db;
 }
 
 .button:active:not(:disabled) {
   transform: translateY(0);
 }
 
-.button.primary {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 4px 14px rgb(30 21 18 / 0.18);
-}
-
-.button.primary:hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 8px 22px rgb(30 21 18 / 0.24);
-}
-
-.panel,
 .metric,
 .order-card {
-  box-shadow: var(--shadow-sm);
-  transition: transform 280ms var(--ease-expo), box-shadow 280ms var(--ease-expo), border-color 200ms ease;
+  transition: transform 450ms var(--ease-lokasiq), box-shadow 450ms var(--ease-lokasiq);
 }
 
 .metric:hover,
 .order-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-/* Refined Header Nav */
-.app-header {
-  box-shadow: inset 0 1px 0 rgb(var(--glass-edge) / 0.9), var(--shadow-sm);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glass-panel);
 }
 
 .nav-item {
-  font-size: 13px;
-  font-weight: 500;
-  transition: background-color 200ms var(--ease-expo), color 200ms ease;
-}
-
-.nav-item.active {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 3px rgb(30 21 18 / 0.08);
-}
-
-:root[data-theme="dark"] .nav-item.active {
-  background: var(--raised);
-  color: var(--ink);
+  transition: background-color 550ms var(--ease-lokasiq), color 250ms ease;
 }
 
 /* ==========================================================================
-   SIGNATURE MOMENT: Split-Screen Jabodetabek Cartography Studio (/pelanggan/area)
+   Split-Screen Jabodetabek Cartography Studio (/pelanggan/area)
+   Material split per DESIGN.md §4:
+   - Map container + toolbar/controls: Warm Liquid Glass (64-65% tint, blur 20px, radius 24-28px)
+   - Score Inspector + MCDA breakdown + inputs: Reading Surface (#FFFFFF / var(--surface), crisp data)
    ========================================================================== */
 .ml-studio {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(350px, 0.92fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.16fr) minmax(350px, 0.94fr);
+  gap: 24px;
   align-items: stretch;
   margin-bottom: 32px;
 }
@@ -221,11 +124,13 @@ h3 {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
+  background: rgb(var(--glass) / 0.65);
+  border: 1px solid rgb(var(--glass-edge) / 0.78);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  box-shadow: inset 0 1px 0 rgb(var(--glass-edge) / 0.85), var(--shadow-glass-panel);
   min-height: 600px;
 }
 
@@ -235,9 +140,9 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: rgb(var(--glass) / 0.72);
 }
 
 .ml-concept-switch {
@@ -252,43 +157,51 @@ h3 {
 .ml-concept-btn {
   border: 0;
   background: transparent;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--secondary);
-  transition: background-color 220ms var(--ease-expo), color 180ms ease, box-shadow 220ms var(--ease-expo);
+  transition: background-color 550ms var(--ease-lokasiq), color 250ms ease;
+}
+
+.ml-concept-btn:hover:not([aria-pressed="true"]) {
+  background: var(--bg-hover);
+  color: var(--ink);
 }
 
 .ml-concept-btn[aria-pressed="true"] {
   background: var(--primary);
   color: var(--primary-fg);
-  box-shadow: 0 2px 8px rgb(30 21 18 / 0.18);
 }
 
 .ml-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 20px;
+  gap: 8px;
+  padding: 12px 22px;
   background: var(--subtle);
   border-bottom: 1px solid var(--border);
 }
 
 .ml-preset-pill {
-  border: 1px solid var(--border);
+  border: 1px solid var(--control);
   background: var(--surface);
   color: var(--ink);
-  font-size: 12px;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 13px;
   font-weight: 500;
-  padding: 6px 12px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 999px;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-expo);
+  transition: background-color 300ms var(--ease-lokasiq), border-color 220ms ease, transform 300ms var(--ease-lokasiq);
 }
 
 .ml-preset-pill:hover {
-  border-color: var(--caramel);
-  background: var(--caramel-soft);
+  background: var(--bg-hover);
+  border-color: var(--text-accent);
   transform: translateY(-1px);
 }
 
@@ -297,11 +210,13 @@ h3 {
   color: var(--secondary);
 }
 
+/* Preserve clean basemap without CSS dark-invert per docs/design-system.md §2.4 */
 .ml-map-viewport {
   position: relative;
   flex: 1;
   min-height: 410px;
-  background: #e9e4da;
+  background: var(--beige);
+  border-bottom: 1px solid var(--border);
 }
 
 #lq-leaflet-map {
@@ -314,25 +229,28 @@ h3 {
 
 .ml-map-hint {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: 16px;
+  bottom: 16px;
   z-index: 400;
-  background: rgb(30 21 18 / 0.86);
-  color: #f7f3ec;
+  background: rgb(247 244 239 / 0.88);
+  color: #231815;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  font-family: Poppins, system-ui, sans-serif;
   font-size: 12px;
-  padding: 7px 12px;
+  font-weight: 500;
+  padding: 8px 14px;
   border-radius: 999px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
   pointer-events: none;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
+  box-shadow: 0 8px 20px rgb(35 24 21 / 0.14);
 }
 
 .ml-coord-bar {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
-  gap: 10px;
-  padding: 14px 20px;
-  border-top: 1px solid var(--border);
+  gap: 12px;
+  padding: 16px 22px;
   background: var(--surface);
   align-items: end;
 }
@@ -348,35 +266,39 @@ h3 {
 
 .ml-coord-bar label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 4px;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+  margin-bottom: 6px;
 }
 
 .ml-coord-bar input {
   width: 100%;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--canvas);
+  min-height: 44px;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 15px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--control);
+  background: var(--surface);
   color: var(--ink);
 }
 
-/* Inspector Drawer */
+.ml-coord-bar button {
+  min-height: 44px;
+}
+
+/* Reading Surface for Inspector Drawer (DESIGN.md §4: opaque reading surface for scores & breakdown) */
 .ml-inspector {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   padding: 24px;
   border-radius: 24px;
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-reading);
 }
 
 .ml-score-hero {
@@ -384,21 +306,21 @@ h3 {
   align-items: center;
   gap: 18px;
   padding: 18px;
-  border-radius: 18px;
+  border-radius: 22px;
   background: var(--canvas);
   border: 1px solid var(--border);
 }
 
 .ml-gauge {
   position: relative;
-  width: 92px;
-  height: 92px;
+  width: 94px;
+  height: 94px;
   flex-shrink: 0;
 }
 
 .ml-gauge svg {
-  width: 92px;
-  height: 92px;
+  width: 94px;
+  height: 94px;
   transform: rotate(-90deg);
 }
 
@@ -413,7 +335,7 @@ h3 {
   stroke: var(--tier-1-ring);
   stroke-width: 8;
   stroke-linecap: round;
-  transition: stroke-dashoffset 650ms var(--ease-expo), stroke 300ms ease;
+  transition: stroke-dashoffset 550ms var(--ease-lokasiq), stroke 300ms ease;
 }
 
 .ml-gauge-value {
@@ -423,31 +345,29 @@ h3 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: Poppins, system-ui, sans-serif;
 }
 
 .ml-gauge-value strong {
-  font-size: 22px;
-  line-height: 1;
-  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .ml-gauge-value span {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
-  margin-top: 2px;
 }
 
 .ml-tier-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 .ml-tier-1 { background: var(--tier-1-bg); color: var(--tier-1-fg); }
@@ -459,48 +379,46 @@ h3 {
 .ml-kpi-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .ml-kpi-tile {
-  padding: 12px;
-  border-radius: 14px;
-  background: var(--canvas);
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--subtle);
   border: 1px solid var(--border);
 }
 
 .ml-kpi-tile small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-bottom: 4px;
 }
 
 .ml-kpi-tile strong {
-  font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
 }
 
-/* MCDA Breakdown Bars */
 .ml-mcda-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ml-mcda-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .ml-mcda-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 12.5px;
+  font-size: 13px;
   gap: 8px;
 }
 
@@ -510,14 +428,13 @@ h3 {
 }
 
 .ml-mcda-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
 }
 
 .ml-mcda-track {
-  height: 7px;
+  height: 8px;
   border-radius: 999px;
   background: var(--subtle);
   overflow: hidden;
@@ -526,8 +443,8 @@ h3 {
 .ml-mcda-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--caramel), var(--tier-1-ring));
-  transition: width 550ms var(--ease-expo);
+  background: var(--caramel);
+  transition: width 550ms var(--ease-lokasiq);
 }
 
 .ml-reasons-grid {
@@ -543,65 +460,67 @@ h3 {
 }
 
 .ml-reason-box {
-  padding: 14px;
-  border-radius: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--canvas);
 }
 
 .ml-reason-box h4 {
   font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   margin-bottom: 8px;
-  font-family: var(--font-mono);
 }
 
-.ml-reason-box--pos h4 { color: var(--tier-1-fg); }
-.ml-reason-box--neg h4 { color: var(--tier-4-fg); }
+.ml-reason-box--pos h4 { color: var(--success); }
+.ml-reason-box--neg h4 { color: var(--warning); }
 
 .ml-reason-box ul {
   margin: 0;
   padding-left: 16px;
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--secondary);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .ml-alt-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
+  gap: 10px;
   margin-top: 8px;
 }
 
 .ml-alt-card {
   text-align: left;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--canvas);
-  transition: border-color 180ms ease, transform 200ms var(--ease-expo), box-shadow 200ms ease;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  transition: background-color 300ms var(--ease-lokasiq), border-color 220ms ease, transform 450ms var(--ease-lokasiq);
 }
 
 .ml-alt-card:hover {
-  border-color: var(--caramel);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  background: var(--bg-hover);
+  border-color: var(--text-accent);
+  transform: translateY(-2px);
 }
 
 .ml-alt-card strong {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .ml-alt-card span {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -609,13 +528,13 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .ml-chip {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--subtle);
   color: var(--secondary);
@@ -623,9 +542,9 @@ h3 {
 }
 
 .ml-skeleton {
-  animation: mlPulse 1.3s ease-in-out infinite;
+  animation: mlPulse 1.4s ease-in-out infinite;
   background: var(--subtle);
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 @keyframes mlPulse {
@@ -634,34 +553,46 @@ h3 {
 }
 
 .ml-footnote {
-  font-size: 11.5px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
   color: var(--muted);
   border-top: 1px solid var(--border);
   padding-top: 12px;
   margin-top: auto;
 }
 
-/* Status Pill for Real DB vs Preview */
 .lq-live-dot {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--tier-1-ring);
+  background: var(--success);
   margin-right: 6px;
   vertical-align: middle;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button,
-  .panel,
+  .button.primary,
   .metric,
   .order-card,
+  .nav-item,
+  .ml-concept-btn,
+  .ml-preset-pill,
   .ml-gauge-arc,
   .ml-mcda-fill,
-  .ml-alt-card {
+  .ml-alt-card,
+  .ml-skeleton {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ml-map-card,
+  .ml-map-toolbar,
+  .ml-map-hint {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface);
   }
 }

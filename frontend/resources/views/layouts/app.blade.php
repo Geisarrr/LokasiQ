@@ -8,9 +8,6 @@
 <meta name="description" content="Riset lokasi coffee shop, perbandingan properti, dan konsultasi yang terarah.">
 <meta name="robots" content="noindex,nofollow">
  <link rel="icon" href="{{ asset('assets/icons/map-pin.svg') }}">
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
  @if($pageKey === 'home')<link rel="stylesheet" href="{{ asset('assets/css/public/home/index.css') }}">@endif
  @if($role === 'customer')<link rel="stylesheet" href="{{ asset('assets/css/customer/site.css') }}">@endif
