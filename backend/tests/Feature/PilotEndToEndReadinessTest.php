@@ -51,6 +51,24 @@ class PilotEndToEndReadinessTest extends TestCase
             ->get(route('customer.order', ['order' => $orderPublished->id]))
             ->assertForbidden();
 
+        // Customer, Admin, and Partner home dashboards all render cleanly with real seeded DB data
+        $this->actingAs($customer)
+            ->get(route('customer.home'))
+            ->assertOk()
+            ->assertSee('5.815')
+            ->assertSee('Kopi Pagi Blok M &amp; Bintaro', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.home'))
+            ->assertOk()
+            ->assertSee('Live Database')
+            ->assertSee('Ruang Seduh Dine-In');
+
+        $this->actingAs($partner)
+            ->get(route('partner.home'))
+            ->assertOk()
+            ->assertSee('Ruang Seduh Dine-In');
+
         // Admin & Partner workspaces load real DB orders cleanly
         $this->actingAs($admin)
             ->get(route('admin.orders'))

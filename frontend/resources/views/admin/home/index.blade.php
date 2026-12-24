@@ -1,62 +1,84 @@
 @extends('layouts.app')
-@section('description', 'Prioritaskan pesanan, tenggat, dan keputusan yang diperlukan.')
+@section('description', 'Prioritaskan pesanan, draf rekomendasi ML, tenggat SLA, dan keputusan operasional.')
 @section('action')
 <a class="button primary" href="{{ route('admin.orders') }}">Lihat seluruh pesanan</a>
 @endsection
 @section('content')
+@php
+    $orderCollection = collect($orders);
+    $awaitingArea = $orderCollection->filter(fn ($o) => ($o['status_value'] ?? '') === 'awaiting_area_choice' || str_contains(strtolower($o['status']), 'pilihan area'));
+    $publishedOrders = $orderCollection->filter(fn ($o) => ($o['stage'] ?? 0) >= 4);
+    $confirmedSessions = collect($sessions)->filter(fn ($s) => str_contains(strtolower($s['status']), 'terkonfirmasi'));
+    $firstActionOrder = $awaitingArea->first() ?? $orderCollection->first();
+    $nextSession = $confirmedSessions->first() ?? collect($sessions)->first();
+@endphp
 <div class="grid-4 mobile-pair">
-<article class="metric">
-<span>Pesanan dipantau</span>
-<strong>{{ count($orders) }}</strong>
-<small>Seluruh pesanan contoh</small>
-</article>
-<article class="metric">
-<span>Perlu keputusan</span>
-<strong>2</strong>
-<small>Refund dan penugasan</small>
-</article>
-<article class="metric">
-<span>Perlu pilihan area</span>
-<strong>1</strong>
-<small>Ruang Seduh</small>
-</article>
-<article class="metric">
-<span>Konsultasi terkonfirmasi</span>
-<strong>1</strong>
-<small>Kopi Sela · 27 Oktober</small>
-</article>
+    <article class="metric">
+        <span>Pesanan dipantau</span>
+        <strong>{{ $orderCollection->count() }}</strong>
+        <small>{{ !empty($usingRealDatabase) ? 'Tercatat di database aktif' : 'Seluruh pesanan contoh' }}</small>
+    </article>
+    <article class="metric">
+        <span>Menunggu pilihan area</span>
+        <strong>{{ $awaitingArea->count() }}</strong>
+        <small>{{ $awaitingArea->first()['name'] ?? 'Semua sudah terpilih' }}</small>
+    </article>
+    <article class="metric">
+        <span>Laporan resmi terbit</span>
+        <strong>{{ $publishedOrders->count() }}</strong>
+        <small>Snapshot immutable aktif</small>
+    </article>
+    <article class="metric">
+        <span>Konsultasi terkonfirmasi</span>
+        <strong>{{ $confirmedSessions->count() }}</strong>
+        <small>{{ $nextSession ? $nextSession['name'].' · '.$nextSession['date'] : 'Belum ada jadwal' }}</small>
+    </article>
 </div>
+
+@if($firstActionOrder)
 <div class="notice warning" style="margin-top:24px">
-<x-icon name="triangle-alert" />
-<div>
-<strong>Dua hal memerlukan keputusan</strong>Periksa permintaan refund Ruang Pagi dan penawaran penugasan Ruang Seduh.<div class="actions">
-<a class="button small" href="{{ route('admin.requests') }}">Tinjau permintaan</a>
-<a class="button small" href="{{ route('admin.order',['order'=>101]) }}">Buka penugasan</a>
+    <x-icon name="triangle-alert" />
+    <div>
+        <strong>Tindak lanjut operasional tersedia</strong>
+        Pantau pesanan <strong>{{ $firstActionOrder['name'] }}</strong> ({{ $firstActionOrder['status'] }}) atau tinjau permintaan dukungan &amp; refund aktif.
+        <div class="actions">
+            <a class="button small" href="{{ route('admin.order', ['order' => $firstActionOrder['id']]) }}">Buka workspace pesanan</a>
+            <a class="button small" href="{{ route('admin.requests') }}">Tinjau permintaan</a>
+        </div>
+    </div>
 </div>
-</div>
-</div>
+@endif
+
 <div class="section-title">
-<h2>Prioritas operasional</h2>
+    <h2>Prioritas operasional</h2>
+    <span class="caption"><span class="lq-live-dot"></span>{{ !empty($usingRealDatabase) ? 'Live Database · Spatial ML v2.1-t4 Ready' : 'Mode Pratinjau' }}</span>
 </div>
 <x-order-table :orders="$orders" role="admin" />
+
 <div class="grid-2" style="margin-top:25px">
-<div class="panel">
-<h3>Agenda berikutnya</h3>
-<p class="small muted" style="margin:15px 0">27 Okt · 10.00–10.30 WIB<br>Kopi Sela · Raka Pradana</p>
-<a class="button" href="{{ route('admin.consultations') }}">Buka konsultasi</a>
-</div>
-<div class="panel">
-<h3>Aktivitas terbaru</h3>
-<ul class="timeline" style="margin-top:20px">
-<li>
-<strong>Bukti kandidat diperbarui</strong>
-<small>Data contoh · 09.42 WIB</small>
-</li>
-<li>
-<strong>Refund RF-105 menunggu persetujuan</strong>
-<small>Data contoh · 09.12 WIB</small>
-</li>
-</ul>
-</div>
+    <div class="panel">
+        <span class="eyebrow">AGENDA KONSULTASI</span>
+        <h3 style="margin-top:6px">Sesi berikutnya</h3>
+        @if($nextSession)
+            <p class="small muted" style="margin:12px 0 18px">{{ $nextSession['date'] }} · {{ $nextSession['time'] }}<br>{{ $nextSession['name'] }} · Mitra {{ $nextSession['partner'] }}</p>
+        @else
+            <p class="small muted" style="margin:12px 0 18px">Belum ada sesi konsultasi terjadwal dalam waktu dekat.</p>
+        @endif
+        <a class="button" href="{{ route('admin.consultations') }}">Buka manajemen konsultasi</a>
+    </div>
+    <div class="panel">
+        <span class="eyebrow">MESIN OTOMASI &amp; ML</span>
+        <h3 style="margin-top:6px">Kesiapan sistem pilot</h3>
+        <ul class="timeline" style="margin-top:16px">
+            <li>
+                <strong>Spatial ML Service (v2.1-t4)</strong>
+                <small>Endpoint draf shortlist <code>/admin/pesanan/{order}/area/draf-ml</code> aktif</small>
+            </li>
+            <li>
+                <strong>Scheduler &amp; Queue Tahap 8</strong>
+                <small>Auto-reoffer mitra (5 mnt), deadline area AC-09 (10 mnt), monitor SLA (15 mnt)</small>
+            </li>
+        </ul>
+    </div>
 </div>
 @endsection
